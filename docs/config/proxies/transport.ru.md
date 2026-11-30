@@ -133,6 +133,8 @@
       xhttp-opts:
         path: "/"
         host: xxx.com
+        # max-receive-buffer-per-stream: 0 # Bytes; 0 keeps the HTTP/2 library default. HTTP/2 only.
+        # Larger windows may improve high-bandwidth/high-latency downloads but increase memory use and loaded latency.
         # mode: "stream-one" # Возможные значения: "stream-one", "stream-up" или "packet-up"
         # headers:
         #   X-Forwarded-For: ""
@@ -164,6 +166,7 @@
         #   h-keep-alive-period: 0
         # download-settings:
         #   ## xhttp part
+        #   max-receive-buffer-per-stream: 8388608 # 8 MiB; omitted inherits above, explicit 0 restores the library default.
         #   path: "/"
         #   host: xxx.com
         #   headers:
@@ -375,6 +378,12 @@ URL сервера Mekya.
 ### xhttp-opts.host
 
 Имя хоста
+
+### xhttp-opts.max-receive-buffer-per-stream
+
+Опционально. Максимальный буфер приёма HTTP/2 на один поток в байтах, диапазон 0–2147483647. `0` сохраняет значение по умолчанию библиотеки HTTP/2; только для HTTP/2. Увеличение окна может улучшить загрузку при высокой полосе и задержке, но увеличивает расход памяти и задержку.
+
+Если аналогичное поле в `download-settings` не задано, наследуется это значение; явное значение `0` восстанавливает значение библиотеки по умолчанию.
 
 ### xhttp-opts.mode
 

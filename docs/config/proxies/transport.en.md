@@ -133,6 +133,8 @@
       xhttp-opts:
         path: "/"
         host: xxx.com
+        # max-receive-buffer-per-stream: 0 # Bytes; 0 keeps the HTTP/2 library default. HTTP/2 only.
+        # Larger windows may improve high-bandwidth/high-latency downloads but increase memory use and loaded latency.
         # mode: "stream-one" # Available: "stream-one", "stream-up" or "packet-up"
         # headers:
         #   X-Forwarded-For: ""
@@ -164,6 +166,7 @@
         #   h-keep-alive-period: 0
         # download-settings:
         #   ## xhttp part
+        #   max-receive-buffer-per-stream: 8388608 # 8 MiB; omitted inherits above, explicit 0 restores the library default.
         #   path: "/"
         #   host: xxx.com
         #   headers:
@@ -375,6 +378,12 @@ Request path.
 ### xhttp-opts.host
 
 Hostname.
+
+### xhttp-opts.max-receive-buffer-per-stream
+
+Optional. Maximum HTTP/2 receive buffer per stream in bytes, in the range 0–2147483647. `0` keeps the HTTP/2 library default; HTTP/2 only. A larger window may improve high-bandwidth/high-latency downloads but increases memory use and loaded latency.
+
+When the same field in `download-settings` is omitted, this value is inherited; setting it explicitly to `0` restores the library default.
 
 ### xhttp-opts.mode
 
