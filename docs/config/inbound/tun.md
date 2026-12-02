@@ -131,6 +131,7 @@ dns 劫持，将匹配到的连接导入内部 [dns](../dns/index.md) 模块，�
 !!! warning ""
     * 在 `MacOS`/`Windows` 无法自动劫持发往局域网的 dns 请求
     * 在 `Android` 如开启 `私人dns` 则无法自动劫持 dns 请求
+    * `dns-hijack` 只负责把查询导入内部 DNS 模块；当 `dns.enable: false` 时没有服务应答，客户端会收到 SERVFAIL，且不会建立 `enhanced-mode` 的 IP→域名映射。
 
 ## strict-route
 

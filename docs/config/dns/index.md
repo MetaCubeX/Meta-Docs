@@ -56,7 +56,7 @@ dns:
 
 ## enable
 
-是否启用，如为 false，则使用系统 DNS 解析
+是否启用。关闭时，内核自身的域名解析（节点域名、GEOIP 等）会回落到系统 DNS；但 TUN 的 `dns-hijack` 仍会劫持客户端发往 53 端口的查询，此时没有内核 DNS 服务应答，客户端会收到 SERVFAIL，且不会建立 `enhanced-mode` 的 IP→域名映射。若要让客户端正常解析，请保持 `enable: true` 并使用 `nameserver: [system]`，或显式关闭 `dns-hijack`。
 
 ## cache-algorithm
 
