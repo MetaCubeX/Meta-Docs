@@ -132,6 +132,7 @@ DNS hijacking. Redirects matched connections into the internal [DNS](../dns/inde
 !!! warning ""
     * On `MacOS`/`Windows`, it cannot automatically hijack DNS requests sent to the local network.
     * On `Android`, if `Private DNS` is enabled, DNS requests cannot be automatically hijacked.
+    * `dns-hijack` only redirects queries into the internal DNS module. When `dns.enable: false`, no service answers them: clients get SERVFAIL and no `enhanced-mode` IP-to-domain mapping is built.
 
 ## strict-route
 
