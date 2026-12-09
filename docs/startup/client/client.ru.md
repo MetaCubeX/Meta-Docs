@@ -13,7 +13,6 @@
 |[v2rayN](https://github.com/2dust/v2rayN)|поддерживается |
 |[clashtui](https://github.com/JohanChane/clashtui)|поддерживается |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|поддерживается |
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|поддерживается |
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[Diodos](https://github.com/Devi766/Diodos)|поддерживается |
@@ -37,7 +36,6 @@
 |[clash-nyanpasu](https://github.com/keiko233/clash-nyanpasu)|поддерживается |
 |[clashtui](https://github.com/JohanChane/clashtui)|поддерживается |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|поддерживается |
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|поддерживается |
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[Koala Clash](https://github.com/coolcoala/koala-clash)|поддерживается |
@@ -63,7 +61,6 @@
 |[clash-nyanpasu](https://github.com/keiko233/clash-nyanpasu)|поддерживается |
 |[clashtui](https://github.com/JohanChane/clashtui)|поддерживается |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|поддерживается |
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|поддерживается |
 |[mihoro](https://github.com/spencerwooo/mihoro)|поддерживается |
 |[Koala Clash](https://github.com/coolcoala/koala-clash)|поддерживается |
@@ -81,7 +78,6 @@
 
 |Название проекта | Статус поддержки | Примечание |
 |:----|:----|:----|
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[Diodos](https://github.com/Devi766/Diodos-Android)|поддерживается | Закрытый исходный код |
 |[YumeBox](https://github.com/YumeLira/YumeBox)|поддерживается |
