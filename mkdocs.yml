@@ -85,6 +85,9 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
       emoji_index: !!python/name:material.extensions.emoji.twemoji
 
+hooks:
+  - hooks/clients.py
+
 plugins:
   - search
   - awesome-pages

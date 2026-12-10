@@ -2,5 +2,7 @@
 .idea/
 .tool-versions
 .venv/
+__pycache__/
+*.pyc
 site/
 uv.lock
