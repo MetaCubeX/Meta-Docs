@@ -1,0 +1,309 @@
+# Third-party mihomo tools & clients
+# Single source of truth rendered into client.md, client.en.md, and client.ru.md at build time.
+#
+# Entry fields:
+#   name:      Display name
+#   url:       Repository or store URL
+#   status:    maintained | unmaintained
+#   platforms: List of platform IDs defined in `platforms`
+#   note:      (optional) Key in `i18n.notes`, plain string, or {zh, en, ru} map
+
+i18n:
+  columns:
+    project: { zh: 项目名称, en: Project, ru: Название проекта }
+    platforms: { zh: 支持平台, en: Platforms, ru: Платформы }
+    status: { zh: 维护状态, en: Maintenance Status, ru: Статус поддержки }
+    note: { zh: 备注, en: Notes, ru: Примечание }
+  ui:
+    all: { zh: 全部, en: All, ru: Все }
+    filter_platform: { zh: 平台, en: Platform, ru: Платформа }
+    filter_status: { zh: 状态, en: Status, ru: Статус }
+    search_placeholder: { zh: 搜索名称或备注…, en: Search name or notes…, ru: Поиск по названию или примечанию… }
+    count_template: { zh: '共 {shown} / {total} 项', en: 'Showing {shown} / {total}', ru: 'Показано {shown} / {total}' }
+    empty: { zh: 没有符合筛选条件的项目, en: No matching clients found, ru: Подходящие клиенты не найдены }
+  status:
+    maintained: { zh: 维护中, en: Maintained, ru: поддерживается }
+    unmaintained: { zh: 停止维护, en: Unmaintained, ru: поддержка прекращена }
+  notes:
+    closed_source: { zh: 不开源, en: Closed-source, ru: Закрытый исходный код }
+    non_reproducible: { zh: 前端开源，构建不可复现, en: 'Frontend is open-source; build is not reproducible', ru: 'Фронтенд с открытым исходным кодом, сборка невоспроизводима' }
+    inbound_mgmt: { zh: 入站管理, en: Inbound management, ru: Управление входящими подключениями }
+
+platforms:
+  - { id: windows, title: Windows, icon: ':fontawesome-brands-windows:' }
+  - { id: macos, title: MacOS, icon: ':fontawesome-brands-apple:' }
+  - { id: linux, title: Linux, icon: ':fontawesome-brands-linux:' }
+  - { id: android, title: Android, icon: ':fontawesome-brands-android:' }
+  - { id: ios, title: iOS, icon: ':material-apple-ios:' }
+  - id: merlin
+    short_title: Merlin
+    title: { zh: Merlin (KoolCenter 固件/paldier SWRT 固件), en: Merlin (KoolCenter firmware/paldier SWRT firmware), ru: Merlin (прошивка KoolCenter/paldier SWRT) }
+    icon: ':material-router-wireless:'
+  - { id: openwrt, title: OpenWRT, icon: ':simple-openwrt:' }
+  - { id: shell, title: Shell, icon: ':material-console:' }
+  - { id: harmonyos, short_title: HarmonyOS, title: HarmonyOS NEXT(OpenHarmony), icon: ':simple-harmonyos:' }
+  - { id: steamos, title: Steam OS, icon: ':fontawesome-brands-steam:' }
+
+clients:
+  - name: 3m-ui
+    url: https://github.com/kazeyukiro/3m-ui
+    status: maintained
+    platforms: [linux]
+    note: inbound_mgmt
+  - name: akashaProxy
+    url: https://github.com/akashaProxy/akashaProxy
+    status: maintained
+    platforms: [shell]
+  - name: AsteriskMETA
+    url: https://github.com/Asterisk4Magisk/AsteriskMETA
+    status: maintained
+    platforms: [android]
+  - name: Bettbox
+    url: https://github.com/appshubcc/Bettbox
+    status: maintained
+    platforms: [windows, macos, linux, android]
+  - name: Box for Android
+    url: https://github.com/boxproxy/box/
+    status: maintained
+    platforms: [shell]
+  - name: Box for Root
+    url: https://github.com/taamarin/box_for_magisk
+    status: maintained
+    platforms: [shell]
+  - name: Box4
+    url: https://github.com/CHIZI-0618/box4magisk
+    status: maintained
+    platforms: [shell]
+  - name: Clash MIX
+    url: https://github.com/AXEVO/Clash-MIX
+    status: maintained
+    platforms: [shell]
+  - name: Clash Tproxy Android
+    url: https://t.me/e58695/59
+    status: maintained
+    platforms: [shell]
+  - name: clash-nyanpasu
+    url: https://github.com/libnyanpasu/clash-nyanpasu
+    status: maintained
+    platforms: [windows, macos, linux]
+  - name: clash-verge
+    url: https://github.com/MetaCubeX/clash-verge
+    status: unmaintained
+    platforms: [windows, macos, linux]
+  - name: clash-verge-rev
+    url: https://github.com/clash-verge-rev/clash-verge-rev
+    status: maintained
+    platforms: [windows, macos, linux]
+  - name: Clash.Meta for Magisk
+    url: https://t.me/MagiskChangeKing/126
+    status: unmaintained
+    platforms: [shell]
+  - name: ClashBar
+    url: https://github.com/Sitoi/ClashBar
+    status: maintained
+    platforms: [macos]
+  - name: ClashBox
+    url: https://github.com/xiaobaigroup/ClashBox
+    status: maintained
+    platforms: [harmonyos]
+    note: non_reproducible
+  - name: ClashFest
+    url: https://github.com/Nemu-x/ClashFest
+    status: maintained
+    platforms: [android]
+  - name: ClashMac
+    url: https://github.com/666OS/ClashMac
+    status: maintained
+    platforms: [macos]
+    note: closed_source
+  - name: ClashMi
+    url: https://github.com/KaringX/clashmi
+    status: maintained
+    platforms: [windows, macos, linux, android, ios]
+    note: non_reproducible
+  - name: clashN
+    url: https://github.com/2dust/clashN
+    status: unmaintained
+    platforms: [windows]
+  - name: clashtui
+    url: https://github.com/JohanChane/clashtui
+    status: maintained
+    platforms: [windows, macos, linux]
+  - name: ConnectNow
+    url: https://apps.apple.com/app/id6749354119
+    status: maintained
+    platforms: [ios]
+    note: closed_source
+  - name: DeckyClash
+    url: https://github.com/chenx-dust/DeckyClash
+    status: maintained
+    platforms: [steamos]
+  - name: Diodos
+    url: https://github.com/Devi766/Diodos
+    status: maintained
+    platforms: [windows]
+  - name: Diodos
+    url: https://github.com/Devi766/Diodos-Android
+    status: maintained
+    platforms: [android]
+    note: closed_source
+  - name: Everywhere
+    url: https://github.com/NodePassProject/Everywhere
+    status: maintained
+    platforms: [ios]
+  - name: Everywhere
+    url: https://github.com/NodePassProject/Everywhere-macOS
+    status: maintained
+    platforms: [macos]
+  - name: FlClash
+    url: https://github.com/concord-net/FlClash
+    status: maintained
+    platforms: [windows, macos, linux, android]
+  - name: FlClashX
+    url: https://github.com/flclashx/FlClashX
+    status: maintained
+    platforms: [windows, macos, linux, android]
+  - name: Flowvy
+    url: https://github.com/flowvy/desktop
+    status: maintained
+    platforms: [windows, macos, linux]
+    note: closed_source
+  - name: FullCombo Shark
+    url: https://github.com/fcshark-org/openwrt-fchomo
+    status: maintained
+    platforms: [openwrt]
+  - name: GoclashZ
+    url: https://github.com/Zzz-IT/GoclashZ
+    status: maintained
+    platforms: [windows]
+  - name: GUI.for.Clash
+    url: https://github.com/GUI-for-Cores/GUI.for.Clash
+    status: maintained
+    platforms: [windows, macos, linux]
+  - name: Koala Clash
+    url: https://github.com/coolcoala/koala-clash
+    status: maintained
+    platforms: [windows, macos, linux]
+  - name: KumoApp
+    url: https://github.com/AstraFoundry/KumoApp
+    status: maintained
+    platforms: [macos]
+  - name: LinkClashX
+    url: https://apps.apple.com/app/id6757075299
+    status: maintained
+    platforms: [ios]
+    note: closed_source
+  - name: Maodie Launcher
+    url: https://github.com/SherlockChiang/Maodie-Launcher
+    status: maintained
+    platforms: [shell]
+  - name: merlinclashcat
+    url: https://t.me/merlinclashcat
+    status: maintained
+    platforms: [merlin]
+  - name: mihoro
+    url: https://github.com/spencerwooo/mihoro
+    status: maintained
+    platforms: [linux]
+  - name: MikuBox
+    url: https://github.com/HatsuneMikuUwU/MikuBoxForAndroid
+    status: maintained
+    platforms: [android]
+  - name: MonadBox
+    url: https://github.com/MonadBoxLab/MonadBox
+    status: maintained
+    platforms: [android]
+  - name: Nextin
+    url: https://apps.apple.com/app/id6754002454
+    status: maintained
+    platforms: [ios]
+    note: closed_source
+  - name: OpenClash
+    url: https://github.com/vernesong/OpenClash
+    status: maintained
+    platforms: [openwrt]
+  - name: openwrt-clashoo
+    url: https://github.com/kenzok8/openwrt-clashoo
+    status: maintained
+    platforms: [openwrt]
+  - name: openwrt-nekobox
+    url: https://github.com/Thaolga/openwrt-nekobox
+    status: maintained
+    platforms: [openwrt]
+  - name: OpenWrt-nikki
+    url: https://github.com/nikkinikki-org/OpenWrt-nikki
+    status: maintained
+    platforms: [openwrt]
+  - name: Pandora-Box
+    url: https://github.com/snakem982/Pandora-Box
+    status: maintained
+    platforms: [windows, macos, linux]
+  - name: pure-clash
+    url: https://github.com/prime-zt/pure-clash
+    status: maintained
+    platforms: [windows, linux]
+  - name: Rabbit Hole
+    url: https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629
+    status: maintained
+    platforms: [macos, ios]
+    note: closed_source
+  - name: ShadowSocksR Plus+
+    url: https://github.com/fw876/helloworld
+    status: maintained
+    platforms: [openwrt]
+  - name: ShellCrash
+    url: https://github.com/juewuy/ShellCrash
+    status: maintained
+    platforms: [linux, merlin, openwrt, shell]
+  - name: SlClash
+    url: https://github.com/songzhengpei/Slclash
+    status: maintained
+    platforms: [android]
+  - name: SlothClash
+    url: https://github.com/Nemu-x/SlothClash
+    status: maintained
+    platforms: [windows, macos, linux]
+  - name: sparkle
+    url: https://github.com/xishang0128/sparkle
+    status: maintained
+    platforms: [windows, macos, linux]
+  - name: SSClash
+    url: https://github.com/zerolabnet/SSClash
+    status: maintained
+    platforms: [openwrt]
+  - name: Stelliberty
+    url: https://github.com/Kindness-Kismet/stelliberty
+    status: maintained
+    platforms: [windows]
+  - name: Surfing
+    url: https://github.com/GitMetaio/Surfing
+    status: maintained
+    platforms: [shell]
+  - name: Swihomo
+    url: https://github.com/ruattd/swihomo
+    status: maintained
+    platforms: [macos, ios]
+  - name: ToMoon
+    url: https://github.com/YukiCoco/ToMoon
+    status: maintained
+    platforms: [steamos]
+  - name: v2rayN
+    url: https://github.com/2dust/v2rayN
+    status: maintained
+    platforms: [windows]
+  - name: vClash
+    url: https://github.com/vxiaov/vClash
+    status: maintained
+    platforms: [merlin]
+  - name: Xray4Magisk
+    url: https://github.com/Asterisk4Magisk/Xray4Magisk
+    status: unmaintained
+    platforms: [shell]
+  - name: YumeBox
+    url: https://github.com/YumeYucca/YumeBox
+    status: maintained
+    platforms: [android]
+  - name: Zephyr
+    url: https://github.com/Juwan-Hwang/Zephyr
+    status: maintained
+    platforms: [windows, macos, linux]
