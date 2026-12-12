@@ -133,6 +133,8 @@
       xhttp-opts:
         path: "/"
         host: xxx.com
+        # max-receive-buffer-per-stream: 0 # Bytes; 0 keeps the HTTP/2 library default. HTTP/2 only.
+        # Larger windows may improve high-bandwidth/high-latency downloads but increase memory use and loaded latency.
         # mode: "stream-one" # Available: "stream-one", "stream-up" or "packet-up"
         # headers:
         #   X-Forwarded-For: ""
@@ -164,6 +166,7 @@
         #   h-keep-alive-period: 0
         # download-settings:
         #   ## xhttp part
+        #   max-receive-buffer-per-stream: 8388608 # 8 MiB; omitted inherits above, explicit 0 restores the library default.
         #   path: "/"
         #   host: xxx.com
         #   headers:
@@ -376,6 +379,12 @@ Mekya 内部 KCP 参数，字段含义同 [mkcp-opts](#mkcp-opts)
 ### xhttp-opts.host
 
 主机名
+
+### xhttp-opts.max-receive-buffer-per-stream
+
+可选，HTTP/2 每条流的最大接收缓冲区大小，单位为字节，取值范围 0–2147483647；`0` 表示使用 HTTP/2 库的默认值，仅 HTTP/2 生效。增大该值可改善高带宽高延迟下的下载，但会增加内存占用与加载延迟。
+
+`download-settings` 中同名项未设置时继承此处的值，显式设为 `0` 则恢复库默认值。
 
 ### xhttp-opts.mode
 
