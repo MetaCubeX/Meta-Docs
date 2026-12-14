@@ -77,6 +77,7 @@
 |[ClashMi](https://github.com/KaringX/clashmi)|维护中 | 前端开源，构建不可复现 |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|维护中 |
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|维护中 | 入站管理 |
+|[MerlinGate](https://github.com/BiBGroot/MerlinGate)|维护中 | Asuswrt-Merlin 与 Debian 双机透明代理网关，支持按设备分流和故障自动回退 |
 
 ## Android
 
