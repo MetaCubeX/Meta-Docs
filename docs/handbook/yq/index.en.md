@@ -18,16 +18,6 @@ An expression processes a sequence of nodes. Each node has a value and can also
 carry a key, a parent, a path, a YAML tag, comments and a source location. The dot
 `.` means the current node. A pipe `|` passes the results of one operation to the next.
 
-Follow the query through `fruit.yml`.
-
-| Step | Expression at this step | What reaches the next step |
-| --- | --- | --- |
-| Start | `.` | One document |
-| Traverse | `.root.items` | One array of three maps |
-| Iterate | `.[]` | Three separate maps |
-| Filter | `select(.type == "fruit")` | The apple and banana maps |
-| Read | `.name` | Two strings, `apple` and `banana` |
-
 Wrap the pipeline in square brackets to collect its results into one array.
 
 ```bash
