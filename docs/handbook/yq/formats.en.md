@@ -1,4 +1,4 @@
-## Formats {: #formats }
+# Formats {: #formats }
 
 | Format and aliases | Read | Write | Typical use |
 | --- | --- | --- | --- |

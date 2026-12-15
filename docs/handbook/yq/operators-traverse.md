@@ -1,4 +1,4 @@
-## 操作符参考 {: #operator-reference }
+# 操作符参考 {: #operator-reference }
 ### 遍历与读取 {: #traverse-and-read }
 用点号和从零开始的索引沿着路径访问。负数索引从末尾计数。特殊字符、数字键或计算出的名称请用方括号包裹。`.[]` 会输出数组或映射的每个子节点。可选形式 `.[]?` 和 `.key?` 会在值不兼容时抑制错误。读取不存在的字段通常得到 null。带引号的键模式可包含 `*`。关于合并键优先级，见[锚点与别名](operators-advanced.md#anchors-and-aliases)。
 

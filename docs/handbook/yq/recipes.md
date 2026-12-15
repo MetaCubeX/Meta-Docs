@@ -1,4 +1,4 @@
-## 实用配方 {: #recipes }
+# 实用配方 {: #recipes }
 - [查找匹配项](#find-matching-items) · [更新匹配项](#update-matching-items)
 - [修剪树](#prune-a-tree) · [在每一项内部操作](#work-inside-each-item)
 - [按字段排序](#sort-by-a-field) · [构建去重列表](#build-a-distinct-list)

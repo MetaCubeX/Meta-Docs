@@ -1,4 +1,4 @@
-## Tips and troubleshooting {: #tips-and-troubleshooting }
+# Tips and troubleshooting {: #tips-and-troubleshooting }
 
 ### Validate input in a script {: #validate-input-in-a-script }
 

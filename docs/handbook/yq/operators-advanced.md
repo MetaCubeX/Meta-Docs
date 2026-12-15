@@ -1,3 +1,5 @@
+# 文档与元数据
+
 ### 拆分为文档 {: #split-into-documents }
 让每个结果在输出流中拥有自己的文档边界。要为每个数组项输出一个 YAML 文档，请先用 `.[]` 迭代。关于分隔符控制，见[输出格式](formats.md#output-formatting)。
 

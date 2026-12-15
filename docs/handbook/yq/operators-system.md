@@ -1,3 +1,5 @@
+# 系统与变量
+
 ### 环境变量 {: #environment-variables }
 `env(NAME)` 把环境变量值解析为 YAML。`strenv(NAME)` 把它保留为字符串，包括前导零和看起来像布尔值的文本。`envsubst` 展开字符串内 shell 风格的引用。请给表达式加引号，防止 shell 先展开这些引用。
 `envsubst` 的可选设置可以组合使用。

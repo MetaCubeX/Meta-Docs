@@ -1,4 +1,4 @@
-## Commands {: #commands }
+# Commands {: #commands }
 
 ```text
 yq [eval | e] [flags] [expression] [file ...]

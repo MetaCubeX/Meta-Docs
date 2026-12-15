@@ -1,3 +1,5 @@
+# Strings and encoding
+
 ### Dates and times {: #dates-and-times }
 
 Use `now` for the current time, `from_unix` and `to_unix` for seconds since the Unix

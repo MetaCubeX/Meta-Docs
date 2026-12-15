@@ -1,4 +1,4 @@
-## Рецепты {: #recipes }
+# Рецепты {: #recipes }
 - [Найти соответствующие элементы](#find-matching-items) · [Обновить соответствующие элементы](#update-matching-items)
 - [Обрезать дерево](#prune-a-tree) · [Работать внутри каждого элемента](#work-inside-each-item)
 - [Сортировать по полю](#sort-by-a-field) · [Построить список без дубликатов](#build-a-distinct-list)

@@ -1,3 +1,5 @@
+# Aggregate and merge
+
 ### Shuffle {: #shuffle }
 
 Randomise the order of an array. Results vary between runs. The random generator is

@@ -1,4 +1,4 @@
-## Operator reference {: #operator-reference }
+# Operator reference {: #operator-reference }
 
 ### Traverse and read {: #traverse-and-read }
 

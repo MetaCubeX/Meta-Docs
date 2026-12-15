@@ -1,4 +1,4 @@
-## 技巧与排错 {: #tips-and-troubleshooting }
+# 技巧与排错 {: #tips-and-troubleshooting }
 ### 在脚本中校验输入 {: #validate-input-in-a-script }
 单个字符串就是合法的 YAML。当应用程序期待映射或序列时，请显式检查其形状。对于单个文档，`-e` 可让退出状态用于 `if` 语句。
 ```bash

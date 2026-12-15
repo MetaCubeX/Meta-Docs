@@ -1,3 +1,5 @@
+# Documents and metadata
+
 ### Split into documents {: #split-into-documents }
 
 Give each result its own document boundary on the output stream. To emit one YAML

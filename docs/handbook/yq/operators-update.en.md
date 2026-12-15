@@ -1,3 +1,5 @@
+# Construct and update
+
 ### Collect into an array {: #collect-into-an-array }
 
 Collect zero or more results into one sequence. An expression with no matches gives an

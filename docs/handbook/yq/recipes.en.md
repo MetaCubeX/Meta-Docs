@@ -1,4 +1,4 @@
-## Recipes {: #recipes }
+# Recipes {: #recipes }
 
 - [Find matching items](#find-matching-items) · [Update matching items](#update-matching-items)
 - [Prune a tree](#prune-a-tree) · [Work inside each item](#work-inside-each-item)
