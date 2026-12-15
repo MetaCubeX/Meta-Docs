@@ -104,7 +104,7 @@ diff -u <(yq -MP '... comments = "" | sort_keys(..)' base.yml) \
         <(yq -MP '... comments = "" | sort_keys(..)' local.yml)
 ```
 
-### Use the fork in automation {: #use-the-fork-in-automation }
+### Use the yq integrated in mihomo in automation {: #use-the-fork-in-automation }
 
 In a GitHub Actions Bash step with this checkout and Go available, build the
 binary from the checkout. The example writes a single numeric result to the

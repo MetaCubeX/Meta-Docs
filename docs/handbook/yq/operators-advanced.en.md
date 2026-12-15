@@ -36,7 +36,7 @@ Read or set a YAML anchor name or alias without the leading `&` or `*`.
 selected path. Use `explode(.)` before extracting a fragment that would otherwise
 refer to anchors outside it.
 
-The YAML 1.1 merge key `<<` remains widely used. This fork preserves plain
+The YAML 1.1 merge key `<<` remains widely used. The yq integrated in mihomo preserves plain
 `<<:` and an explicit `!!merge` tag when given. Two modes affect both traversal
 and expansion.
 

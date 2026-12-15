@@ -12,8 +12,8 @@
 
 With both formats on `auto`, yq uses the first input’s recognised extension for
 both directions. Standard input and unknown extensions default to YAML. All files
-in a command share one decoder. With an explicit `-p` and automatic output, this
-fork writes YAML for compatibility and may warn on standard error. Set both
+in a command share one decoder. With an explicit `-p` and automatic output, the yq integrated
+in mihomo writes YAML for compatibility and may warn on standard error. Set both
 flags to make conversion predictable, especially for `.ndjson` and `.jsonl` files.
 
 ```bash
@@ -30,7 +30,7 @@ is inside a field.
 Colour is automatic for a terminal. Use `-C` for a colour-aware pager and `-M`
 for plain text. YAML round trips preserve many comments, quotes, anchors and
 styles. Layout and comment placement can change when a document is rewritten.
-This fork uses the Go YAML v3 library. Use anchor names such as `&remember_name`, as a dot in
+The yq integrated in mihomo uses the Go YAML v3 library. Use anchor names such as `&remember_name`, as a dot in
 an anchor name can cause a parse error.
 
 ```bash

@@ -24,7 +24,7 @@ b: dog
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 锚点与别名 {: #anchors-and-aliases }
 读取或设置 YAML 锚点名称或别名，不带开头的 `&` 或 `*`。`explode(path)` 用别名的值替换别名，并移除选中路径下的锚点。在提取片段前使用 `explode(.)`，否则该片段会引用其外部的锚点。
-YAML 1.1 的合并键 `<<` 仍被广泛使用。该分支保留普通的 `<<:` 以及显式标注的 `!!merge` 标签。有两种模式会影响遍历和展开。
+YAML 1.1 的合并键 `<<` 仍被广泛使用。mihomo 集成的 yq 保留普通的 `<<:` 以及显式标注的 `!!merge` 标签。有两种模式会影响遍历和展开。
 - `--yaml-fix-merge-anchor-to-spec=false` 选择默认的旧行为。后面的合并键可以覆盖局部字段。
 - `--yaml-fix-merge-anchor-to-spec=true` 让局部字段优先。对于合并映射的列表，前面的映射优先于后面的。此模式还处理内联合并映射。
 在[遍历与读取](operators-traverse.md#traverse-and-read)中比较同一输入在两种设置下的结果。

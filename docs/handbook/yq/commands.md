@@ -69,7 +69,7 @@ yq edit.yq fruit.yml
 | `-0`, `--nul-output` | 用 NUL 分隔结果。若解包后的标量包含 NUL 则报错。 |
 | `-c`, `--yaml-compact-seq-indent` | 把序列标记 `- ` 计入缩进的一部分。 |
 | `--header-preprocess` | 在求值前收集开头的注释和分隔符。默认开启。 |
-| `--yaml-fix-merge-anchor-to-spec` | 使用修正后的合并键优先级。该分支默认关闭。 |
+| `--yaml-fix-merge-anchor-to-spec` | 使用修正后的合并键优先级。mihomo 集成的 yq 默认关闭。 |
 | `--string-interpolation` | 对表达式字符串中的 `\(expression)` 求值。默认开启。 |
 | `--shell-key-separator TEXT` | 用此文本连接 shell 变量路径的各个部分。默认为 `_`。 |
 | `--security-disable-env-ops` | 禁用 `env`、`strenv` 和 `envsubst`。 |

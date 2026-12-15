@@ -98,7 +98,7 @@ your binary and `yq help eval-all` for command-specific help.
 | `-0`, `--nul-output` | Delimit results with NUL. An unwrapped scalar containing NUL causes an error. |
 | `-c`, `--yaml-compact-seq-indent` | Count the sequence marker `- ` as part of the indentation. |
 | `--header-preprocess` | Collect leading comments and separators before evaluation. On by default. |
-| `--yaml-fix-merge-anchor-to-spec` | Use the corrected merge key precedence. Off by default in this fork. |
+| `--yaml-fix-merge-anchor-to-spec` | Use the corrected merge key precedence. Off by default in the yq integrated in mihomo. |
 | `--string-interpolation` | Evaluate `\(expression)` in expression strings. On by default. |
 | `--shell-key-separator TEXT` | Join shell variable path components with this text. Defaults to `_`. |
 | `--security-disable-env-ops` | Disable `env`, `strenv` and `envsubst`. |
