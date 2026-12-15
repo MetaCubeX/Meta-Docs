@@ -948,7 +948,7 @@ numPets: 3
 ```
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 管道 {: #pipe }
-把左侧的结果送给右侧的表达式。管道可以缩小选择范围，或对同一文档串联修改。关于优先级见[选择赋值方式](index.md#choosing-an-assignment)。
+把左侧的结果送给右侧的表达式。管道可以缩小选择范围，或对同一文档串联修改。
 
 **通过管道读取值**
 ```bash

@@ -63,7 +63,7 @@ diff -u <(yq -MP '... comments = "" | sort_keys(..)' base.yml) \
 
 | 现象 | 检查项 |
 | --- | --- |
-| 只显示被编辑的片段 | 在整个[赋值目标](index.md#choosing-an-assignment)外加上括号。 |
+| 只显示被编辑的片段 | 在整个赋值目标外加上括号。 |
 | 含点的键看起来像路径 | 使用 `.["a.b"]` 或 `.[strenv(KEY)]`。 |
 | 默认值替换了 `false` | [alternative](operators-select.md#alternative) 操作符可同时处理 false 和 null。当 false 有意义时，请检查 `has`。 |
 | 注释似乎消失了 | 用[注释操作符](operators-advanced.md#comments)检查键及其第一个子节点。对标量可尝试 `-r=false`。 |

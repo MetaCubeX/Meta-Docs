@@ -1163,8 +1163,7 @@ numPets: 3
 ### Pipe {: #pipe }
 
 Send the results on the left to the expression on the right. A pipeline can narrow the
-selection or chain changes to the same document. See
-[choosing an assignment](index.md#choosing-an-assignment) for precedence.
+selection or chain changes to the same document.
 
 **Read a value through a pipe**
 ```bash

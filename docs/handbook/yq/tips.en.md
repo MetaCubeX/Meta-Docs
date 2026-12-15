@@ -108,7 +108,7 @@ diff -u <(yq -MP '... comments = "" | sort_keys(..)' base.yml) \
 
 | Symptom | What to check |
 | --- | --- |
-| Only the edited fragment appears | Put parentheses around the entire [assignment target](index.md#choosing-an-assignment). |
+| Only the edited fragment appears | Put parentheses around the entire assignment target. |
 | A key containing a dot looks like a path | Use `.["a.b"]` or `.[strenv(KEY)]`. |
 | A default replaces `false` | The [alternative](operators-select.md#alternative) operator handles both false and null. Test `has` when false is meaningful. |
 | A comment seems to have disappeared | Inspect the key and the first child with [comment operators](operators-advanced.md#comments). Try `-r=false` for a scalar. |
