@@ -4,22 +4,35 @@
 
 ## 基本用法 {: #basic-usage }
 
-下面的表达式读取标准输入中的 YAML，选出 `name` 为 `Foo` 的条目。命令末尾的 `-` 表示从标准输入读取。
+读取配置时，把字段名作为表达式传给 yq。下例读取 `port` 的值；末尾的 `-` 表示从标准输入读取。
 
 ```bash
-yq '.[] | select(.name == "Foo")' - <<'YAML'
-- name: Foo
-  numBuckets: 0
-- name: Bar
-  numBuckets: 0
+yq '.port' - <<'YAML'
+port: 7890
+mode: rule
 YAML
 ```
 
 输出：
 
 ```yaml
-name: Foo
-numBuckets: 0
+7890
+```
+
+修改配置时，用 `=` 给字段赋新值。下例把 `port` 改为 7891，结果写到标准输出。确认无误后，可加 `-i` 直接更新文件。
+
+```bash
+yq '.port = 7891' - <<'YAML'
+port: 7890
+mode: rule
+YAML
+```
+
+输出：
+
+```yaml
+port: 7891
+mode: rule
 ```
 
 ## 目录 {: #contents }

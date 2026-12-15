@@ -5,22 +5,35 @@ This guide is for the yq integrated in mihomo.
 
 ## Basic usage {: #basic-usage }
 
-The expression below reads YAML from standard input and selects the entry whose `name` is `Foo`. The trailing `-` tells yq to read from standard input.
+To read a setting, pass its key to yq as the expression. The example below reads the value of `port`; the trailing `-` means standard input.
 
 ```bash
-yq '.[] | select(.name == "Foo")' - <<'YAML'
-- name: Foo
-  numBuckets: 0
-- name: Bar
-  numBuckets: 0
+yq '.port' - <<'YAML'
+port: 7890
+mode: rule
 YAML
 ```
 
 Output:
 
 ```yaml
-name: Foo
-numBuckets: 0
+7890
+```
+
+To change a setting, assign a new value with `=`. The example below sets `port` to 7891 and writes the result to standard output. Add `-i` to update the file in place once the result is correct.
+
+```bash
+yq '.port = 7891' - <<'YAML'
+port: 7890
+mode: rule
+YAML
+```
+
+Output:
+
+```yaml
+port: 7891
+mode: rule
 ```
 
 ## Contents {: #contents }
