@@ -2,6 +2,7 @@
 ## Указатель операторов {: #operator-index }
 Выберите тему ниже. Каждая запись ведёт к описанию и примерам.
 ### Навигация по документу {: #navigate-a-document }
+
 | Тема | Синтаксис |
 | --- | --- |
 | [Traverse and read](operators-traverse.md#traverse-and-read) | `.key`, `.[]`, `.[index]`, `?` |
@@ -14,7 +15,9 @@
 | [Kind](operators-traverse.md#kind) | `kind` |
 | [Line](operators-traverse.md#line) | `line` |
 | [Column](operators-traverse.md#column) | `column` |
+
 ### Выбор и проверка значений {: #select-and-test-values }
+
 | Тема | Синтаксис |
 | --- | --- |
 | [Select](operators-select.md#select) | `select(test)` |
@@ -28,7 +31,9 @@
 | [Alternative](operators-select.md#alternative) | `//` |
 | [Conditionals](operators-select.md#conditionals) | `if … then … elif … else … end` |
 | [Error](operators-select.md#error) | `error(message)` |
+
 ### Создание и обновление данных {: #construct-and-update-data }
+
 | Тема | Синтаксис |
 | --- | --- |
 | [Pipe](operators-select.md#pipe) | `\|` |
@@ -42,7 +47,9 @@
 | [Omit](operators-update.md#omit) | `omit(keys)` |
 | [Entries](operators-update.md#entries) | `to_entries`, `from_entries`, `with_entries` |
 | [Array to map](operators-update.md#array-to-map) | `array_to_map` |
+
 ### Преобразование коллекций {: #transform-collections }
+
 | Тема | Синтаксис |
 | --- | --- |
 | [Map](operators-update.md#map) | `map`, `map_values` |
@@ -57,7 +64,9 @@
 | [Unique](operators-aggregate.md#unique) | `unique`, `unique_by(expression)` |
 | [Minimum](operators-aggregate.md#minimum) | `min` |
 | [Maximum](operators-aggregate.md#maximum) | `max` |
+
 ### Вычисления и слияние {: #calculate-and-merge }
+
 | Тема | Синтаксис |
 | --- | --- |
 | [Add](operators-aggregate.md#add) | `+`, `+=` |
@@ -67,7 +76,9 @@
 | [Modulo](operators-aggregate.md#modulo) | `%` |
 | [To number](operators-aggregate.md#to-number) | `to_number` |
 | [Dates and times](operators-string.md#dates-and-times) | `now`, `tz`, `with_dtf`, `format_datetime`, `from_unix`, `to_unix` |
+
 ### Работа со строками и внешними данными {: #work-with-strings-and-external-data }
+
 | Тема | Синтаксис |
 | --- | --- |
 | [Strings](operators-string.md#strings) | `split`, `join`, `match`, `capture`, `test`, `sub`, `to_string` |
@@ -77,7 +88,9 @@
 | [Evaluate an expression](operators-system.md#evaluate-an-expression) | `eval(string)` |
 | [Load](operators-system.md#load) | `load`, `load_str`, `load_base64` |
 | [System](operators-system.md#system) | `system(command; args)` |
+
 ### Работа с документами и метаданными YAML {: #handle-documents-and-yaml-metadata }
+
 | Тема | Синтаксис |
 | --- | --- |
 | [Document index](operators-system.md#document-index) | `document_index`, `di` |

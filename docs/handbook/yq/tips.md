@@ -68,6 +68,7 @@ count=$(./yq -e '.root.items | length' fruit.yml)
 printf 'count=%s\n' "$count" >> "$GITHUB_OUTPUT"
 ```
 ### 诊断意外结果 {: #diagnose-unexpected-results }
+
 | 现象 | 检查项 |
 | --- | --- |
 | 只显示被编辑的片段 | 在整个[赋值目标](index.md#choosing-an-assignment)外加上括号。 |
@@ -79,4 +80,5 @@ printf 'count=%s\n' "$count" >> "$GITHUB_OUTPUT"
 | 合并忽略了某个局部值 | 检查[合并键优先级](operators-advanced.md#anchors-and-aliases)并显式选择模式。 |
 | 文件可用但相同数据在管道中失败 | 指定 `-p` 和 `-o`。标准输入没有文件扩展名。 |
 | 模板被意外展开 | 对表达式中字面的 `\(…)` 使用 `--string-interpolation=false`。 |
+
 要了解更多细节，可运行 `yq --debug-node-info '.root.items[0]' fruit.yml`，或加上 `-v` 在标准错误上跟踪求值过程。

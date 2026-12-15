@@ -112,6 +112,7 @@ a: Saturday, 15-Dec-01 at 2:00PM AWST
 ### 字符串 {: #strings }
 在双引号表达式中，`\(expression)` 插入表达式的值。用 `--string-interpolation=false` 可关闭此功能。`upcase` 和 `downcase` 改变大小写，`trim` 去除首尾空白，`startswith` 和 `endswith` 测试字面文本。
 用 `split(separator)` 和 `join(separator)` 在字符串与数组之间转换。匹配和替换时，模式使用 [Go 正则表达式](https://pkg.go.dev/regexp/syntax)。在模式前加 `(?i)` 可进行不区分大小写的搜索。
+
 | 表达式 | 结果 |
 | --- | --- |
 | `test("cat")` | 一个布尔值，指示是否存在匹配。 |
@@ -119,6 +120,7 @@ a: Saturday, 15-Dec-01 at 2:00PM AWST
 | `match("cat"; "g")` | 每个匹配的详细信息。需要时用方括号收集。 |
 | `capture("(?P<name>[a-z]+)")` | 一个由命名捕获组成的映射。 |
 | `sub("(cat)"; "${1}s")` | 用捕获组 1 替换匹配子串后的文本。 |
+
 关于多行 shell 字符串，见[保留引号和末尾换行](tips.md#preserve-quotes-and-trailing-newlines)。
 **把值插入文本**
 ```bash
@@ -398,6 +400,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 编码与解码 {: #encode-and-decode }
 在表达式内把节点转换为字符串，或把字符串解析为节点。这样可编辑嵌在标量中的文档。对于整个文件，请使用[格式参数](formats.md#formats)。
+
 | Format | Decode a string | Encode a value |
 | --- | --- | --- |
 | YAML | `from_yaml`, `@yamld` | `to_yaml`, `to_yaml(4)`, `@yaml` |
@@ -406,6 +409,7 @@ YAML
 | Base64url | `@base64urld` | `@base64url` |
 | URI 查询组件 | `@urid` | `@uri` |
 | Shell 字符串 | — | `@sh` |
+
 `to_yaml` 和 `to_json` 默认缩进为 2，`@json` 使用 0。表达式内的解码器 `from_json` 和 `from_yaml` 共用 YAML 解析器。用 `-p=json` 可按 JSON 解码器解析 JSON 输入流。把 Base64 操作符视为 UTF-8 文本的转换。shell 字符串操作符会为 shell 单词转义文本。关于完整的赋值文档，见[Shell 变量](formats.md#shell-variables)。
 **把值编码为 JSON 字符串**
 ```bash

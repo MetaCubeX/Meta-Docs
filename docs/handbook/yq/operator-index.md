@@ -2,6 +2,7 @@
 ## 操作符索引 {: #operator-index }
 从下面选择一个主题。每个条目都会链接到说明和带示例的用法。
 ### 浏览文档 {: #navigate-a-document }
+
 | 主题 | 语法 |
 | --- | --- |
 | [Traverse and read](operators-traverse.md#traverse-and-read) | `.key`, `.[]`, `.[index]`, `?` |
@@ -14,7 +15,9 @@
 | [Kind](operators-traverse.md#kind) | `kind` |
 | [Line](operators-traverse.md#line) | `line` |
 | [Column](operators-traverse.md#column) | `column` |
+
 ### 选择与测试值 {: #select-and-test-values }
+
 | 主题 | 语法 |
 | --- | --- |
 | [Select](operators-select.md#select) | `select(test)` |
@@ -28,7 +31,9 @@
 | [Alternative](operators-select.md#alternative) | `//` |
 | [Conditionals](operators-select.md#conditionals) | `if … then … elif … else … end` |
 | [Error](operators-select.md#error) | `error(message)` |
+
 ### 构造与更新数据 {: #construct-and-update-data }
+
 | 主题 | 语法 |
 | --- | --- |
 | [Pipe](operators-select.md#pipe) | `\|` |
@@ -42,7 +47,9 @@
 | [Omit](operators-update.md#omit) | `omit(keys)` |
 | [Entries](operators-update.md#entries) | `to_entries`, `from_entries`, `with_entries` |
 | [Array to map](operators-update.md#array-to-map) | `array_to_map` |
+
 ### 转换集合 {: #transform-collections }
+
 | 主题 | 语法 |
 | --- | --- |
 | [Map](operators-update.md#map) | `map`, `map_values` |
@@ -57,7 +64,9 @@
 | [Unique](operators-aggregate.md#unique) | `unique`, `unique_by(expression)` |
 | [Minimum](operators-aggregate.md#minimum) | `min` |
 | [Maximum](operators-aggregate.md#maximum) | `max` |
+
 ### 计算与合并 {: #calculate-and-merge }
+
 | 主题 | 语法 |
 | --- | --- |
 | [Add](operators-aggregate.md#add) | `+`, `+=` |
@@ -67,7 +76,9 @@
 | [Modulo](operators-aggregate.md#modulo) | `%` |
 | [To number](operators-aggregate.md#to-number) | `to_number` |
 | [Dates and times](operators-string.md#dates-and-times) | `now`, `tz`, `with_dtf`, `format_datetime`, `from_unix`, `to_unix` |
+
 ### 处理字符串与外部数据 {: #work-with-strings-and-external-data }
+
 | 主题 | 语法 |
 | --- | --- |
 | [Strings](operators-string.md#strings) | `split`, `join`, `match`, `capture`, `test`, `sub`, `to_string` |
@@ -77,7 +88,9 @@
 | [Evaluate an expression](operators-system.md#evaluate-an-expression) | `eval(string)` |
 | [Load](operators-system.md#load) | `load`, `load_str`, `load_base64` |
 | [System](operators-system.md#system) | `system(command; args)` |
+
 ### 处理文档与 YAML 元数据 {: #handle-documents-and-yaml-metadata }
+
 | 主题 | 语法 |
 | --- | --- |
 | [Document index](operators-system.md#document-index) | `document_index`, `di` |

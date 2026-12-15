@@ -46,6 +46,7 @@ yq edit.yq fruit.yml
 如果第一个参数是以 `.yq` 结尾的既有文件，它会被当作表达式文件。在 Unix 上，独立脚本可以以 `#!/usr/bin/env yq` 开头，并用 `chmod +x edit.yq` 设为可执行。请保留 `.yq` 后缀。当表达式看起来像一个已有文件名时，请使用 `--expression`。对于以短横线开头的位置参数，请在它前面加上 `--`，例如 `yq -n -- '-1 + 2'`。
 ### 参数参考 {: #flag-reference }
 布尔参数接受 `=true` 或 `=false`。用 `yq --help` 查看你所用二进制文件支持的选项，用 `yq help eval-all` 查看命令专属帮助。
+
 | 选项 | 作用 |
 | --- | --- |
 | `-h`, `--help` | 打印帮助。 |
@@ -76,6 +77,7 @@ yq edit.yq fruit.yml
 | `--security-disable-file-ops` | 禁用文件加载操作符。 |
 | `--security-enable-system-operator` | 允许 `system` 运行外部程序。默认关闭。 |
 | `--security-force-never-escape-shell-output` | 配合 `-o=shell -r` 使用时不转义值。用于 shell 执行时不安全。 |
+
 ### 安全 {: #security }
 把表达式当作代码对待。用 `strenv` 或作为输入数据传入用户提供的值。对于字段名，使用形如 `.[strenv(KEY)]` 的动态键。只对你信任的表达式使用 `eval(strenv(EXPR))`。
 ```bash

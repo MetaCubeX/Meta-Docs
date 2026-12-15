@@ -2,11 +2,13 @@
 ### 环境变量 {: #environment-variables }
 `env(NAME)` 把环境变量值解析为 YAML。`strenv(NAME)` 把它保留为字符串，包括前导零和看起来像布尔值的文本。`envsubst` 展开字符串内 shell 风格的引用。请给表达式加引号，防止 shell 先展开这些引用。
 `envsubst` 的可选设置可以组合使用。
+
 | 设置 | 行为 |
 | --- | --- |
 | `nu` | 报告未设置的变量，除非提供了默认值。 |
 | `ne` | 报告被设置为空字符串的变量。 |
 | `ff` | 在第一个错误处停止。默认收集所有错误。 |
+
 用 `${NAME-default}` 在 `NAME` 未设置时提供值。以下例子假定 `myenvnonexisting`、`notThere` 和 `alsoNotThere` 都未设置。要对文档中所有字符串值替换变量，可对匹配的节点应用相对更新。
 ```bash
 yq '(.. | select(tag == "!!str")) |= envsubst(nu,ne)' config.yml
