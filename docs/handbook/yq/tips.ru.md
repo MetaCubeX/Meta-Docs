@@ -59,13 +59,6 @@ yq ea '(.. line_comment |= filename + ":" + line) |
 diff -u <(yq -MP '... comments = "" | sort_keys(..)' base.yml) \
         <(yq -MP '... comments = "" | sort_keys(..)' local.yml)
 ```
-### Использование yq, интегрированного в mihomo, в автоматизации {: #use-the-fork-in-automation }
-В шаге Bash GitHub Actions с этим репозиторием и доступным Go соберите бинарный файл из рабочей копии. Пример записывает один числовой результат в outputs шага, используя файл.
-```bash
-go build -o ./yq .
-count=$(./yq -e '.root.items | length' fruit.yml)
-printf 'count=%s\n' "$count" >> "$GITHUB_OUTPUT"
-```
 ### Диагностика неожиданных результатов {: #diagnose-unexpected-results }
 
 | Симптом | Что проверить |

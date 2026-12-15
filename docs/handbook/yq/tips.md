@@ -59,13 +59,6 @@ yq ea '(.. line_comment |= filename + ":" + line) |
 diff -u <(yq -MP '... comments = "" | sort_keys(..)' base.yml) \
         <(yq -MP '... comments = "" | sort_keys(..)' local.yml)
 ```
-### 在自动化中使用 mihomo 集成的 yq {: #use-the-fork-in-automation }
-在检出该目录并装有 Go 的 GitHub Actions Bash 步骤中，从检出目录构建二进制文件；示例使用样例文件，把单个数值结果写入步骤的 outputs。
-```bash
-go build -o ./yq .
-count=$(./yq -e '.root.items | length' fruit.yml)
-printf 'count=%s\n' "$count" >> "$GITHUB_OUTPUT"
-```
 ### 诊断意外结果 {: #diagnose-unexpected-results }
 
 | 现象 | 检查项 |
