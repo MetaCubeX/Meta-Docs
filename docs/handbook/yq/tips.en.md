@@ -108,7 +108,7 @@ diff -u <(yq -MP '... comments = "" | sort_keys(..)' base.yml) \
 
 In a GitHub Actions Bash step with this checkout and Go available, build the
 binary from the checkout. The example writes a single numeric result to the
-step’s outputs using the sample file from [Quick start](index.md#quick-start).
+step’s outputs using the sample file.
 
 ```bash
 go build -o ./yq .

@@ -5,71 +5,12 @@ This guide is for the yq integrated in mihomo.
 
 ## Contents {: #contents }
 
-- [Quick start](#quick-start) · [How expressions work](#how-expressions-work)
+- [How expressions work](#how-expressions-work)
 - [Commands](commands.md) · [Expression files](commands.md#expression-files) · [Flag reference](commands.md#flag-reference) · [Security](commands.md#security)
 - [Formats](formats.md) · [Output formatting](formats.md#output-formatting) · [Front matter](formats.md#front-matter)
 - [JSON and JSON Lines](formats.md#json-and-json-lines) · [Base64](formats.md#base64) · [Base64url](formats.md#base64url) · [URI encoding](formats.md#uri-encoding) · [Shell variables](formats.md#shell-variables)
 - [Recipes](recipes.md) · [Tips and troubleshooting](tips.md)
 - [Operator index](operator-index.md) · [Operators](operators-traverse.md)
-
-## Quick start
-
-Build from a checkout of this fork with Go 1.20.14 or a compatible newer toolchain.
-Run `./yq` from that directory, or put the binary on your `PATH`.
-
-```bash
-go build -o yq .
-./yq --help
-```
-
-Save this document as `fruit.yml` for the next few examples.
-
-```yaml
-root:
-  items:
-    - name: apple
-      type: fruit
-    - name: carrot
-      type: vegetable
-    - name: banana
-      type: fruit
-```
-
-```bash
-# Read one field
-yq '.root.items[0].name' fruit.yml
-
-# List the names of all fruit
-yq '.root.items[] | select(.type == "fruit") | .name' fruit.yml
-
-# Print a compact JSON array
-yq -o=json -I=0 '[.root.items[].name]' fruit.yml
-
-# Preview a change, passing a shell value as data
-NAME=pear yq '.root.items[0].name = strenv(NAME)' fruit.yml
-
-# Create a document without reading a file
-yq -n '.root.items[0] = {"name": "apple", "type": "fruit"}'
-```
-
-Edits go to standard output by default. Add `-i` to replace the first input file
-after checking the result. Redirecting output to the input path with `>` can truncate
-the file before yq reads it. To try an in-place edit on a copy, run the following
-in a scratch directory.
-
-```bash
-cp fruit.yml edited.yml
-NAME=pear yq -i '.root.items[0].name = strenv(NAME)' edited.yml
-yq '.root.items[0].name' edited.yml
-```
-
-**Reading the examples.** The examples use Bash quoting. Single quotes protect the
-expression from the shell. Double quotes inside an expression mark string literals.
-A lone `-` reads standard input. In the format examples, recipes and operator reference,
-the block after each command shows its output with terminal colours removed.
-Errors and variable results are labelled. Diagnostic warnings, including warnings
-about legacy merge behaviour, are omitted. Save any named inputs in a scratch
-directory before running that example. Each example starts with fresh inputs.
 
 ## How expressions work
 
@@ -77,7 +18,7 @@ An expression processes a sequence of nodes. Each node has a value and can also
 carry a key, a parent, a path, a YAML tag, comments and a source location. The dot
 `.` means the current node. A pipe `|` passes the results of one operation to the next.
 
-Follow the query from the quick start through `fruit.yml`.
+Follow the query through `fruit.yml`.
 
 | Step | Expression at this step | What reaches the next step |
 | --- | --- | --- |

@@ -60,7 +60,7 @@ diff -u <(yq -MP '... comments = "" | sort_keys(..)' base.yml) \
         <(yq -MP '... comments = "" | sort_keys(..)' local.yml)
 ```
 ### 在自动化中使用该分支 {: #use-the-fork-in-automation }
-在包含此检出目录且安装了 Go 的 GitHub Actions Bash 步骤中，从检出目录构建二进制文件。示例使用[快速开始](index.md#quick-start)中的示例文件，将单个数值结果写入步骤的 outputs。
+在包含此检出目录且安装了 Go 的 GitHub Actions Bash 步骤中，从检出目录构建二进制文件。示例使用示例文件，将单个数值结果写入步骤的 outputs。
 ```bash
 go build -o ./yq .
 count=$(./yq -e '.root.items | length' fruit.yml)

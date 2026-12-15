@@ -60,7 +60,7 @@ diff -u <(yq -MP '... comments = "" | sort_keys(..)' base.yml) \
         <(yq -MP '... comments = "" | sort_keys(..)' local.yml)
 ```
 ### Использование форка в автоматизации {: #use-the-fork-in-automation }
-В шаге Bash GitHub Actions с этим репозиторием и доступным Go соберите бинарный файл из рабочей копии. Пример записывает один числовой результат в outputs шага, используя файл из раздела [Быстрый старт](index.md#quick-start).
+В шаге Bash GitHub Actions с этим репозиторием и доступным Go соберите бинарный файл из рабочей копии. Пример записывает один числовой результат в outputs шага, используя файл.
 ```bash
 go build -o ./yq .
 count=$(./yq -e '.root.items | length' fruit.yml)
