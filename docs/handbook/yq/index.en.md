@@ -3,6 +3,26 @@
 Use `yq` to read, filter, edit and combine structured data from the command line.
 This guide is for the yq integrated in mihomo.
 
+## Basic usage {: #basic-usage }
+
+The expression below reads YAML from standard input and selects the entry whose `name` is `Foo`. The trailing `-` tells yq to read from standard input.
+
+```bash
+yq '.[] | select(.name == "Foo")' - <<'YAML'
+- name: Foo
+  numBuckets: 0
+- name: Bar
+  numBuckets: 0
+YAML
+```
+
+Output:
+
+```yaml
+name: Foo
+numBuckets: 0
+```
+
 ## Contents {: #contents }
 
 - [Commands](commands.md) · [Expression files](commands.md#expression-files) · [Flag reference](commands.md#flag-reference) · [Security](commands.md#security)
