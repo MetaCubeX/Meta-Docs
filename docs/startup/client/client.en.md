@@ -13,7 +13,6 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[v2rayN](https://github.com/2dust/v2rayN)|Maintained |
 |[clashtui](https://github.com/JohanChane/clashtui)|Maintained |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|Maintained |
-|[FlClash](https://github.com/chen08209/FlClash)|Maintained |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|Maintained |
 |[ClashMi](https://github.com/KaringX/clashmi)|Maintained | Frontend is open-source; build is not reproducible |
 |[Diodos](https://github.com/Devi766/Diodos)|Maintained |
@@ -37,7 +36,6 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[clash-nyanpasu](https://github.com/keiko233/clash-nyanpasu)|Maintained |
 |[clashtui](https://github.com/JohanChane/clashtui)|Maintained |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|Maintained |
-|[FlClash](https://github.com/chen08209/FlClash)|Maintained |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|Maintained |
 |[ClashMi](https://github.com/KaringX/clashmi)|Maintained | Frontend is open-source; build is not reproducible |
 |[Koala Clash](https://github.com/coolcoala/koala-clash)|Maintained |
@@ -63,7 +61,6 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[clash-nyanpasu](https://github.com/keiko233/clash-nyanpasu)|Maintained |
 |[clashtui](https://github.com/JohanChane/clashtui)|Maintained |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|Maintained |
-|[FlClash](https://github.com/chen08209/FlClash)|Maintained |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|Maintained |
 |[mihoro](https://github.com/spencerwooo/mihoro)|Maintained |
 |[Koala Clash](https://github.com/coolcoala/koala-clash)|Maintained |
@@ -81,7 +78,6 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 
 |Project | Maintenance Status | Notes |
 |:----|:----|:----|
-|[FlClash](https://github.com/chen08209/FlClash)|Maintained |
 |[ClashMi](https://github.com/KaringX/clashmi)|Maintained | Frontend is open-source; build is not reproducible |
 |[Diodos](https://github.com/Devi766/Diodos-Android)|Maintained | Closed-source  |
 |[YumeBox](https://github.com/YumeLira/YumeBox)|Maintained |

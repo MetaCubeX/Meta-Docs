@@ -13,7 +13,6 @@
 |[v2rayN](https://github.com/2dust/v2rayN)|维护中 |
 |[clashtui](https://github.com/JohanChane/clashtui)|维护中 |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|维护中 |
-|[FlClash](https://github.com/chen08209/FlClash)|维护中 |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|维护中 |
 |[ClashMi](https://github.com/KaringX/clashmi)|维护中 | 前端开源，构建不可复现 |
 |[Diodos](https://github.com/Devi766/Diodos)|维护中 |
@@ -37,7 +36,6 @@
 |[clash-nyanpasu](https://github.com/keiko233/clash-nyanpasu)|维护中 |
 |[clashtui](https://github.com/JohanChane/clashtui)|维护中 |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|维护中 |
-|[FlClash](https://github.com/chen08209/FlClash)|维护中 |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|维护中 |
 |[ClashMi](https://github.com/KaringX/clashmi)|维护中 | 前端开源，构建不可复现 |
 |[Koala Clash](https://github.com/coolcoala/koala-clash)|维护中 |
@@ -64,7 +62,6 @@
 |[clash-nyanpasu](https://github.com/keiko233/clash-nyanpasu)|维护中 |
 |[clashtui](https://github.com/JohanChane/clashtui)|维护中 |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|维护中 |
-|[FlClash](https://github.com/chen08209/FlClash)|维护中 |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|维护中 |
 |[mihoro](https://github.com/spencerwooo/mihoro)|维护中 |
 |[Koala Clash](https://github.com/coolcoala/koala-clash)|维护中 |
@@ -82,7 +79,6 @@
 
 |项目名称 | 维护状态 | 备注 |
 |:----|:----|:----|
-|[FlClash](https://github.com/chen08209/FlClash)|维护中 |
 |[ClashMi](https://github.com/KaringX/clashmi)|维护中 | 前端开源，构建不可复现 |
 |[Diodos](https://github.com/Devi766/Diodos-Android)|维护中 | 不开源 |
 |[YumeBox](https://github.com/YumeLira/YumeBox)|维护中 |
