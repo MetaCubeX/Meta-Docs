@@ -1,4 +1,3 @@
-# yq for MetaCubeX
 ## Рецепты {: #recipes }
 - [Найти соответствующие элементы](#find-matching-items) · [Обновить соответствующие элементы](#update-matching-items)
 - [Обрезать дерево](#prune-a-tree) · [Работать внутри каждого элемента](#work-inside-each-item)

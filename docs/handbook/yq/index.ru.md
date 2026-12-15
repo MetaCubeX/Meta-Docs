@@ -1,6 +1,6 @@
-# yq for MetaCubeX
+# yq for mihomo
 
-Используйте `yq` для чтения, фильтрации, редактирования и объединения структурированных данных из командной строки. Это руководство адаптировано из [документации yq v4 Майка Фараха](https://mikefarah.gitbook.io/yq/) для `github.com/metacubex/yq` и охватывает форматы, команды и операторы сборки этого форка по умолчанию.
+Используйте `yq` для чтения, фильтрации, редактирования и объединения структурированных данных из командной строки. Это руководство предназначено для yq, интегрированного в mihomo.
 
 ## Содержание {: #contents }
 
@@ -9,7 +9,7 @@
 - [Форматы](formats.md) · [Форматирование вывода](formats.md#output-formatting) · [Front matter](formats.md#front-matter)
 - [JSON и JSON Lines](formats.md#json-and-json-lines) · [Base64](formats.md#base64) · [Base64url](formats.md#base64url) · [URI-кодирование](formats.md#uri-encoding) · [Переменные Shell](formats.md#shell-variables)
 - [Рецепты](recipes.md) · [Советы и устранение неполадок](tips.md)
-- [Указатель операторов](operator-index.md) · [Операторы](operators-traverse.md) · [Источники и лицензия](#sources-and-licence)
+- [Указатель операторов](operator-index.md) · [Операторы](operators-traverse.md)
 
 ## Быстрый старт {: #quick-start }
 
@@ -107,7 +107,3 @@ yq '(.root.items[] | select(.name == "apple") | .name) = "pear"' fruit.yml
 ```
 
 Используйте [with](operators-update.md#with), чтобы внести несколько изменений в один выбранный узел, или [variables](operators-system.md#variables), чтобы другая часть документа оставалась в области видимости.
-
-## Источники и лицензия {: #sources-and-licence }
-
-Адаптировано из [yq v4 Майка Фараха и соавторов](https://mikefarah.gitbook.io/yq/). Примеры отражают команды и сценарии тестирования форка MetaCubeX. Применяется [лицензия MIT](https://github.com/metacubex/yq/blob/meta-v4.55.1/LICENSE) проекта.

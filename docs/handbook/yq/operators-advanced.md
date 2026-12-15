@@ -1,11 +1,12 @@
-# yq for MetaCubeX
 ### 拆分为文档 {: #split-into-documents }
 让每个结果在输出流中拥有自己的文档边界。要为每个数组项输出一个 YAML 文档，请先用 `.[]` 迭代。关于分隔符控制，见[输出格式](formats.md#output-formatting)。
+
 **拆分空输入**
 ```bash
 yq --null-input 'split_doc'
 ```
 无输出。
+
 **为每个数组项输出一个文档**
 ```bash
 yq '.[] | split_doc' - <<'YAML'
@@ -25,6 +26,7 @@ YAML 1.1 的合并键 `<<` 仍被广泛使用。此分支保留普通的 `<<:` �
 - `--yaml-fix-merge-anchor-to-spec=false` 选择默认的旧行为。后面的合并键可以覆盖局部字段。
 - `--yaml-fix-merge-anchor-to-spec=true` 让局部字段优先。对于合并映射的列表，前面的映射优先于后面的。此模式还处理内联合并映射。
 在[遍历与读取](operators-traverse.md#traverse-and-read)中比较同一输入在两种设置下的结果。
+
 **合并一个映射**
 ```bash
 yq '.[4] | explode(.)' - <<'YAML'
@@ -369,6 +371,7 @@ c: 42
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 注释 {: #comments }
 读取或设置节点之前、旁边或之后的注释。解析器可能把注释附加到映射键或第一个数组元素上。用 `...` 和 `is_key` 定位它。设置 `... comments = ""` 会清除键和值上的所有三种注释。
+
 **设置行注释**
 ```bash
 printf '%s\n' 'a: cat' | yq '.a line_comment="single"' -
@@ -598,6 +601,7 @@ no really
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 样式 {: #style }
 读取或设置 YAML 的表现形式。字符串样式包括 `double`、`single`、`literal` 和 `folded`。用 `flow` 表示紧凑集合，用 `tagged` 表示显式标签。设置空样式可恢复自动格式化。用 `...` 可包含映射键。
+
 **设置值及其样式**
 ```bash
 yq '.a.b = "new" | .a.b style="double"' - <<'YAML'
@@ -864,6 +868,7 @@ single
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 标签 {: #tag }
 读取或设置 YAML 标签，如 `!!str`、`!!int` 和 `!!bool`。`type` 是 `tag` 的别名。用[kind](operators-traverse.md#kind) 可独立于自定义标签查询底层结构。
+
 **读取标签**
 ```bash
 yq '.. | tag' - <<'YAML'

@@ -1,5 +1,3 @@
-# yq for MetaCubeX
-
 ### Environment variables {: #environment-variables }
 
 `env(NAME)` parses the environment value as YAML. `strenv(NAME)` keeps it as a string,
@@ -25,7 +23,6 @@ yq '(.. | select(tag == "!!str")) |= envsubst(nu,ne)' config.yml
 ```
 
 **Read a string**
-
 ```bash
 myenv="cat meow" yq --null-input '.a = env(myenv)'
 ```
@@ -35,7 +32,6 @@ a: cat meow
 ```
 
 **Read a boolean**
-
 ```bash
 myenv="true" yq --null-input '.a = env(myenv)'
 ```
@@ -45,7 +41,6 @@ a: true
 ```
 
 **Read a number**
-
 ```bash
 myenv="12" yq --null-input '.a = env(myenv)'
 ```
@@ -55,7 +50,6 @@ a: 12
 ```
 
 **Read a YAML map**
-
 ```bash
 myenv="{b: fish}" yq --null-input '.a = env(myenv)'
 ```
@@ -65,7 +59,6 @@ a: {b: fish}
 ```
 
 **Keep boolean text as a string**
-
 ```bash
 myenv="true" yq --null-input '.a = strenv(myenv)'
 ```
@@ -75,7 +68,6 @@ a: "true"
 ```
 
 **Keep numeric text as a string**
-
 ```bash
 myenv="12" yq --null-input '.a = strenv(myenv)'
 ```
@@ -85,7 +77,6 @@ a: "12"
 ```
 
 **Update a trusted path from the environment**
-
 ```bash
 pathEnv=".a.b[0].name" valueEnv="moo" yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
 a:
@@ -103,7 +94,6 @@ a:
 ```
 
 **Read a field by name**
-
 ```bash
 myenv="cat" yq '.[env(myenv)]' - <<'YAML'
 cat: meow
@@ -116,7 +106,6 @@ meow
 ```
 
 **Expand a variable in text**
-
 ```bash
 myenv="cat" yq --null-input '"the ${myenv} meows" | envsubst'
 ```
@@ -126,7 +115,6 @@ the cat meows
 ```
 
 **Expand an unset variable**
-
 ```bash
 yq --null-input '"the ${myenvnonexisting} meows" | envsubst'
 ```
@@ -136,7 +124,6 @@ the  meows
 ```
 
 **Reject an unset variable with `nu`**
-
 ```bash
 yq --null-input '"the ${myenvnonexisting} meows" | envsubst(nu)'
 ```
@@ -148,7 +135,6 @@ Error: variable ${myenvnonexisting} not set
 ```
 
 **Allow an unset variable with `ne`**
-
 ```bash
 yq --null-input '"the ${myenvnonexisting} meows" | envsubst(ne)'
 ```
@@ -158,7 +144,6 @@ the  meows
 ```
 
 **Reject an empty string with `ne`**
-
 ```bash
 myenv="" yq --null-input '"the ${myenv} meows" | envsubst(ne)'
 ```
@@ -170,7 +155,6 @@ Error: variable ${myenv} set but empty
 ```
 
 **Supply a default for an unset variable**
-
 ```bash
 yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst'
 ```
@@ -180,7 +164,6 @@ the dog meows
 ```
 
 **Use a default with `nu`**
-
 ```bash
 yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst(nu)'
 ```
@@ -190,7 +173,6 @@ the dog meows
 ```
 
 **Apply `ne` to a set but empty variable**
-
 ```bash
 myEmptyEnv="" yq --null-input '"the ${myEmptyEnv-dog} meows" | envsubst(ne)'
 ```
@@ -202,7 +184,6 @@ Error: variable ${myEmptyEnv} set but empty
 ```
 
 **Substitute inside a document**
-
 ```bash
 printf '%s\n' 'v: ${myenv}' | myenv="cat meow" yq '.v |= envsubst' -
 ```
@@ -212,7 +193,6 @@ v: cat meow
 ```
 
 **Collect all substitution errors**
-
 ```bash
 yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu)'
 ```
@@ -225,7 +205,6 @@ variable ${alsoNotThere} not set
 ```
 
 **Stop at the first substitution error**
-
 ```bash
 yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu,ff)'
 ```
@@ -237,7 +216,6 @@ Error: variable ${notThere} not set
 ```
 
 **Disable `env`**
-
 ```bash
 yq --security-disable-env-ops --null-input 'env(MYENV)'
 ```
@@ -249,7 +227,6 @@ Error: env operations have been disabled
 ```
 
 **Disable `strenv`**
-
 ```bash
 yq --security-disable-env-ops --null-input 'strenv(MYENV)'
 ```
@@ -261,7 +238,6 @@ Error: env operations have been disabled
 ```
 
 **Disable `envsubst`**
-
 ```bash
 yq --security-disable-env-ops --null-input '"value: ${MYENV}" | envsubst'
 ```
@@ -281,7 +257,6 @@ Bind a value with `as` while leaving the input available to the next expression.
 quotes keep `$name` intact.
 
 **Bind one value**
-
 ```bash
 printf '%s\n' 'a: cat' | yq '.a as $foo | $foo' -
 ```
@@ -291,7 +266,6 @@ cat
 ```
 
 **Bind multiple values**
-
 ```bash
 yq '.[] as $foo | $foo' - <<'YAML'
 - cat
@@ -305,7 +279,6 @@ dog
 ```
 
 **Use a variable for lookups**
-
 ```bash
 yq '.realnames as $names | .posts[] | {"title":.title, "author": $names[.author]}' - <<'YAML'
 "posts":
@@ -327,7 +300,6 @@ author: Person McPherson
 ```
 
 **Swap two values**
-
 ```bash
 yq '.a as $x  | .b as $y | .b = $x | .a = $y' - <<'YAML'
 a: a_value
@@ -341,7 +313,6 @@ b: a_value
 ```
 
 **Refer to the same path several times**
-
 ```bash
 yq '.a.b ref $x | $x = "new" | $x style="double"' - <<'YAML'
 a:
@@ -365,7 +336,6 @@ operator is distinct from the [eval command](commands.md#evaluate). Only evaluat
 expressions. For a dynamic field name use `.[strenv(KEY)]`.
 
 **Evaluate a path stored in a field**
-
 ```bash
 yq 'eval(.pathExp)' - <<'YAML'
 pathExp: .a.b[] | select(.name == "cat")
@@ -381,7 +351,6 @@ name: cat
 ```
 
 **Update a path from the environment**
-
 ```bash
 pathEnv=".a.b[0].name" valueEnv="moo" yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
 a:
@@ -417,7 +386,6 @@ printf '%s' 'bXkgc2VjcmV0IGNoaWxsaSByZWNpcGUgaXMuLi4u' > base64.txt
 ```
 
 **Load a document from a field naming a file**
-
 ```bash
 printf '%s\n' 'myFile: thing.yml' | yq 'load(.myFile)' -
 ```
@@ -428,7 +396,6 @@ b: cool.
 ```
 
 **Replace one reference**
-
 ```bash
 yq '.something |= load("./" + .file)' - <<'YAML'
 something:
@@ -443,7 +410,6 @@ something:
 ```
 
 **Replace references recursively**
-
 ```bash
 yq '(.. | select(has("file"))) |= load("./" + .file)' - <<'YAML'
 something:
@@ -465,7 +431,6 @@ over:
 ```
 
 **Load the contents as a string**
-
 ```bash
 yq '.something |= load_str("./" + .file)' - <<'YAML'
 something:
@@ -480,7 +445,6 @@ something: |-
 ```
 
 **Decode a Base64 file**
-
 ```bash
 printf '%s\n' 'cool: things' | yq '.more_stuff = load_base64("base64.txt")' -
 ```
@@ -491,7 +455,6 @@ more_stuff: my secret chilli recipe is....
 ```
 
 **Disable `load`**
-
 ```bash
 yq --security-disable-file-ops --null-input 'load("thing.yml")'
 ```
@@ -503,7 +466,6 @@ Error: file operations have been disabled
 ```
 
 **Disable `load_str`**
-
 ```bash
 yq --security-disable-file-ops --null-input 'load_str("thing.yml")'
 ```
@@ -515,7 +477,6 @@ Error: file operations have been disabled
 ```
 
 **Disable `load_base64`**
-
 ```bash
 yq --security-disable-file-ops --null-input 'load_base64("base64.txt")'
 ```
@@ -551,7 +512,6 @@ yq -n --security-enable-system-operator 'system("echo"; ["hello", "world"])'
 ```
 
 **Try running a command with the default permissions**
-
 ```bash
 printf '%s\n' 'country: Australia' | yq '.country = system("echo"; "test")' -
 ```
@@ -571,7 +531,6 @@ update a single document while keeping the others, use
 `(select(di == 1) | .field) = "new"`.
 
 **Read the document index**
-
 ```bash
 yq '.a | document_index' - <<'YAML'
 a: cat
@@ -587,7 +546,6 @@ YAML
 ```
 
 **Read the index with `di`**
-
 ```bash
 yq '.a | di' - <<'YAML'
 a: cat
@@ -603,7 +561,6 @@ YAML
 ```
 
 **Filter by document index**
-
 ```bash
 yq 'select(document_index == 1)' - <<'YAML'
 a: cat
@@ -617,7 +574,6 @@ a: frog
 ```
 
 **Filter with `di`**
-
 ```bash
 yq 'select(di == 1)' - <<'YAML'
 a: cat
@@ -631,7 +587,6 @@ a: frog
 ```
 
 **Include the document index with each match**
-
 ```bash
 yq '.a | ({"match": ., "doc": document_index})' - <<'YAML'
 a: cat

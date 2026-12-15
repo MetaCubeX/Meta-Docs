@@ -1,5 +1,3 @@
-# yq for MetaCubeX
-
 ## Formats {: #formats }
 
 | Format and aliases | Read | Write | Typical use |
@@ -144,7 +142,6 @@ across documents. Comments disappear and aliases expand when writing JSON.
 For block-style YAML from JSON, add `-P -o=yaml`.
 
 **Read a JSON object**
-
 ```bash
 printf '%s\n' '{"cat": "meow"}' | yq -p=json -o=yaml -
 ```
@@ -154,7 +151,6 @@ cat: meow
 ```
 
 **Read nested JSON**
-
 ```bash
 printf '%s\n' '{"a":"Easy! as one two three","b":{"c":2,"d":[3,4]}}' | yq -p=json -o=yaml -
 ```
@@ -169,7 +165,6 @@ b:
 ```
 
 **Write JSON**
-
 ```bash
 printf '%s\n' 'cat: meow' | yq -o=json '.' -
 ```
@@ -181,7 +176,6 @@ printf '%s\n' 'cat: meow' | yq -o=json '.' -
 ```
 
 **Write compact JSON**
-
 ```bash
 printf '%s\n' 'cat: meow # this is a comment, and it will be dropped.' | yq -o=json -I=0 '.' -
 ```
@@ -191,7 +185,6 @@ printf '%s\n' 'cat: meow # this is a comment, and it will be dropped.' | yq -o=j
 ```
 
 **Drop YAML comments**
-
 ```bash
 printf '%s\n' 'cat: meow # this is a comment, and it will be dropped.' | yq -o=json '.' -
 ```
@@ -203,7 +196,6 @@ printf '%s\n' 'cat: meow # this is a comment, and it will be dropped.' | yq -o=j
 ```
 
 **Expand aliases**
-
 ```bash
 yq -o=json '.' - <<'YAML'
 cat: &ref meow
@@ -219,7 +211,6 @@ YAML
 ```
 
 **Write multiple results**
-
 ```bash
 printf '%s\n' 'things: [{stuff: cool}, {whatever: cat}]' | yq -o=json -I=0 '.things[]' -
 ```
@@ -230,7 +221,6 @@ printf '%s\n' 'things: [{stuff: cool}, {whatever: cat}]' | yq -o=json -I=0 '.thi
 ```
 
 **Keep the trailing zero in floats**
-
 ```bash
 printf '%s\n' 'percentiles: [50.0, 95.0, 99.0, 99.9]' | yq -o=json -I=0 '.' -
 ```
@@ -240,7 +230,6 @@ printf '%s\n' 'percentiles: [50.0, 95.0, 99.0, 99.9]' | yq -o=json -I=0 '.' -
 ```
 
 **Round-trip JSON Lines**
-
 ```bash
 yq -p=json -o=json -I=0 - <<'JSON'
 {"this": "is a multidoc json file"}
@@ -257,7 +246,6 @@ JSON
 ```
 
 **Read consecutive multi-line JSON values**
-
 ```bash
 yq -p=json -o=json -I=2 - <<'JSON'
 {
@@ -294,7 +282,6 @@ JSON
 ```
 
 **Update a document by index**
-
 ```bash
 yq -p=json -o=json -I=0 '(select(di == 1) | .each ) += "cool"' - <<'JSON'
 {"this": "is a multidoc json file"}
@@ -311,7 +298,6 @@ JSON
 ```
 
 **Update documents containing a particular field**
-
 ```bash
 yq -p=json -o=json -I=0 '(select(has("each")) | .each ) += "cool"' - <<'JSON'
 {"this": "is a multidoc json file"}
@@ -328,7 +314,6 @@ JSON
 ```
 
 **Convert JSON Lines to YAML documents**
-
 ```bash
 yq -p=json -o=yaml - <<'JSON'
 {"this": "is a multidoc json file"}
@@ -355,7 +340,6 @@ it first with `@yaml` or `@json`. See [encode and decode](operators-string.md#en
 for conversions inside a document.
 
 **Decode text**
-
 ```bash
 printf '%s\n' 'YSBzcGVjaWFsIHN0cmluZw==' | yq -p=base64 -oy '.' -
 ```
@@ -365,7 +349,6 @@ a special string
 ```
 
 **Decode UTF-8 text**
-
 ```bash
 printf '%s\n' 'V29ya3Mgd2l0aCBVVEYtMTYg8J+Yig==' | yq -p=base64 -oy '.' -
 ```
@@ -375,7 +358,6 @@ Works with UTF-16 😊
 ```
 
 **Trim surrounding whitespace**
-
 ```bash
 yq -p=base64 -oy '.' - <<'TEXT'
 
@@ -389,7 +371,6 @@ a special string
 ```
 
 **Encode text**
-
 ```bash
 printf '%s\n' '"a special string"' | yq -o=base64 '.' -
 ```
@@ -399,7 +380,6 @@ YSBzcGVjaWFsIHN0cmluZw==
 ```
 
 **Encode a field**
-
 ```bash
 printf '%s\n' 'coolData: "a special string"' | yq -o=base64 '.coolData' -
 ```
@@ -414,7 +394,6 @@ Base64url uses `-` and `_` in place of `+` and `/`. The encoder includes
 padding. The URL-safe decoder accepts padded and unpadded text.
 
 **Decode text**
-
 ```bash
 printf '%s\n' 'YSBzcGVjaWFsIHN0cmluZw==' | yq -p=base64url -oy '.' -
 ```
@@ -424,7 +403,6 @@ a special string
 ```
 
 **Decode UTF-8 text**
-
 ```bash
 printf '%s\n' 'V29ya3Mgd2l0aCBVVEYtMTYg8J-Yig==' | yq -p=base64url -oy '.' -
 ```
@@ -434,7 +412,6 @@ Works with UTF-16 😊
 ```
 
 **Decode URL-safe characters**
-
 ```bash
 printf '%s\n' 'Pj4tPz8_' | yq -p=base64url -oy '.' -
 ```
@@ -444,7 +421,6 @@ printf '%s\n' 'Pj4tPz8_' | yq -p=base64url -oy '.' -
 ```
 
 **Trim surrounding whitespace**
-
 ```bash
 yq -p=base64url -oy '.' - <<'TEXT'
 
@@ -458,7 +434,6 @@ a special string
 ```
 
 **Encode text**
-
 ```bash
 printf '%s\n' '"a special string"' | yq -o=base64url '.' -
 ```
@@ -468,7 +443,6 @@ YSBzcGVjaWFsIHN0cmluZw==
 ```
 
 **Encode a field**
-
 ```bash
 printf '%s\n' 'coolData: "a special string"' | yq -o=base64url '.coolData' -
 ```
@@ -510,7 +484,6 @@ assignments to `eval`. For one argument in a custom string, see `@sh` under
 [encode and decode](operators-string.md#encode-and-decode).
 
 **Flatten paths into variable names**
-
 ```bash
 yq -o=shell - <<'YAML'
 # comment
@@ -533,7 +506,6 @@ friends_1='Celia Mae'
 ```
 
 **Normalise unusual key characters**
-
 ```bash
 yq -o=shell - <<'YAML'
 ascii_=_symbols: replaced with _
@@ -552,7 +524,6 @@ effort_expended_to_preserve_accented_latin_letters='moderate (via unicode NFKD)'
 ```
 
 **Handle empty values and collections**
-
 ```bash
 yq -o=shell - <<'YAML'
 empty:
@@ -567,7 +538,6 @@ empty_value=
 ```
 
 **Quote apostrophes**
-
 ```bash
 yq -o=shell - <<'YAML'
 name: Miles O'Brien
@@ -579,7 +549,6 @@ name='Miles O'"'"'Brien'
 ```
 
 **Keep shell metacharacters quoted with `-r`**
-
 ```bash
 yq -o=shell -r - <<'YAML'
 app: myservice
@@ -595,7 +564,6 @@ sub='$(date)'
 ```
 
 **Choose a path separator**
-
 ```bash
 yq -o=shell --shell-key-separator="__" - <<'YAML'
 my_app:

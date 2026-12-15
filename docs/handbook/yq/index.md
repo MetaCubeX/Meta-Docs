@@ -1,6 +1,6 @@
-# yq for MetaCubeX
+# yq for mihomo
 
-使用 `yq` 在命令行读取、过滤、编辑和合并结构化数据。本指南改编自 [Mike Farah 的 yq v4 文档](https://mikefarah.gitbook.io/yq/)，面向 `github.com/metacubex/yq`，涵盖该分支默认构建中的格式、命令和操作符。
+使用 `yq` 在命令行读取、过滤、编辑和合并结构化数据。本指南面向 mihomo 集成的 yq。
 
 ## 目录 {: #contents }
 
@@ -9,7 +9,7 @@
 - [格式](formats.md) · [输出格式](formats.md#output-formatting) · [前置元数据](formats.md#front-matter)
 - [JSON 与 JSON Lines](formats.md#json-and-json-lines) · [Base64](formats.md#base64) · [Base64url](formats.md#base64url) · [URI 编码](formats.md#uri-encoding) · [Shell 变量](formats.md#shell-variables)
 - [实用配方](recipes.md) · [技巧与排错](tips.md)
-- [操作符索引](operator-index.md) · [操作符](operators-traverse.md) · [来源与许可](#sources-and-licence)
+- [操作符索引](operator-index.md) · [操作符](operators-traverse.md)
 
 ## 快速开始 {: #quick-start }
 
@@ -107,7 +107,3 @@ yq '(.root.items[] | select(.name == "apple") | .name) = "pear"' fruit.yml
 ```
 
 使用 [with](operators-update.md#with) 可对同一选中节点做多处修改，使用 [variables](operators-system.md#variables) 可让文档的其他部分保持在作用域内。
-
-## 来源与许可 {: #sources-and-licence }
-
-改编自 [Mike Farah 及贡献者的 yq v4](https://mikefarah.gitbook.io/yq/)。示例反映 MetaCubeX 分支中的命令和测试场景，适用项目的 [MIT 许可](https://github.com/metacubex/yq/blob/meta-v4.55.1/LICENSE)。

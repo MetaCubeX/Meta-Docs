@@ -1,5 +1,3 @@
-# yq for MetaCubeX
-
 ## Operator index {: #operator-index }
 
 Choose a topic below. Each entry links to a description and worked examples.

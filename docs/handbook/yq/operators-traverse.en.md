@@ -1,5 +1,3 @@
-# yq for MetaCubeX
-
 ## Operator reference {: #operator-reference }
 
 ### Traverse and read {: #traverse-and-read }
@@ -12,7 +10,6 @@ pattern can contain `*`. See [anchors and aliases](operators-advanced.md#anchors
 precedence.
 
 **Read a nested map**
-
 ```bash
 yq '.a' - <<'YAML'
 a:
@@ -25,7 +22,6 @@ b: apple
 ```
 
 **Iterate over children**
-
 ```bash
 yq '.[]' - <<'YAML'
 - b: apple
@@ -39,7 +35,6 @@ c: banana
 ```
 
 **Use optional iteration**
-
 ```bash
 printf '%s\n' 'cat' | yq '.[]?' -
 ```
@@ -47,7 +42,6 @@ printf '%s\n' 'cat' | yq '.[]?' -
 No output.
 
 **Read a key with punctuation**
-
 ```bash
 printf '%s\n' '"{}": frog' | yq '.["{}"]' -
 ```
@@ -57,7 +51,6 @@ frog
 ```
 
 **Read nested keys with punctuation**
-
 ```bash
 yq '.a["key.withdots"]["another.key"]' - <<'YAML'
 a:
@@ -71,7 +64,6 @@ apple
 ```
 
 **Read a key with spaces**
-
 ```bash
 printf '%s\n' '"red rabbit": frog' | yq '.["red rabbit"]' -
 ```
@@ -81,7 +73,6 @@ frog
 ```
 
 **Compute a key**
-
 ```bash
 yq '.[.b]' - <<'YAML'
 b: apple
@@ -95,7 +86,6 @@ crispy yum
 ```
 
 **Read a missing path**
-
 ```bash
 printf '%s\n' 'c: banana' | yq '.a.b' -
 ```
@@ -105,7 +95,6 @@ null
 ```
 
 **Use an optional identifier**
-
 ```bash
 yq '.a?' - <<'YAML'
 - 1
@@ -117,7 +106,6 @@ YAML
 No output.
 
 **Match keys with wildcards**
-
 ```bash
 yq '.a."*a*"' - <<'YAML'
 a:
@@ -132,7 +120,6 @@ things
 ```
 
 **Read the alias itself**
-
 ```bash
 yq '.b' - <<'YAML'
 a: &cat
@@ -146,7 +133,6 @@ YAML
 ```
 
 **Iterate through an alias**
-
 ```bash
 yq '.b[]' - <<'YAML'
 a: &cat
@@ -160,7 +146,6 @@ frog
 ```
 
 **Read a field through an alias**
-
 ```bash
 yq '.b.c' - <<'YAML'
 a: &cat
@@ -174,7 +159,6 @@ frog
 ```
 
 **Index an array**
-
 ```bash
 yq '.[0]' - <<'YAML'
 - 1
@@ -188,7 +172,6 @@ YAML
 ```
 
 **Index nested arrays**
-
 ```bash
 printf '%s\n' '[[], [cat]]' | yq '.[1][0]' -
 ```
@@ -198,7 +181,6 @@ cat
 ```
 
 **Read a numeric map key**
-
 ```bash
 printf '%s\n' '2: cat' | yq '.[2]' -
 ```
@@ -208,7 +190,6 @@ cat
 ```
 
 **Read a missing numeric key**
-
 ```bash
 printf '%s\n' 'a: b' | yq '.[0]' -
 ```
@@ -218,7 +199,6 @@ null
 ```
 
 **Read an inherited field**
-
 ```bash
 yq '.foobar.a' - <<'YAML'
 foo: &foo
@@ -247,7 +227,6 @@ foo_a
 ```
 
 **Read a local override**
-
 ```bash
 yq '.foobar.thing' - <<'YAML'
 foo: &foo
@@ -276,7 +255,6 @@ foobar_thing
 ```
 
 **Read multiple indices**
-
 ```bash
 yq '.a[0, 2]' - <<'YAML'
 a:
@@ -292,7 +270,6 @@ c
 ```
 
 **Read an override in legacy mode**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=false '.foobar.c' - <<'YAML'
 foo: &foo
@@ -321,7 +298,6 @@ foo_c
 ```
 
 **Read a merge list in legacy mode**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=false '.foobarList.thing' - <<'YAML'
 foo: &foo
@@ -350,7 +326,6 @@ bar_thing
 ```
 
 **Iterate over a merged map in legacy mode**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=false '.foobar[]' - <<'YAML'
 foo: &foo
@@ -381,7 +356,6 @@ foobar_thing
 ```
 
 **Iterate over a merge list in legacy mode**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=false '.foobarList[]' - <<'YAML'
 foo: &foo
@@ -413,7 +387,6 @@ foobarList_c
 ```
 
 **Read an override with corrected precedence**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=true '.foobar.c' - <<'YAML'
 foo: &foo
@@ -442,7 +415,6 @@ foobar_c
 ```
 
 **Read a merge list with corrected precedence**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=true '.foobarList.thing' - <<'YAML'
 foo: &foo
@@ -471,7 +443,6 @@ foo_thing
 ```
 
 **Iterate over a merged map with corrected precedence**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=true '.foobar[]' - <<'YAML'
 foo: &foo
@@ -502,7 +473,6 @@ foobar_c
 ```
 
 **Iterate over a merge list with corrected precedence**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=true '.foobarList[]' - <<'YAML'
 foo: &foo
@@ -542,7 +512,6 @@ Pair either with `select` to search at any depth. Recursion does not follow alia
 expand merge keys. Use `explode(.)` first if you need to visit the inherited values.
 
 **Visit nested values**
-
 ```bash
 printf '%s\n' 'a: frog' | yq '..' -
 ```
@@ -553,7 +522,6 @@ frog
 ```
 
 **Find nodes by key**
-
 ```bash
 yq '[.. | select(has("name"))]' - <<'YAML'
 a:
@@ -574,7 +542,6 @@ YAML
 ```
 
 **Find nodes by value**
-
 ```bash
 yq '.. | select(. == "frog")' - <<'YAML'
 a:
@@ -591,7 +558,6 @@ frog
 ```
 
 **Visit both keys and values**
-
 ```bash
 printf '%s\n' 'a: frog' | yq '...' -
 ```
@@ -603,7 +569,6 @@ frog
 ```
 
 **Visit aliases without expanding them**
-
 ```bash
 yq '[..]' - <<'YAML'
 a: &cat
@@ -623,7 +588,6 @@ YAML
 ```
 
 **Walk a map containing merge keys**
-
 ```bash
 yq '.foobar | [..]' - <<'YAML'
 foo: &foo
@@ -665,7 +629,6 @@ the current node, so assigning to it can rename an entry. `is_key` identifies ke
 nodes while walking with `...`.
 
 **List map keys**
-
 ```bash
 yq 'keys' - <<'YAML'
 dog: woof
@@ -679,7 +642,6 @@ YAML
 ```
 
 **List array indices**
-
 ```bash
 yq 'keys' - <<'YAML'
 - apple
@@ -693,7 +655,6 @@ YAML
 ```
 
 **Read an array index**
-
 ```bash
 yq '.[1] | key' - <<'YAML'
 - 1
@@ -707,7 +668,6 @@ YAML
 ```
 
 **Read a map key**
-
 ```bash
 printf '%s\n' 'a: thing' | yq '.a | key' -
 ```
@@ -717,7 +677,6 @@ a
 ```
 
 **Look for a key at the root**
-
 ```bash
 printf '%s\n' '{}' | yq 'key' -
 ```
@@ -725,7 +684,6 @@ printf '%s\n' '{}' | yq 'key' -
 No output.
 
 **Rename a map key**
-
 ```bash
 yq '(.a.x | key) = "meow"' - <<'YAML'
 a:
@@ -741,7 +699,6 @@ a:
 ```
 
 **Read a key’s comment**
-
 ```bash
 yq '.a.x | key | headComment' - <<'YAML'
 a:
@@ -756,7 +713,6 @@ comment on key
 ```
 
 **Identify key nodes**
-
 ```bash
 yq '[... | { "p": path | join("."), "isKey": is_key, "tag": tag }]' - <<'YAML'
 a:
@@ -802,7 +758,6 @@ missing containers. `delpaths` accepts an array of paths, even when deleting one
 Keep paths as arrays if a key can contain a dot.
 
 **Read a map path**
-
 ```bash
 yq '.a.b | path' - <<'YAML'
 a:
@@ -816,7 +771,6 @@ YAML
 ```
 
 **Read the last key**
-
 ```bash
 yq '.a.b | path | .[-1]' - <<'YAML'
 a:
@@ -829,7 +783,6 @@ b
 ```
 
 **Read an array path**
-
 ```bash
 yq '.a.[] | select(. == "dog") | path' - <<'YAML'
 a:
@@ -844,7 +797,6 @@ YAML
 ```
 
 **Read the last index**
-
 ```bash
 yq '.a.[] | select(. == "dog") | path | .[-1]' - <<'YAML'
 a:
@@ -858,7 +810,6 @@ YAML
 ```
 
 **Return paths with values**
-
 ```bash
 yq '.a[] | select(. == "*og") | [{"path":path, "value":.}]' - <<'YAML'
 a:
@@ -880,7 +831,6 @@ YAML
 ```
 
 **Set a path**
-
 ```bash
 yq 'setpath(["a", "b"]; "things")' - <<'YAML'
 a:
@@ -894,7 +844,6 @@ a:
 ```
 
 **Build a map from a path**
-
 ```bash
 yq --null-input 'setpath(["a", "b"]; "things")'
 ```
@@ -905,7 +854,6 @@ a:
 ```
 
 **Keep only selected paths**
-
 ```bash
 yq '(.parentB.child2, .parentC.child1) as $i
   ireduce({}; setpath($i | path; $i))' - <<'YAML'
@@ -928,7 +876,6 @@ parentC:
 ```
 
 **Set an array element**
-
 ```bash
 yq 'setpath(["a", 0]; "things")' - <<'YAML'
 a:
@@ -944,7 +891,6 @@ a:
 ```
 
 **Create an array from a path**
-
 ```bash
 yq --null-input 'setpath(["a", 0]; "things")'
 ```
@@ -955,7 +901,6 @@ a:
 ```
 
 **Delete map paths**
-
 ```bash
 yq 'delpaths([["a", "c"], ["a", "d"]])' - <<'YAML'
 a:
@@ -971,7 +916,6 @@ a:
 ```
 
 **Delete an array path**
-
 ```bash
 yq 'delpaths([["a", 0]])' - <<'YAML'
 a:
@@ -986,7 +930,6 @@ a:
 ```
 
 **Pass an invalid list of paths**
-
 ```bash
 yq 'delpaths(["a", 0])' - <<'YAML'
 a:
@@ -1010,7 +953,6 @@ nearest to furthest. A negative index counts from the root, so `parent(-1)` sele
 the root. A parent lookup at the root has no results.
 
 **Move up one level**
-
 ```bash
 yq '.a.nested | parent' - <<'YAML'
 a:
@@ -1023,7 +965,6 @@ nested: cat
 ```
 
 **Find parents of matching nodes**
-
 ```bash
 yq '.. | select(. == "banana") | parent' - <<'YAML'
 a:
@@ -1041,7 +982,6 @@ name: sam
 ```
 
 **Read a sibling through the parent**
-
 ```bash
 yq '.. | select(. == "banana") | parent.name' - <<'YAML'
 a:
@@ -1058,7 +998,6 @@ sam
 ```
 
 **List ancestors**
-
 ```bash
 yq '.a.b.c | parents' - <<'YAML'
 a:
@@ -1077,7 +1016,6 @@ YAML
 ```
 
 **Select the root by negative index**
-
 ```bash
 yq '.a.b.c | parent(-1)' - <<'YAML'
 a:
@@ -1093,7 +1031,6 @@ a:
 ```
 
 **Select the root directly**
-
 ```bash
 yq '.a.b.c | root' - <<'YAML'
 a:
@@ -1109,7 +1046,6 @@ a:
 ```
 
 **Move up two levels**
-
 ```bash
 yq '.a.b.c | parent(2)' - <<'YAML'
 a:
@@ -1124,7 +1060,6 @@ b:
 ```
 
 **Move up three levels**
-
 ```bash
 yq '.a.b.c | parent(3)' - <<'YAML'
 a:
@@ -1140,7 +1075,6 @@ a:
 ```
 
 **Index ancestors from the root**
-
 ```bash
 yq '.a.b.c | parent(-2)' - <<'YAML'
 a:
@@ -1155,7 +1089,6 @@ b:
 ```
 
 **Request a parent at the root**
-
 ```bash
 printf '%s\n' '{}' | yq 'parent' -
 ```
@@ -1171,7 +1104,6 @@ edge. Negative bounds count from the end. On a string, slicing works with Unicod
 points.
 
 **Slice an array**
-
 ```bash
 yq '.[1:3]' - <<'YAML'
 - cat
@@ -1187,7 +1119,6 @@ YAML
 ```
 
 **Omit the start**
-
 ```bash
 yq '.[:2]' - <<'YAML'
 - cat
@@ -1203,7 +1134,6 @@ YAML
 ```
 
 **Omit the end**
-
 ```bash
 yq '.[2:]' - <<'YAML'
 - cat
@@ -1219,7 +1149,6 @@ YAML
 ```
 
 **Count back from the end**
-
 ```bash
 yq '.[1:-1]' - <<'YAML'
 - cat
@@ -1235,7 +1164,6 @@ YAML
 ```
 
 **Insert into the middle of an array**
-
 ```bash
 yq '(.[] | select(. == "dog") | key + 1) as $pos | .[0:($pos)] + ["rabbit"] + .[$pos:]' - <<'YAML'
 - cat
@@ -1254,7 +1182,6 @@ YAML
 ```
 
 **Slice a string**
-
 ```bash
 printf '%s\n' 'country: Australia' | yq '.country[0:5]' -
 ```
@@ -1264,7 +1191,6 @@ Austr
 ```
 
 **Take the end of a string**
-
 ```bash
 printf '%s\n' 'country: Australia' | yq '.country[5:]' -
 ```
@@ -1274,7 +1200,6 @@ alia
 ```
 
 **Take the start of a string**
-
 ```bash
 printf '%s\n' 'country: Australia' | yq '.country[:5]' -
 ```
@@ -1284,7 +1209,6 @@ Austr
 ```
 
 **Count back from the end of a string**
-
 ```bash
 printf '%s\n' 'country: Australia' | yq '.country[-5:]' -
 ```
@@ -1294,7 +1218,6 @@ ralia
 ```
 
 **Slice Unicode text**
-
 ```bash
 printf '%s\n' 'greeting: héllo' | yq '.greeting[1:3]' -
 ```
@@ -1312,7 +1235,6 @@ has length zero. For non-ASCII strings, the byte count can differ from the numbe
 characters.
 
 **Measure a string**
-
 ```bash
 printf '%s\n' 'a: cat' | yq '.a | length' -
 ```
@@ -1322,7 +1244,6 @@ printf '%s\n' 'a: cat' | yq '.a | length' -
 ```
 
 **Measure null**
-
 ```bash
 printf '%s\n' 'a: null' | yq '.a | length' -
 ```
@@ -1332,7 +1253,6 @@ printf '%s\n' 'a: null' | yq '.a | length' -
 ```
 
 **Count map entries**
-
 ```bash
 yq 'length' - <<'YAML'
 a: cat
@@ -1345,7 +1265,6 @@ YAML
 ```
 
 **Count array elements**
-
 ```bash
 yq 'length' - <<'YAML'
 - 2
@@ -1367,7 +1286,6 @@ Inspect a node’s structure. The common results are `map`, `seq` and `scalar`. 
 YAML tag does not change that structure. Use [tag](operators-advanced.md#tag) for the scalar type.
 
 **Inspect the structure of each node**
-
 ```bash
 yq '.. | kind' - <<'YAML'
 a: cat
@@ -1392,7 +1310,6 @@ scalar
 ```
 
 **Inspect nodes with custom tags**
-
 ```bash
 yq '.. | kind' - <<'YAML'
 a: !!thing cat
@@ -1409,7 +1326,6 @@ seq
 ```
 
 **Comment only on scalars**
-
 ```bash
 yq '(.. | select(kind == "scalar")) line_comment = "this is a scalar"' - <<'YAML'
 a:
@@ -1440,7 +1356,6 @@ Read the original one-based line number. Use `key | line` for the key’s positi
 constructed node without a recorded line reports zero.
 
 **Find a value’s line**
-
 ```bash
 yq '.b | line' - <<'YAML'
 a: cat
@@ -1454,7 +1369,6 @@ YAML
 ```
 
 **Find a key’s line**
-
 ```bash
 yq '.b | key | line' - <<'YAML'
 a: cat
@@ -1468,7 +1382,6 @@ YAML
 ```
 
 **Read the first line**
-
 ```bash
 printf '%s\n' 'a: cat' | yq '.a | line' -
 ```
@@ -1478,7 +1391,6 @@ printf '%s\n' 'a: cat' | yq '.a | line' -
 ```
 
 **Inspect a generated node**
-
 ```bash
 yq --null-input '{"a": "new entry"} | line'
 ```
@@ -1495,7 +1407,6 @@ Read the original one-based column. The key and value can start in different col
 A missing position is reported as zero.
 
 **Find a value’s column**
-
 ```bash
 yq '.b | column' - <<'YAML'
 a: cat
@@ -1508,7 +1419,6 @@ YAML
 ```
 
 **Find a key’s column**
-
 ```bash
 yq '.b | key | column' - <<'YAML'
 a: cat
@@ -1521,7 +1431,6 @@ YAML
 ```
 
 **Read the first column**
-
 ```bash
 printf '%s\n' 'a: cat' | yq '.a | key | column' -
 ```
@@ -1531,7 +1440,6 @@ printf '%s\n' 'a: cat' | yq '.a | key | column' -
 ```
 
 **Inspect a generated node**
-
 ```bash
 yq --null-input '{"a": "new entry"} | column'
 ```

@@ -1,6 +1,6 @@
-# yq for MetaCubeX
 ### 收集为数组 {: #collect-into-an-array }
 把零个或多个结果收集到一个序列中。没有匹配的表达式会得到空序列。`[.items[]]` 中的方括号收集内部 `[]` 输出的各项。
+
 **构造空数组**
 ```bash
 yq --null-input '[]'
@@ -29,6 +29,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 创建映射 {: #create-a-map }
 用字面量或计算出的键和值构造一个映射。计算出的键要加括号，如 `{(.name): .value}`。输出多个值的表达式可能产生多个映射。
+
 **创建空映射**
 ```bash
 yq --null-input '{}'
@@ -99,6 +100,7 @@ d:
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 赋值与更新 {: #assign-and-update }
 普通赋值在输入上下文中求值替换值。相对赋值在每个选中的目标上求值。可以沿目标路径创建缺失的容器。目标上的自定义标签通常会被保留。用 `=c` 可采用替换值的标签。
+
 **创建嵌套文档**
 ```bash
 yq --null-input '.a.b = "cat" | .x = "frog"'
@@ -271,6 +273,7 @@ b: !dog woof
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 在…中处理 {: #with }
 相对每个选中的节点运行一组更新，并返回外围文档。这样可把长路径集中在一处，并使兄弟字段在每次更新中都可访问。
+
 **更新值及其样式**
 ```bash
 yq 'with(.a.deeply.nested; . = "newValue" | . style="single")' - <<'YAML'
@@ -317,6 +320,7 @@ myArray:
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 删除 {: #delete }
 移除选中的映射条目或数组元素，并返回外围文档。未匹配的选择保持输入不变。当路径已存为数组时，请使用 [delpaths](operators-traverse.md#path)。
+
 **删除映射条目**
 ```bash
 yq 'del(.b)' - <<'YAML'
@@ -401,6 +405,7 @@ a:
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 选取 {: #pick }
 只保留请求的映射键或数组索引。请在一个数组中按所需的结果顺序提供键或索引。
+
 **选择映射键**
 ```bash
 yq '.myMap |= pick(["hamster", "cat", "goat"])' - <<'YAML'
@@ -448,6 +453,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 省略 {: #omit }
 移除一组映射键或数组索引。当要投影一个值、只排除少数几个字段时，这很有用。
+
 **省略映射键**
 ```bash
 yq '.myMap |= omit(["hamster", "cat", "goat"])' - <<'YAML'
@@ -477,6 +483,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 条目 {: #entries }
 `to_entries` 生成一个由 `key` 和 `value` 对组成的数组。`from_entries` 构建映射，即使键是数字也可以。`with_entries(expression)` 转换这些对并重建映射。可用它重命名、排序或过滤键。
+
 **列出映射的条目**
 ```bash
 yq 'to_entries' - <<'YAML'
@@ -508,6 +515,7 @@ YAML
 printf '%s\n' 'null' | yq 'to_entries' -
 ```
 无输出。
+
 **由条目重建映射**
 ```bash
 yq 'to_entries | from_entries' - <<'YAML'
@@ -585,6 +593,7 @@ a:
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 数组转映射 {: #array-to-map }
 把每个数组索引用作数字映射键。null 元素会被跳过，因此结果键可能有空洞。
+
 **保留非空项的原始索引**
 ```bash
 yq '.cool |= array_to_map' - <<'YAML'
@@ -601,6 +610,7 @@ cool:
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 映射 {: #map }
 `map(expression)` 对每个子节点求值表达式，并把结果收集到数组中。用 `map_values(expression)` 可保留映射键。不产生结果的值可能移除其条目。
+
 **转换每个数组元素**
 ```bash
 yq 'map(. + 1)' - <<'YAML'
@@ -642,6 +652,7 @@ c: 3
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 归约 {: #reduce }
 把一串结果折叠成单个值。`ireduce` 操作符位于变量绑定和括号块之间。每次迭代中 `.` 是累加器，`$item` 是下一个输入。求和从 `0` 开始，构建映射从 `{}` 开始，构建数组从 `[]` 开始。当输入来自不同文档时请用 `eval-all`。
+
 **数字求和**
 ```bash
 yq '.[] as $item ireduce (0; . + $item)' - <<'YAML'
@@ -687,6 +698,7 @@ Bob: bananas
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 展平 {: #flatten }
 移除数组的嵌套层级。可选的 depth 限制移除多少层数组。数组中的映射会被保留。
+
 **移除所有嵌套数组层**
 ```bash
 yq 'flatten' - <<'YAML'
@@ -734,6 +746,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 分组 {: #group-by }
 把数组划分为若干数组，每组包含共享某个计算键的项。缺少分组字段的项可能一起出现在 null 组中。
+
 **按字段分组**
 ```bash
 yq 'group_by(.foo)' - <<'YAML'
@@ -779,6 +792,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 转置 {: #pivot }
 把数组的行转置为列，或把映射的行变成列数组的映射。缺失的单元格用 null 表示。
+
 **转置数组**
 ```bash
 yq 'pivot' - <<'YAML'
@@ -871,6 +885,7 @@ what:
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 排序 {: #sort }
 按标量值或一个或多个字段排序。排序键相等的项保持其相对顺序。对映射，可按值排序或在表达式中使用 `key`。把排序结果通过管道传给 `reverse` 可得降序。
+
 **按字符串字段排序**
 ```bash
 yq 'sort_by(.a)' - <<'YAML'
@@ -1043,6 +1058,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 排序键 {: #sort-keys }
 按映射键的字符串值排序。用 `sort_keys(..)` 可访问嵌套映射而不重排数组。排序可能把别名移到其锚点之前。若输出需要独立使用，请在排序前展开别名。
+
 **排序单个映射的键**
 ```bash
 yq 'sort_keys(.)' - <<'YAML'
@@ -1092,6 +1108,7 @@ bParent:
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 反转 {: #reverse }
 返回顺序颠倒的数组。与 `sort_by` 结合可把最大或最新的值显示在前面。
+
 **反转数组**
 ```bash
 yq 'reverse' - <<'YAML'

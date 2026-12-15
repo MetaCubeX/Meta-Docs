@@ -1,4 +1,3 @@
-# yq for MetaCubeX
 ### 环境变量 {: #environment-variables }
 `env(NAME)` 把环境变量值解析为 YAML。`strenv(NAME)` 把它保留为字符串，包括前导零和看起来像布尔值的文本。`envsubst` 展开字符串内 shell 风格的引用。请给表达式加引号，防止 shell 先展开这些引用。
 `envsubst` 的可选设置可以组合使用。
@@ -190,6 +189,7 @@ Error: env operations have been disabled
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 变量 {: #variables }
 用 `as` 绑定一个值，同时让输入仍可供下一个表达式使用。对于想多次更新的节点引用，用 `ref`。shell 单引号可保持 `$name` 原样。
+
 **绑定一个值**
 ```bash
 printf '%s\n' 'a: cat' | yq '.a as $foo | $foo' -
@@ -254,6 +254,7 @@ a:
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 求值表达式 {: #evaluate-an-expression }
 把字符串解析为 yq 表达式，并在当前上下文中求值。该操作符不同于 [eval 命令](commands.md#evaluate)。只要求值可信的表达式。对于动态字段名，请用 `.[strenv(KEY)]`。
+
 **求值时使用字段中存储的路径**
 ```bash
 yq 'eval(.pathExp)' - <<'YAML'
@@ -378,6 +379,7 @@ Error: file operations have been disabled
 ### 系统 {: #system }
 外部命令默认禁用。使用 `--security-enable-system-operator` 后，可执行文件会直接运行，每个节点运行一次。节点以 YAML 序列化的形式传入标准输入。标准输出会变成一个字符串，并去掉末尾的一个换行。命令失败会报错。
 第二个参数可选。传一个标量作为一个参数，或传一个由非空标量组成的数组作为多个参数。不会自动启动 shell。已启用的程序可以访问文件和环境变量，不受 yq 操作符限制的影响。
+
 **在 Unix 主机上运行可信可执行文件**
 这些例子要求主机 `PATH` 上有相应的可执行文件。它们分别输出 `hello` 和 `hello world`。
 ```bash
@@ -395,6 +397,7 @@ Error: system operations are disabled, use --security-enable-system-operator to 
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 文档索引 {: #document-index }
 在文件中选择从零开始的文档编号。新文件从零开始。要更新单个文档而保留其他文档，请使用 `(select(di == 1) | .field) = "new"`。
+
 **读取文档索引**
 ```bash
 yq '.a | document_index' - <<'YAML'
@@ -461,6 +464,7 @@ doc: 1
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 文件操作符 {: #file-operators }
 读取源文件名或它在参数列表中从零开始的索引。`fileIndex` 和 `fi` 是 `file_index` 的别名。对于跨多个文件的操作，请使用[求值全部](commands.md#evaluate-all)。
+
 **读取文件名**
 保存为 `sample.yml`。
 ```yaml

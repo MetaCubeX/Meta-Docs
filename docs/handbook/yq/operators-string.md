@@ -1,7 +1,7 @@
-# yq for MetaCubeX
 ### 日期与时间 {: #dates-and-times }
 用 `now` 获取当前时间，用 `from_unix` 和 `to_unix` 处理自 Unix 纪元以来的秒数，用 `tz("UTC")` 指定时区。涉及 `now` 的结果取决于时钟。命名时区需要主机上有时区数据。
 时间布局使用 Go 的[参考时间](https://pkg.go.dev/time#Layout)。例如 `2006-01-02` 表示年、月、日。默认时间戳布局是 RFC 3339：`2006-01-02T15:04:05Z07:00`。要解析其他布局，用 `with_dtf(inputLayout; expression)`。要改变显示形式，用 `format_datetime(outputLayout)`。时长使用 `h`、`m`、`s` 等单位。24 小时的时长写作 `"24h"`。
+
 **重新格式化 RFC 3339 时间戳**
 ```bash
 printf '%s\n' 'a: 2001-12-15T02:59:43.1Z' | yq '.a |= format_datetime("Monday, 02-Jan-06 at 3:04PM")' -
@@ -122,6 +122,7 @@ a: Saturday, 15-Dec-01 at 2:00PM AWST
 | `sub("(cat)"; "${1}s")` | 用捕获组 1 替换匹配子串后的文本。 |
 
 关于多行 shell 字符串，见[保留引号和末尾换行](tips.md#preserve-quotes-and-trailing-newlines)。
+
 **把值插入文本**
 ```bash
 yq '.message = "I like \(.value) and \(.another)"' - <<'YAML'
@@ -411,6 +412,7 @@ YAML
 | Shell 字符串 | — | `@sh` |
 
 `to_yaml` 和 `to_json` 默认缩进为 2，`@json` 使用 0。表达式内的解码器 `from_json` 和 `from_yaml` 共用 YAML 解析器。用 `-p=json` 可按 JSON 解码器解析 JSON 输入流。把 Base64 操作符视为 UTF-8 文本的转换。shell 字符串操作符会为 shell 单词转义文本。关于完整的赋值文档，见[Shell 变量](formats.md#shell-variables)。
+
 **把值编码为 JSON 字符串**
 ```bash
 yq '.b = (.a | to_json)' - <<'YAML'

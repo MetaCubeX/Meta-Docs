@@ -1,6 +1,6 @@
-# yq for MetaCubeX
 ### 打乱 {: #shuffle }
 随机化数组的顺序。每次运行的结果都不同。该随机生成器不适用于密码学用途。
+
 **打乱数组**
 ```bash
 yq 'shuffle' - <<'YAML'
@@ -42,6 +42,7 @@ cool:
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 唯一 {: #unique }
 按输入顺序保留每个不同值的首次出现。用 `unique_by(.name)` 可只比较一个字段。null 的不同写法可能在 `unique` 后仍然存在。要在 null 数组中把它们视为相同，请比较它们的标签。
+
 **移除重复标量**
 ```bash
 yq 'unique' - <<'YAML'
@@ -135,6 +136,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 最小值 {: #minimum }
 返回数组中最小的元素。空数组不产生结果。
+
 **查找最小整数**
 ```bash
 yq 'min' - <<'YAML'
@@ -167,6 +169,7 @@ printf '%s\n' '[]' | yq 'min' -
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 最大值 {: #maximum }
 返回数组中最大的元素。空数组不产生结果。
+
 **查找最大整数**
 ```bash
 yq 'max' - <<'YAML'
@@ -199,6 +202,7 @@ printf '%s\n' '[]' | yq 'max' -
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 加 {: #add }
 把数字相加、连接字符串或数组、向数组追加一项、为时间戳加上时长，或按一层深度合并映射。对于嵌套映射见[乘与合并](#multiply-and-merge)。用 `+=` 把结果赋回路径。
+
 **连接两个数组**
 ```bash
 yq '.a + .b' - <<'YAML'
@@ -422,6 +426,7 @@ b: !goat 2.3
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 减 {: #subtract }
 数字相减或时长相减。对两个数组，移除左侧中出现在右侧的项。比较也能处理嵌套数组和映射。
+
 **数组相减**
 ```bash
 yq --null-input '[1,2] - [2,3]'
@@ -522,6 +527,7 @@ b: !goat 1
 | `c` | 用传入的标签替换自定义标签。 |
 
 对于两个文件，也可以使用 `yq '. *= load("local.yml")' base.yml`。对于同一项可能出现在不同位置的数组，见[按共享键合并数组](#merge-arrays-by-a-shared-key)。
+
 **整数相乘**
 ```bash
 yq '.a *= .b' - <<'YAML'
@@ -934,6 +940,7 @@ yq --null-input '["some"] * null'
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 除 {: #divide }
 数字相除，或按字符串分隔符切分字符串。除以零可能产生无穷大。在输出 JSON 结果前请检查除数。
+
 **切分字符串**
 ```bash
 yq '.c = .a / .b' - <<'YAML'
@@ -973,6 +980,7 @@ b: -Inf
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 取模 {: #modulo }
 计算数值余数。整数操作数除以零的整数除数会报错。浮点余数除以零可能得到 `NaN`。
+
 **计算整数余数**
 ```bash
 yq '.a = .a % .b' - <<'YAML'
@@ -1020,6 +1028,7 @@ b: 0
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 转数字 {: #to-number }
 把数字字符串转换为数字。已有的数字原样通过。无法转换的值（如 null）会报错并指出其路径。
+
 **解析数字字符串**
 ```bash
 yq '.[] | to_number' - <<'YAML'

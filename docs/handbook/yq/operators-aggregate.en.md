@@ -1,12 +1,9 @@
-# yq for MetaCubeX
-
 ### Shuffle {: #shuffle }
 
 Randomise the order of an array. Results vary between runs. The random generator is
 unsuitable for cryptographic purposes.
 
 **Shuffle an array**
-
 ```bash
 yq 'shuffle' - <<'YAML'
 - 1
@@ -28,7 +25,6 @@ One possible result
 ```
 
 **Shuffle a nested array**
-
 ```bash
 yq '.cool |= shuffle' - <<'YAML'
 cool:
@@ -60,7 +56,6 @@ Keep the first occurrence of each distinct value in input order. Use
 `unique`. To treat them alike in an array of nulls, compare their tags.
 
 **Remove duplicate scalars**
-
 ```bash
 yq 'unique' - <<'YAML'
 - 2
@@ -77,7 +72,6 @@ YAML
 ```
 
 **Compare different spellings of null**
-
 ```bash
 yq 'unique' - <<'YAML'
 - ~
@@ -93,7 +87,6 @@ YAML
 ```
 
 **Group nulls by tag**
-
 ```bash
 yq 'unique_by(tag)' - <<'YAML'
 - ~
@@ -108,7 +101,6 @@ YAML
 ```
 
 **Remove duplicate maps**
-
 ```bash
 yq 'unique' - <<'YAML'
 - name: harry
@@ -128,7 +120,6 @@ YAML
 ```
 
 **Keep the first map for each field value**
-
 ```bash
 yq 'unique_by(.name)' - <<'YAML'
 - name: harry
@@ -148,7 +139,6 @@ YAML
 ```
 
 **Remove duplicate arrays**
-
 ```bash
 yq 'unique' - <<'YAML'
 - - cat
@@ -174,7 +164,6 @@ YAML
 Return the smallest value of an array. An empty array produces no result.
 
 **Find the smallest integer**
-
 ```bash
 yq 'min' - <<'YAML'
 - 99
@@ -190,7 +179,6 @@ YAML
 ```
 
 **Find the smallest string**
-
 ```bash
 yq 'min' - <<'YAML'
 - foo
@@ -204,7 +192,6 @@ bar
 ```
 
 **Find the minimum of an empty array**
-
 ```bash
 printf '%s\n' '[]' | yq 'min' -
 ```
@@ -218,7 +205,6 @@ No output.
 Return the largest value of an array. An empty array produces no result.
 
 **Find the largest integer**
-
 ```bash
 yq 'max' - <<'YAML'
 - 99
@@ -234,7 +220,6 @@ YAML
 ```
 
 **Find the largest string**
-
 ```bash
 yq 'max' - <<'YAML'
 - foo
@@ -248,7 +233,6 @@ foo
 ```
 
 **Find the maximum of an empty array**
-
 ```bash
 printf '%s\n' '[]' | yq 'max' -
 ```
@@ -265,7 +249,6 @@ to a timestamp, or merge maps one level deep. For nested maps see
 path.
 
 **Concatenate two arrays**
-
 ```bash
 yq '.a + .b' - <<'YAML'
 a:
@@ -285,7 +268,6 @@ YAML
 ```
 
 **Extend an existing array**
-
 ```bash
 yq '.a += .b' - <<'YAML'
 a: [1,2]
@@ -303,7 +285,6 @@ b:
 ```
 
 **Add null to an array**
-
 ```bash
 yq '.a + null' - <<'YAML'
 a:
@@ -318,7 +299,6 @@ YAML
 ```
 
 **Append one element**
-
 ```bash
 yq '.a += "cat"' - <<'YAML'
 a: ['dog']
@@ -330,7 +310,6 @@ a: ['dog', 'cat']
 ```
 
 **Prepend one element**
-
 ```bash
 yq '.a = ["cat"] + .a' - <<'YAML'
 a:
@@ -345,7 +324,6 @@ a:
 ```
 
 **Append a map**
-
 ```bash
 yq '.a + {"cat": "meow"}' - <<'YAML'
 a:
@@ -359,7 +337,6 @@ YAML
 ```
 
 **Append to several nested arrays**
-
 ```bash
 yq '.a[].b += ["mouse"]' - <<'YAML'
 a:
@@ -389,7 +366,6 @@ a:
 ```
 
 **Concatenate strings**
-
 ```bash
 yq '.a += .b' - <<'YAML'
 a: cat
@@ -403,7 +379,6 @@ b: meow
 ```
 
 **Add a floating-point value**
-
 ```bash
 yq '.a = .a + .b' - <<'YAML'
 a: 3
@@ -417,7 +392,6 @@ b: 4.9
 ```
 
 **Add integers**
-
 ```bash
 yq '.a = .a + .b' - <<'YAML'
 a: 3
@@ -431,7 +405,6 @@ b: 4
 ```
 
 **Increment each value**
-
 ```bash
 yq '.[] += 1' - <<'YAML'
 a: 3
@@ -445,7 +418,6 @@ b: 6
 ```
 
 **Add a duration**
-
 ```bash
 printf '%s\n' 'a: 2021-01-01T00:00:00Z' | yq '.a += "3h10m"' -
 ```
@@ -455,7 +427,6 @@ a: 2021-01-01T03:10:00Z
 ```
 
 **Add a duration with a custom time layout**
-
 ```bash
 yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a += "3h1m")' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
@@ -467,7 +438,6 @@ a: Saturday, 15-Dec-01 at 6:00AM GMT
 ```
 
 **Add a value to null**
-
 ```bash
 yq --null-input 'null + "cat"'
 ```
@@ -477,7 +447,6 @@ cat
 ```
 
 **Merge maps one level deep**
-
 ```bash
 yq '.a += .b' - <<'YAML'
 a:
@@ -508,7 +477,6 @@ b:
 ```
 
 **Concatenate tagged strings**
-
 ```bash
 yq '.a += .b' - <<'YAML'
 a: !horse cat
@@ -522,7 +490,6 @@ b: !goat _meow
 ```
 
 **Add tagged numbers**
-
 ```bash
 yq '.a += .b' - <<'YAML'
 a: !horse 1.2
@@ -543,7 +510,6 @@ Subtract numbers or durations. With two arrays, remove items on the left that oc
 the right. The comparison also handles nested arrays and maps.
 
 **Subtract arrays**
-
 ```bash
 yq --null-input '[1,2] - [2,3]'
 ```
@@ -553,7 +519,6 @@ yq --null-input '[1,2] - [2,3]'
 ```
 
 **Remove a nested array**
-
 ```bash
 yq --null-input '[[1], 1, 2] - [[1], 3]'
 ```
@@ -564,7 +529,6 @@ yq --null-input '[[1], 1, 2] - [[1], 3]'
 ```
 
 **Remove a nested map**
-
 ```bash
 yq '. - [{"c": "d", "a": "b"}]' - <<'YAML'
 - a: b
@@ -578,7 +542,6 @@ YAML
 ```
 
 **Subtract floating-point values**
-
 ```bash
 yq '.a = .a - .b' - <<'YAML'
 a: 3
@@ -592,7 +555,6 @@ b: 4.5
 ```
 
 **Subtract integers**
-
 ```bash
 yq '.a = .a - .b' - <<'YAML'
 a: 3
@@ -606,7 +568,6 @@ b: 4
 ```
 
 **Decrement numbers**
-
 ```bash
 yq '.[] -= 1' - <<'YAML'
 a: 3
@@ -620,7 +581,6 @@ b: 4
 ```
 
 **Subtract a duration**
-
 ```bash
 printf '%s\n' 'a: 2021-01-01T03:10:00Z' | yq '.a -= "3h10m"' -
 ```
@@ -630,7 +590,6 @@ a: 2021-01-01T00:00:00Z
 ```
 
 **Subtract a duration with a custom layout**
-
 ```bash
 yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a -= "3h1m")' - <<'YAML'
 a: Saturday, 15-Dec-01 at 6:00AM GMT
@@ -642,7 +601,6 @@ a: Saturday, 15-Dec-01 at 2:59AM GMT
 ```
 
 **Subtract tagged numbers**
-
 ```bash
 yq '.a -= .b' - <<'YAML'
 a: !horse 2
@@ -679,7 +637,6 @@ For arrays where the same item can appear at different positions, see
 [merge arrays by a shared key](#merge-arrays-by-a-shared-key).
 
 **Multiply integers**
-
 ```bash
 yq '.a *= .b' - <<'YAML'
 a: 3
@@ -693,7 +650,6 @@ b: 4
 ```
 
 **Repeat a string field**
-
 ```bash
 printf '%s\n' 'b: banana' | yq '.b * 4' -
 ```
@@ -703,7 +659,6 @@ bananabananabananabanana
 ```
 
 **Repeat a string with the multiplier first**
-
 ```bash
 printf '%s\n' 'b: banana' | yq '4 * .b' -
 ```
@@ -713,7 +668,6 @@ bananabananabananabanana
 ```
 
 **Repeat a literal string by a field value**
-
 ```bash
 printf '%s\n' 'n: 4' | yq '"banana" * .n' -
 ```
@@ -723,7 +677,6 @@ bananabananabananabanana
 ```
 
 **Use a field as the multiplier**
-
 ```bash
 printf '%s\n' 'n: 4' | yq '.n * "banana"' -
 ```
@@ -733,7 +686,6 @@ bananabananabananabanana
 ```
 
 **Return only the merged map**
-
 ```bash
 yq '.a * .b' - <<'YAML'
 a:
@@ -754,7 +706,6 @@ fieldB: dog
 ```
 
 **Keep the parent map**
-
 ```bash
 yq '. * {"a":.b}' - <<'YAML'
 a:
@@ -780,7 +731,6 @@ b:
 ```
 
 **Keep the style of the left map**
-
 ```bash
 yq '. * {"a":.b}' - <<'YAML'
 a: {things: great}
@@ -796,7 +746,6 @@ b:
 ```
 
 **Replace an array**
-
 ```bash
 yq '. * {"a":.b}' - <<'YAML'
 a:
@@ -822,7 +771,6 @@ b:
 ```
 
 **Update existing fields only**
-
 ```bash
 yq '.a *? .b' - <<'YAML'
 a:
@@ -840,7 +788,6 @@ cat: frog
 ```
 
 **Add new fields only**
-
 ```bash
 yq '.a *n .b' - <<'YAML'
 a:
@@ -859,7 +806,6 @@ missing: two
 ```
 
 **Append arrays**
-
 ```bash
 yq '.a *+ .b' - <<'YAML'
 a:
@@ -889,7 +835,6 @@ value: banana
 ```
 
 **Append arrays at existing fields only**
-
 ```bash
 yq '.a *?+ .b' - <<'YAML'
 a:
@@ -914,7 +859,6 @@ thing:
 ```
 
 **Merge arrays by position**
-
 ```bash
 yq '.a *d .b' - <<'YAML'
 a:
@@ -999,7 +943,6 @@ something: else
 ```
 
 **Wrap a value under a new key**
-
 ```bash
 yq '. * {"a": {"c": .a}}' - <<'YAML'
 a: cat
@@ -1034,7 +977,6 @@ f: *cat
 ```
 
 **Copy an anchor name**
-
 ```bash
 yq '.c * .a' - <<'YAML'
 a:
@@ -1052,7 +994,6 @@ c: &cat frog
 ```
 
 **Merge maps containing merge keys**
-
 ```bash
 yq '.foobar * .foobarList' - <<'YAML'
 foo: &foo
@@ -1086,7 +1027,6 @@ b: foobarList_b
 ```
 
 **Multiply tagged numbers**
-
 ```bash
 yq '.a = .a * .b' - <<'YAML'
 a: !horse 2
@@ -1100,7 +1040,6 @@ b: !goat 3
 ```
 
 **Merge tagged maps**
-
 ```bash
 yq '.a = .a * .b' - <<'YAML'
 a: !horse
@@ -1119,7 +1058,6 @@ b: !goat
 ```
 
 **Replace custom tags**
-
 ```bash
 yq '.a *=c .b' - <<'YAML'
 a: !horse
@@ -1138,7 +1076,6 @@ b: !goat
 ```
 
 **Merge null with a map**
-
 ```bash
 yq --null-input 'null * {"some": "thing"}'
 ```
@@ -1148,7 +1085,6 @@ some: thing
 ```
 
 **Merge a map with null**
-
 ```bash
 yq --null-input '{"some": "thing"} * null'
 ```
@@ -1158,7 +1094,6 @@ some: thing
 ```
 
 **Merge null with an array**
-
 ```bash
 yq --null-input 'null * ["some"]'
 ```
@@ -1168,7 +1103,6 @@ yq --null-input 'null * ["some"]'
 ```
 
 **Merge an array with null**
-
 ```bash
 yq --null-input '["some"] * null'
 ```
@@ -1185,7 +1119,6 @@ Divide numbers or split a string on a string delimiter. A division by zero can p
 an infinity. Check the divisor before emitting a result for JSON.
 
 **Split a string**
-
 ```bash
 yq '.c = .a / .b' - <<'YAML'
 a: cat_meow
@@ -1202,7 +1135,6 @@ c:
 ```
 
 **Divide numbers**
-
 ```bash
 yq '.a = .a / .b' - <<'YAML'
 a: 12
@@ -1216,7 +1148,6 @@ b: 2.5
 ```
 
 **Divide by zero**
-
 ```bash
 yq '.a = .a / 0 | .b = .b / 0' - <<'YAML'
 a: 1
@@ -1237,7 +1168,6 @@ Compute a numeric remainder. An integer divisor of zero with integer operands ca
 an error. Floating-point remainder by zero can yield `NaN`.
 
 **Compute an integer remainder**
-
 ```bash
 yq '.a = .a % .b' - <<'YAML'
 a: 13
@@ -1251,7 +1181,6 @@ b: 2
 ```
 
 **Compute a floating-point remainder**
-
 ```bash
 yq '.a = .a % .b' - <<'YAML'
 a: 12
@@ -1265,7 +1194,6 @@ b: 2.5
 ```
 
 **Use a zero divisor with integers**
-
 ```bash
 yq '.a = .a % .b' - <<'YAML'
 a: 1
@@ -1280,7 +1208,6 @@ Error: cannot modulo by 0
 ```
 
 **Use a zero divisor with floating-point arithmetic**
-
 ```bash
 yq '.a = .a % .b' - <<'YAML'
 a: 1.1
@@ -1301,7 +1228,6 @@ Convert numeric strings into numbers. Existing numbers pass through. A value tha
 cannot be converted, such as null, raises an error with its path.
 
 **Parse numeric strings**
-
 ```bash
 yq '.[] | to_number' - <<'YAML'
 - "3"
@@ -1317,7 +1243,6 @@ YAML
 ```
 
 **Keep existing numbers**
-
 ```bash
 yq '.[] | to_number' - <<'YAML'
 - 3
@@ -1333,7 +1258,6 @@ YAML
 ```
 
 **Try to convert null**
-
 ```bash
 yq --null-input '.a.b | to_number'
 ```

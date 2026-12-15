@@ -1,9 +1,7 @@
-# yq for MetaCubeX
+# yq for mihomo
 
 Use `yq` to read, filter, edit and combine structured data from the command line.
-This guide adapts [Mike Farah's yq v4 documentation](https://mikefarah.gitbook.io/yq/)
-to `github.com/metacubex/yq`. It covers the formats, commands and operators in the
-default build of this fork.
+This guide is for the yq integrated in mihomo.
 
 ## Contents {: #contents }
 
@@ -12,7 +10,7 @@ default build of this fork.
 - [Formats](formats.md) · [Output formatting](formats.md#output-formatting) · [Front matter](formats.md#front-matter)
 - [JSON and JSON Lines](formats.md#json-and-json-lines) · [Base64](formats.md#base64) · [Base64url](formats.md#base64url) · [URI encoding](formats.md#uri-encoding) · [Shell variables](formats.md#shell-variables)
 - [Recipes](recipes.md) · [Tips and troubleshooting](tips.md)
-- [Operator index](operator-index.md) · [Operators](operators-traverse.md) · [Sources and licence](#sources-and-licence)
+- [Operator index](operator-index.md) · [Operators](operators-traverse.md)
 
 ## Quick start
 
@@ -128,9 +126,3 @@ yq '(.root.items[] | select(.name == "apple") | .name) = "pear"' fruit.yml
 
 Use [with](operators-update.md#with) to make several changes to the same selected node, or
 [variables](operators-system.md#variables) to keep another part of the document in scope.
-
-## Sources and licence
-
-Adapted from [yq v4 by Mike Farah and contributors](https://mikefarah.gitbook.io/yq/).
-The examples reflect the commands and test scenarios in the MetaCubeX fork.
-The project's [MIT licence](https://github.com/metacubex/yq/blob/meta-v4.55.1/LICENSE) applies.

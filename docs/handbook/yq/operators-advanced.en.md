@@ -1,5 +1,3 @@
-# yq for MetaCubeX
-
 ### Split into documents {: #split-into-documents }
 
 Give each result its own document boundary on the output stream. To emit one YAML
@@ -7,7 +5,6 @@ document per array item, first iterate with `.[]`. See
 [output formatting](formats.md#output-formatting) for separator control.
 
 **Split empty input**
-
 ```bash
 yq --null-input 'split_doc'
 ```
@@ -15,7 +12,6 @@ yq --null-input 'split_doc'
 No output.
 
 **Emit one document per array item**
-
 ```bash
 yq '.[] | split_doc' - <<'YAML'
 - a: cat
@@ -51,7 +47,6 @@ and expansion.
 Compare the same inputs under both settings in [traverse and read](operators-traverse.md#traverse-and-read).
 
 **Merge one map**
-
 ```bash
 yq '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
@@ -76,7 +71,6 @@ r: 10
 ```
 
 **Read an anchor name**
-
 ```bash
 printf '%s\n' 'a: &billyBob cat' | yq '.a | anchor' -
 ```
@@ -86,7 +80,6 @@ billyBob
 ```
 
 **Set an anchor name**
-
 ```bash
 printf '%s\n' 'a: cat' | yq '.a anchor = "foobar"' -
 ```
@@ -96,7 +89,6 @@ a: &foobar cat
 ```
 
 **Compute the anchor name from the target**
-
 ```bash
 yq '.a anchor |= .b' - <<'YAML'
 a:
@@ -110,7 +102,6 @@ a: &cat
 ```
 
 **Read an alias name**
-
 ```bash
 yq '.a | alias' - <<'YAML'
 b: &billyBob meow
@@ -123,7 +114,6 @@ billyBob
 ```
 
 **Set an alias**
-
 ```bash
 yq '.a alias = "meow"' - <<'YAML'
 b: &meow purr
@@ -137,7 +127,6 @@ a: *meow
 ```
 
 **Try an empty alias name**
-
 ```bash
 yq '.a alias = ""' - <<'YAML'
 b: &meow purr
@@ -151,7 +140,6 @@ a: cat
 ```
 
 **Compute the alias from the target**
-
 ```bash
 yq '.a alias |= .f' - <<'YAML'
 b: &meow purr
@@ -166,7 +154,6 @@ a: *meow
 ```
 
 **Expand aliases and remove anchors**
-
 ```bash
 yq 'explode(.f)' - <<'YAML'
 f:
@@ -182,7 +169,6 @@ f:
 ```
 
 **Expand a document without anchors**
-
 ```bash
 printf '%s\n' 'a: mike' | yq 'explode(.a)' -
 ```
@@ -192,7 +178,6 @@ a: mike
 ```
 
 **Expand aliases used as keys**
-
 ```bash
 yq 'explode(.f)' - <<'YAML'
 f:
@@ -208,7 +193,6 @@ f:
 ```
 
 **Expand and update one field**
-
 ```bash
 yq '.thingOne |= (explode(.) | sort_keys(.)) * {"value": false}' - <<'YAML'
 item_value: &item_value
@@ -234,7 +218,6 @@ thingTwo:
 ```
 
 **Expand merge keys in legacy mode**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=false 'explode(.)' - <<'YAML'
 foo: &foo
@@ -279,7 +262,6 @@ foobar:
 ```
 
 **Merge several maps in legacy mode**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=false '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
@@ -305,7 +287,6 @@ y: 2
 ```
 
 **Override an inherited field in legacy mode**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=false '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
@@ -333,7 +314,6 @@ y: 2
 ```
 
 **Expand merge keys with corrected precedence**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=true 'explode(.)' - <<'YAML'
 foo: &foo
@@ -378,7 +358,6 @@ foobar:
 ```
 
 **Merge several maps with corrected precedence**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=true '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
@@ -404,7 +383,6 @@ r: 10
 ```
 
 **Override an inherited field with corrected precedence**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=true '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
@@ -432,7 +410,6 @@ x: 1
 ```
 
 **Expand an inline merge map**
-
 ```bash
 yq --yaml-fix-merge-anchor-to-spec=true 'explode(.) | sort_keys(.)' - <<'YAML'
 a:
@@ -457,7 +434,6 @@ comment to the map key or first array element. Use `...` and `is_key` to locate 
 Setting `... comments = ""` clears all three kinds on keys and values.
 
 **Set a line comment**
-
 ```bash
 printf '%s\n' 'a: cat' | yq '.a line_comment="single"' -
 ```
@@ -467,7 +443,6 @@ a: cat # single
 ```
 
 **Comment on a map or array entry**
-
 ```bash
 yq '(.a | key) line_comment="single"' - <<'YAML'
 a:
@@ -481,7 +456,6 @@ a: # single
 ```
 
 **Compute a comment from each target**
-
 ```bash
 yq '.. line_comment |= .' - <<'YAML'
 a: cat
@@ -534,7 +508,6 @@ YAML
 ```
 
 **Read the comment from a map key**
-
 ```bash
 yq '.hello | key | line_comment' - <<'YAML'
 hello: # hello-world-comment
@@ -582,7 +555,6 @@ YAML
 ```
 
 **Read the comment from an array element**
-
 ```bash
 yq '.name[0] | headComment' - <<'YAML'
 name:
@@ -596,7 +568,6 @@ under-name-comment
 ```
 
 **Set a head comment**
-
 ```bash
 printf '%s\n' 'a: cat' | yq '. head_comment="single"' -
 ```
@@ -607,7 +578,6 @@ a: cat
 ```
 
 **Comment above a map entry**
-
 ```bash
 yq '(.a | key) head_comment="single"' - <<'YAML'
 f: foo
@@ -624,7 +594,6 @@ a:
 ```
 
 **Compute a foot comment**
-
 ```bash
 printf '%s\n' 'a: cat' | yq '. foot_comment=.a' -
 ```
@@ -635,7 +604,6 @@ a: cat
 ```
 
 **Remove one comment**
-
 ```bash
 yq '.a line_comment=""' - <<'YAML'
 a: cat # comment
@@ -649,7 +617,6 @@ b: dog # leave this
 ```
 
 **Remove all comments**
-
 ```bash
 yq '... comments=""' - <<'YAML'
 # hi
@@ -666,7 +633,6 @@ b:
 ```
 
 **Read a line comment**
-
 ```bash
 yq '.a | line_comment' - <<'YAML'
 # welcome!
@@ -681,7 +647,6 @@ meow
 ```
 
 **Read a head comment**
-
 ```bash
 yq '. | head_comment' - <<'YAML'
 # welcome!
@@ -697,7 +662,6 @@ welcome!
 ```
 
 **Read a head comment near a document boundary**
-
 ```bash
 yq 'head_comment' - <<'YAML'
 # welcome!
@@ -715,7 +679,6 @@ bob
 ```
 
 **Read a foot comment**
-
 ```bash
 yq '. | foot_comment' - <<'YAML'
 # welcome!
@@ -741,7 +704,6 @@ Read or set YAML presentation. String styles include `double`, `single`, `litera
 empty style to restore automatic formatting. Use `...` to include map keys.
 
 **Set a value and its style**
-
 ```bash
 yq '.a.b = "new" | .a.b style="double"' - <<'YAML'
 a:
@@ -757,7 +719,6 @@ a:
 ```
 
 **Use `with` to update a value and style**
-
 ```bash
 yq 'with(.a.b ; . = "new" | . style="double")' - <<'YAML'
 a:
@@ -773,7 +734,6 @@ a:
 ```
 
 **Show explicit tags**
-
 ```bash
 yq '.. style="tagged"' - <<'YAML'
 a: cat
@@ -804,7 +764,6 @@ g: !!map
 ```
 
 **Double-quote values**
-
 ```bash
 yq '.. style="double"' - <<'YAML'
 a: cat
@@ -834,7 +793,6 @@ g:
 ```
 
 **Double-quote keys and values**
-
 ```bash
 yq '... style="double"' - <<'YAML'
 a: cat
@@ -864,7 +822,6 @@ YAML
 ```
 
 **Single-quote values**
-
 ```bash
 yq '.. style="single"' - <<'YAML'
 a: cat
@@ -894,7 +851,6 @@ g:
 ```
 
 **Use literal blocks**
-
 ```bash
 yq '.. style="literal"' - <<'YAML'
 a: cat
@@ -932,7 +888,6 @@ g:
 ```
 
 **Use folded blocks**
-
 ```bash
 yq '.. style="folded"' - <<'YAML'
 a: cat
@@ -970,7 +925,6 @@ g:
 ```
 
 **Use flow collections**
-
 ```bash
 yq '.. style="flow"' - <<'YAML'
 a: cat
@@ -991,7 +945,6 @@ YAML
 ```
 
 **Reset styles**
-
 ```bash
 yq '... style=""' - <<'YAML'
 {a: cat, "b": 5, 'c': 3.2, "e": true,  f: [1,2,3], "g": { something: "cool"} }
@@ -1012,7 +965,6 @@ g:
 ```
 
 **Compute styles from the target values**
-
 ```bash
 yq '.[] style |= .' - <<'YAML'
 a: single
@@ -1026,7 +978,6 @@ b: "double"
 ```
 
 **Read styles**
-
 ```bash
 yq '.. | style' - <<'YAML'
 {a: "cat", b: 'thing'}
@@ -1048,7 +999,6 @@ Read or set YAML tags such as `!!str`, `!!int` and `!!bool`. `type` is an alias 
 tags.
 
 **Read tags**
-
 ```bash
 yq '.. | tag' - <<'YAML'
 a: cat
@@ -1069,7 +1019,6 @@ YAML
 ```
 
 **Use the `type` alias**
-
 ```bash
 yq '.. | type' - <<'YAML'
 a: cat
@@ -1090,7 +1039,6 @@ YAML
 ```
 
 **Set a custom tag**
-
 ```bash
 printf '%s\n' 'a: str' | yq '.a tag = "!!mikefarah"' -
 ```
@@ -1100,7 +1048,6 @@ a: !!mikefarah str
 ```
 
 **Retag numbers as strings**
-
 ```bash
 yq '(.. | select(tag == "!!int")) tag= "!!str"' - <<'YAML'
 a: cat

@@ -1,5 +1,3 @@
-# yq for MetaCubeX
-
 ### Dates and times {: #dates-and-times }
 
 Use `now` for the current time, `from_unix` and `to_unix` for seconds since the Unix
@@ -14,7 +12,6 @@ layout is RFC 3339, `2006-01-02T15:04:05Z07:00`. To parse another layout, use
 Write `"24h"` for a duration of 24 hours.
 
 **Reformat an RFC 3339 timestamp**
-
 ```bash
 printf '%s\n' 'a: 2001-12-15T02:59:43.1Z' | yq '.a |= format_datetime("Monday, 02-Jan-06 at 3:04PM")' -
 ```
@@ -24,7 +21,6 @@ a: Saturday, 15-Dec-01 at 2:59AM
 ```
 
 **Parse a custom layout**
-
 ```bash
 yq '.a |= with_dtf("Monday, 02-Jan-06 at 3:04PM"; format_datetime("2006-01-02"))' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM
@@ -36,7 +32,6 @@ a: 2001-12-15
 ```
 
 **Find the weekday**
-
 ```bash
 printf '%s\n' 'a: 2001-12-15' | yq '.a | format_datetime("Monday")' -
 ```
@@ -46,7 +41,6 @@ Saturday
 ```
 
 **Record the current time**
-
 ```bash
 printf '%s\n' 'a: cool' | yq '.updated = now' -
 ```
@@ -59,7 +53,6 @@ updated: 2021-05-19T01:02:03Z
 ```
 
 **Convert Unix seconds to UTC**
-
 ```bash
 yq --null-input '1675301929 | from_unix | tz("UTC")'
 ```
@@ -69,7 +62,6 @@ yq --null-input '1675301929 | from_unix | tz("UTC")'
 ```
 
 **Convert the current time to Unix seconds**
-
 ```bash
 yq --null-input 'now | to_unix'
 ```
@@ -81,7 +73,6 @@ One possible result
 ```
 
 **Display the current time in another zone**
-
 ```bash
 printf '%s\n' 'a: cool' | yq '.updated = (now | tz("Australia/Sydney"))' -
 ```
@@ -94,7 +85,6 @@ updated: 2021-05-19T11:02:03+10:00
 ```
 
 **Change zone with a custom layout**
-
 ```bash
 yq '.a |= with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; tz("Australia/Sydney"))' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
@@ -106,7 +96,6 @@ a: Saturday, 15-Dec-01 at 1:59PM AEDT
 ```
 
 **Add two hours and change zone**
-
 ```bash
 yq '.a |= with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; . + "2h" | tz("Australia/Sydney"))' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
@@ -118,7 +107,6 @@ a: Saturday, 15-Dec-01 at 3:59PM AEDT
 ```
 
 **Add a duration**
-
 ```bash
 printf '%s\n' 'a: 2021-01-01T00:00:00Z' | yq '.a += "3h10m"' -
 ```
@@ -128,7 +116,6 @@ a: 2021-01-01T03:10:00Z
 ```
 
 **Subtract a duration**
-
 ```bash
 printf '%s\n' 'a: 2021-01-01T03:10:00Z' | yq '.a -= "3h10m"' -
 ```
@@ -138,7 +125,6 @@ a: 2021-01-01T00:00:00Z
 ```
 
 **Add a duration with a custom layout**
-
 ```bash
 yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; .a += "3h1m")' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
@@ -150,7 +136,6 @@ a: Saturday, 15-Dec-01 at 6:00AM GMT
 ```
 
 **Combine arithmetic and a time zone conversion**
-
 ```bash
 yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; .a = (.a + "3h1m" | tz("Australia/Perth")))' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
@@ -186,7 +171,6 @@ See [preserve quotes and trailing newlines](tips.md#preserve-quotes-and-trailing
 for multi-line shell strings.
 
 **Interpolate values into text**
-
 ```bash
 yq '.message = "I like \(.value) and \(.another)"' - <<'YAML'
 value: things
@@ -201,7 +185,6 @@ message: I like things and stuff
 ```
 
 **Interpolate a map**
-
 ```bash
 yq '.message = "I like \(.value)"' - <<'YAML'
 value:
@@ -216,7 +199,6 @@ message: 'I like an: apple'
 ```
 
 **Convert to upper case**
-
 ```bash
 printf '%s\n' 'água' | yq 'upcase' -
 ```
@@ -226,7 +208,6 @@ printf '%s\n' 'água' | yq 'upcase' -
 ```
 
 **Convert to lower case**
-
 ```bash
 printf '%s\n' 'ÁgUA' | yq 'downcase' -
 ```
@@ -236,7 +217,6 @@ printf '%s\n' 'ÁgUA' | yq 'downcase' -
 ```
 
 **Join strings**
-
 ```bash
 yq 'join("; ")' - <<'YAML'
 - cat
@@ -252,7 +232,6 @@ cat; meow; 1; ; true
 ```
 
 **Trim whitespace**
-
 ```bash
 yq '.[] | trim' - <<'YAML'
 - ' cat'
@@ -270,7 +249,6 @@ horse
 ```
 
 **Inspect the first match**
-
 ```bash
 printf '%s\n' 'foo bar foo' | yq 'match("foo")' -
 ```
@@ -283,7 +261,6 @@ captures: []
 ```
 
 **Ignore case**
-
 ```bash
 printf '%s\n' 'foo bar FOO' | yq '[match("(?i)foo"; "g")]' -
 ```
@@ -300,7 +277,6 @@ printf '%s\n' 'foo bar FOO' | yq '[match("(?i)foo"; "g")]' -
 ```
 
 **Collect capture groups**
-
 ```bash
 printf '%s\n' 'abc abc' | yq '[match("(ab)(c)"; "g")]' -
 ```
@@ -329,7 +305,6 @@ printf '%s\n' 'abc abc' | yq '[match("(ab)(c)"; "g")]' -
 ```
 
 **Match named groups**
-
 ```bash
 printf '%s\n' 'foo bar foo foo  foo' | yq '[match("foo (?P<bar123>bar)? foo"; "g")]' -
 ```
@@ -354,7 +329,6 @@ printf '%s\n' 'foo bar foo foo  foo' | yq '[match("foo (?P<bar123>bar)? foo"; "g
 ```
 
 **Collect named captures in a map**
-
 ```bash
 printf '%s\n' 'xyzzy-14' | yq 'capture("(?P<a>[a-z]+)-(?P<n>[0-9]+)")' -
 ```
@@ -365,7 +339,6 @@ n: "14"
 ```
 
 **Match once**
-
 ```bash
 printf '%s\n' 'cat cat' | yq 'match("cat")' -
 ```
@@ -378,7 +351,6 @@ captures: []
 ```
 
 **Match all occurrences**
-
 ```bash
 printf '%s\n' 'cat cat' | yq '[match("cat"; "g")]' -
 ```
@@ -395,7 +367,6 @@ printf '%s\n' 'cat cat' | yq '[match("cat"; "g")]' -
 ```
 
 **Check a prefix**
-
 ```bash
 yq '.[] | startswith("cat")' - <<'YAML'
 - cat
@@ -411,7 +382,6 @@ true
 ```
 
 **Check a suffix**
-
 ```bash
 yq '.[] | select(.name | endswith("b"))' - <<'YAML'
 - name: bob
@@ -426,7 +396,6 @@ name: deb
 ```
 
 **Test a regular expression**
-
 ```bash
 yq '.[] | test("at")' - <<'YAML'
 - cat
@@ -440,7 +409,6 @@ false
 ```
 
 **Replace text**
-
 ```bash
 printf '%s\n' 'a: dogs are great' | yq '.a |= sub("dogs", "cats")' -
 ```
@@ -450,7 +418,6 @@ a: cats are great
 ```
 
 **Replace with a capture group**
-
 ```bash
 yq '.[] |= sub("(a)", "${1}r")' - <<'YAML'
 a: cat
@@ -464,7 +431,6 @@ b: heart
 ```
 
 **Transform tagged strings**
-
 ```bash
 yq '.[] |= sub("(a)", "${1}r")' - <<'YAML'
 a: !horse cat
@@ -478,7 +444,6 @@ b: !goat heart
 ```
 
 **Split a string**
-
 ```bash
 printf '%s\n' 'cat; meow; 1; ; true' | yq 'split("; ")' -
 ```
@@ -492,7 +457,6 @@ printf '%s\n' 'cat; meow; 1; ; true' | yq 'split("; ")' -
 ```
 
 **Split without a matching separator**
-
 ```bash
 printf '%s\n' 'word' | yq 'split("; ")' -
 ```
@@ -502,7 +466,6 @@ printf '%s\n' 'word' | yq 'split("; ")' -
 ```
 
 **Convert values to strings**
-
 ```bash
 yq '.[] |= to_string' - <<'YAML'
 - 1
@@ -551,7 +514,6 @@ escapes text for a shell word. See [shell variables](formats.md#shell-variables)
 a complete document of assignments.
 
 **Encode a value as a JSON string**
-
 ```bash
 yq '.b = (.a | to_json)' - <<'YAML'
 a:
@@ -569,7 +531,6 @@ b: |
 ```
 
 **Encode compact JSON**
-
 ```bash
 yq '.b = (.a | to_json(0))' - <<'YAML'
 a:
@@ -584,7 +545,6 @@ b: '{"cool":"thing"}'
 ```
 
 **Use the compact JSON shorthand**
-
 ```bash
 yq '.b = (.a | @json)' - <<'YAML'
 a:
@@ -599,7 +559,6 @@ b: '{"cool":"thing"}'
 ```
 
 **Decode a JSON string**
-
 ```bash
 yq '.a | from_json | ... style=""' - <<'YAML'
 a: '{"cool":"thing"}'
@@ -611,7 +570,6 @@ cool: thing
 ```
 
 **Encode a value as a YAML string**
-
 ```bash
 yq '.b = (.a | to_yaml)' - <<'YAML'
 a:
@@ -630,7 +588,6 @@ b: |
 ```
 
 **Choose the YAML indentation**
-
 ```bash
 yq '.b = (.a | to_yaml(8))' - <<'YAML'
 a:
@@ -649,7 +606,6 @@ b: |
 ```
 
 **Decode a YAML string**
-
 ```bash
 yq '.b = (.a | from_yaml)' - <<'YAML'
 a: 'foo: bar'
@@ -663,7 +619,6 @@ b:
 ```
 
 **Edit a multi-line YAML string**
-
 ```bash
 yq '.a |= (from_yaml | .foo = "cat" | to_yaml)' - <<'YAML'
 a: |
@@ -680,7 +635,6 @@ a: |
 ```
 
 **Edit a single-line YAML string**
-
 ```bash
 yq '.a |= (from_yaml | .foo = "cat" | to_yaml)' - <<'YAML'
 a: 'foo: bar'
@@ -692,7 +646,6 @@ a: 'foo: cat'
 ```
 
 **Encode text as Base64**
-
 ```bash
 printf '%s\n' 'coolData: a special string' | yq '.coolData | @base64' -
 ```
@@ -702,7 +655,6 @@ YSBzcGVjaWFsIHN0cmluZw==
 ```
 
 **Encode a document as Base64**
-
 ```bash
 printf '%s\n' 'a: apple' | yq '@yaml | @base64' -
 ```
@@ -712,7 +664,6 @@ YTogYXBwbGUK
 ```
 
 **Escape a URI component**
-
 ```bash
 printf '%s\n' 'coolData: this has & special () characters *' | yq '.coolData | @uri' -
 ```
@@ -722,7 +673,6 @@ this+has+%26+special+%28%29+characters+%2A
 ```
 
 **Decode a URI component**
-
 ```bash
 printf '%s\n' 'this+has+%26+special+%28%29+characters+%2A' | yq '@urid' -
 ```
@@ -732,7 +682,6 @@ this has & special () characters *
 ```
 
 **Escape a shell string**
-
 ```bash
 yq '.coolData | @sh' - <<'YAML'
 coolData: strings with spaces and a 'quote'
@@ -744,7 +693,6 @@ strings' with spaces and a '\'quote\'
 ```
 
 **Decode Base64 text**
-
 ```bash
 printf '%s\n' 'coolData: V29ya3Mgd2l0aCBVVEYtMTYg8J+Yig==' | yq '.coolData | @base64d' -
 ```
@@ -754,7 +702,6 @@ Works with UTF-16 😊
 ```
 
 **Decode a Base64-encoded YAML document**
-
 ```bash
 printf '%s\n' 'coolData: YTogYXBwbGUK' | yq '.coolData |= (@base64d | from_yaml)' -
 ```
@@ -765,7 +712,6 @@ coolData:
 ```
 
 **Encode a string as Base64url**
-
 ```bash
 printf '%s\n' 'coolData: "Works with UTF-16 \U0001F60A"' | yq '.coolData | @base64url' -
 ```
@@ -775,7 +721,6 @@ V29ya3Mgd2l0aCBVVEYtMTYg8J-Yig==
 ```
 
 **Decode a Base64url string**
-
 ```bash
 printf '%s\n' 'coolData: V29ya3Mgd2l0aCBVVEYtMTYg8J-Yig==' | yq '.coolData | @base64urld' -
 ```

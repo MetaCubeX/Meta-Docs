@@ -1,5 +1,3 @@
-# yq for MetaCubeX
-
 ### Select {: #select }
 
 Keep the current node when the test is truthy. Apply `.[]` first to select individual
@@ -7,7 +5,6 @@ children. Brackets collect the surviving nodes into a new array. To keep their
 surrounding document in an update, parenthesise the complete selection.
 
 **Match the end of a string**
-
 ```bash
 yq '.[] | select(. == "*at")' - <<'YAML'
 - cat
@@ -22,7 +19,6 @@ goat
 ```
 
 **Match the beginning of a string**
-
 ```bash
 yq '.[] | select(. == "go*")' - <<'YAML'
 - go-kart
@@ -37,7 +33,6 @@ goat
 ```
 
 **Match a substring with wildcards**
-
 ```bash
 yq '.[] | select(. == "*go*")' - <<'YAML'
 - ago
@@ -54,7 +49,6 @@ going
 ```
 
 **Match a regular expression**
-
 ```bash
 yq '.[] | select(test("[a-zA-Z]+_[0-9]$"))' - <<'YAML'
 - this_0
@@ -70,7 +64,6 @@ thisTo_4
 ```
 
 **Select map values**
-
 ```bash
 yq '.[] | select(. == "cat" or test("og$"))' - <<'YAML'
 things: cat
@@ -85,7 +78,6 @@ dog
 ```
 
 **Filter map keys**
-
 ```bash
 yq 'with_entries(select(.key | test("ame$")))' - <<'YAML'
 name: bob
@@ -100,7 +92,6 @@ game: poker
 ```
 
 **Update several matching values**
-
 ```bash
 yq '(.a.[] | select(. == "cat" or . == "goat")) |= "rabbit"' - <<'YAML'
 a:
@@ -126,7 +117,6 @@ map this way returns its matching values. Use `with_entries(select(.value …))`
 the keys.
 
 **Filter array elements**
-
 ```bash
 yq 'filter(. < 3)' - <<'YAML'
 - 1
@@ -141,7 +131,6 @@ YAML
 ```
 
 **Filter the values of a map**
-
 ```bash
 yq 'filter(.things == "cool")' - <<'YAML'
 c:
@@ -167,7 +156,6 @@ a test. For a map, the result is a value. No match, an empty collection or a sca
 input produces no output.
 
 **Find the first matching element**
-
 ```bash
 yq 'first(.a == "cat")' - <<'YAML'
 - a: banana
@@ -181,7 +169,6 @@ a: cat
 ```
 
 **Keep only the first of several matches**
-
 ```bash
 yq 'first(.a == "cat")' - <<'YAML'
 - a: banana
@@ -199,7 +186,6 @@ b: firstCat
 ```
 
 **Test a numeric field**
-
 ```bash
 yq 'first(.a > 50)' - <<'YAML'
 - a: 10
@@ -214,7 +200,6 @@ a: 100
 ```
 
 **Test a boolean field**
-
 ```bash
 yq 'first(.a == true)' - <<'YAML'
 - a: false
@@ -232,7 +217,6 @@ b: firstTrue
 ```
 
 **Skip null values**
-
 ```bash
 yq 'first(.a != null)' - <<'YAML'
 - a: null
@@ -246,7 +230,6 @@ a: cat
 ```
 
 **Combine conditions**
-
 ```bash
 yq 'first(.b > 4 and .b < 6)' - <<'YAML'
 - a: dog
@@ -264,7 +247,6 @@ b: 5
 ```
 
 **Search map values**
-
 ```bash
 yq 'first(.a == "cat")' - <<'YAML'
 x:
@@ -281,7 +263,6 @@ a: cat
 ```
 
 **Test a number in a map value**
-
 ```bash
 yq 'first(.a > 50)' - <<'YAML'
 x:
@@ -298,7 +279,6 @@ a: 100
 ```
 
 **Search a nested array**
-
 ```bash
 yq '.items | first(.a == "cat")' - <<'YAML'
 items:
@@ -313,7 +293,6 @@ a: cat
 ```
 
 **Search with no matches**
-
 ```bash
 yq 'first(.a == "dog")' - <<'YAML'
 - a: banana
@@ -325,7 +304,6 @@ YAML
 No output.
 
 **Search an empty array**
-
 ```bash
 printf '%s\n' '[]' | yq 'first(.a == "cat")' -
 ```
@@ -333,7 +311,6 @@ printf '%s\n' '[]' | yq 'first(.a == "cat")' -
 No output.
 
 **Search a scalar**
-
 ```bash
 printf '%s\n' 'hello' | yq 'first(. == "hello")' -
 ```
@@ -341,7 +318,6 @@ printf '%s\n' 'hello' | yq 'first(. == "hello")' -
 No output.
 
 **Search null**
-
 ```bash
 printf '%s\n' 'null' | yq 'first(. == "hello")' -
 ```
@@ -349,7 +325,6 @@ printf '%s\n' 'null' | yq 'first(. == "hello")' -
 No output.
 
 **Match a string pattern**
-
 ```bash
 yq 'first(.a | test("^c"))' - <<'YAML'
 - a: banana
@@ -363,7 +338,6 @@ a: cat
 ```
 
 **Test a string’s length**
-
 ```bash
 yq 'first(.a | length > 4)' - <<'YAML'
 - a: hi
@@ -377,7 +351,6 @@ a: hello
 ```
 
 **Search an array of strings**
-
 ```bash
 yq 'first(. == "cat")' - <<'YAML'
 - banana
@@ -391,7 +364,6 @@ cat
 ```
 
 **Search an array of numbers**
-
 ```bash
 yq 'first(. > 50)' - <<'YAML'
 - 10
@@ -405,7 +377,6 @@ YAML
 ```
 
 **Take the first value without a test**
-
 ```bash
 yq 'first' - <<'YAML'
 - 10
@@ -419,7 +390,6 @@ YAML
 ```
 
 **Take the first map without a test**
-
 ```bash
 yq 'first' - <<'YAML'
 - a: 10
@@ -439,7 +409,6 @@ Check whether a map contains a key or an array contains an index. An existing ke
 a null value still exists. Apply `has` to the parent of the field in question.
 
 **Check for a map key**
-
 ```bash
 yq '.[] | has("a")' - <<'YAML'
 - a: yes
@@ -457,7 +426,6 @@ false
 ```
 
 **Check for a nested key**
-
 ```bash
 yq '.[] | select(.a.b | has("c"))' - <<'YAML'
 - a:
@@ -476,7 +444,6 @@ a:
 ```
 
 **Check for an array index**
-
 ```bash
 yq '.[] | has(1)' - <<'YAML'
 - []
@@ -505,7 +472,6 @@ contained. For arrays, each requested item must be contained in some element.
 Containment is recursive, so `["cats"] | contains(["cat"])` is true.
 
 **Match each requested substring in an array**
-
 ```bash
 yq 'contains(["baz", "bar"])' - <<'YAML'
 - foobar
@@ -535,7 +501,6 @@ false
 ```
 
 **Match a map inside a nested array**
-
 ```bash
 yq 'contains({"bar": [{"barp": 12}]})' - <<'YAML'
 "foo": 12
@@ -552,7 +517,6 @@ true
 ```
 
 **Check for a missing nested value**
-
 ```bash
 yq 'contains({"foo": 12, "bar": [{"barp": 15}]})' - <<'YAML'
 "foo": 12
@@ -569,7 +533,6 @@ false
 ```
 
 **Find a substring**
-
 ```bash
 printf '%s\n' 'foobar' | yq 'contains("bar")' -
 ```
@@ -579,7 +542,6 @@ true
 ```
 
 **Match the entire string**
-
 ```bash
 printf '%s\n' 'meow' | yq 'contains("meow")' -
 ```
@@ -597,7 +559,6 @@ characters. Two missing fields compare equal because both resolve to null. For r
 expressions, see [strings](operators-string.md#strings).
 
 **Match a string pattern**
-
 ```bash
 yq '.[] | (. == "*at")' - <<'YAML'
 - cat
@@ -613,7 +574,6 @@ false
 ```
 
 **Reject a string pattern**
-
 ```bash
 yq '.[] | (. != "*at")' - <<'YAML'
 - cat
@@ -629,7 +589,6 @@ true
 ```
 
 **Test numeric equality**
-
 ```bash
 yq '.[] | (. == 4)' - <<'YAML'
 - 3
@@ -645,7 +604,6 @@ false
 ```
 
 **Test numeric inequality**
-
 ```bash
 yq '.[] | (. != 4)' - <<'YAML'
 - 3
@@ -661,7 +619,6 @@ true
 ```
 
 **Compare two spellings of null**
-
 ```bash
 yq --null-input 'null == ~'
 ```
@@ -671,7 +628,6 @@ true
 ```
 
 **Compare a missing field with a string**
-
 ```bash
 printf '%s\n' 'a: frog' | yq 'select(.b != "thing")' -
 ```
@@ -681,7 +637,6 @@ a: frog
 ```
 
 **Compare two missing fields**
-
 ```bash
 printf '%s\n' 'a: frog' | yq 'select(.b == .c)' -
 ```
@@ -698,7 +653,6 @@ Compare numbers, strings or date and time values. Keep the operands comparable. 
 `to_number` for numeric strings and `with_dtf` for a custom date layout.
 
 **Compare numbers with `>`**
-
 ```bash
 yq '.a > .b' - <<'YAML'
 a: 5
@@ -711,7 +665,6 @@ true
 ```
 
 **Compare equal numbers with `>=`**
-
 ```bash
 yq '.a >= .b' - <<'YAML'
 a: 5
@@ -724,7 +677,6 @@ true
 ```
 
 **Compare strings**
-
 ```bash
 yq '.a > .b' - <<'YAML'
 a: zoo
@@ -737,7 +689,6 @@ true
 ```
 
 **Compare timestamps**
-
 ```bash
 yq '.a > .b' - <<'YAML'
 a: 2021-01-01T03:10:00Z
@@ -750,7 +701,6 @@ true
 ```
 
 **Test two nulls with `>`**
-
 ```bash
 yq --null-input '.a > .b'
 ```
@@ -760,7 +710,6 @@ false
 ```
 
 **Test two nulls with `>=`**
-
 ```bash
 yq --null-input '.a >= .b'
 ```
@@ -779,7 +728,6 @@ are truthy. Use `any` or `all` on an array of booleans, and `any_c(test)` or
 true.
 
 **Combine alternatives with `or`**
-
 ```bash
 yq --null-input 'true or false'
 ```
@@ -789,7 +737,6 @@ true
 ```
 
 **Check the tags of `yes` and `no`**
-
 ```bash
 yq '.[] | tag' - <<'YAML'
 - yes
@@ -803,7 +750,6 @@ YAML
 ```
 
 **Require both conditions with `and`**
-
 ```bash
 yq --null-input 'true and false'
 ```
@@ -813,7 +759,6 @@ false
 ```
 
 **Select either match**
-
 ```bash
 yq '[.[] | select(.a == "cat" or .b == "dog")]' - <<'YAML'
 - a: bird
@@ -833,7 +778,6 @@ YAML
 ```
 
 **Test whether any value is true**
-
 ```bash
 yq 'any' - <<'YAML'
 - false
@@ -846,7 +790,6 @@ true
 ```
 
 **Apply `any` to an empty array**
-
 ```bash
 printf '%s\n' '[]' | yq 'any' -
 ```
@@ -856,7 +799,6 @@ false
 ```
 
 **Test each item with `any_c`**
-
 ```bash
 yq '.[] |= any_c(. == "awesome")' - <<'YAML'
 a:
@@ -874,7 +816,6 @@ b: false
 ```
 
 **Test whether every value is true**
-
 ```bash
 yq 'all' - <<'YAML'
 - true
@@ -887,7 +828,6 @@ true
 ```
 
 **Apply `all` to an empty array**
-
 ```bash
 printf '%s\n' '[]' | yq 'all' -
 ```
@@ -897,7 +837,6 @@ true
 ```
 
 **Test each item with `all_c`**
-
 ```bash
 yq '.[] |= all_c(tag == "!!str")' - <<'YAML'
 a:
@@ -915,7 +854,6 @@ b: false
 ```
 
 **Negate true**
-
 ```bash
 yq --null-input 'true | not'
 ```
@@ -925,7 +863,6 @@ false
 ```
 
 **Negate false**
-
 ```bash
 yq --null-input 'false | not'
 ```
@@ -935,7 +872,6 @@ true
 ```
 
 **Negate a string**
-
 ```bash
 yq --null-input '"cat" | not'
 ```
@@ -945,7 +881,6 @@ false
 ```
 
 **Negate an empty string**
-
 ```bash
 yq --null-input '"" | not'
 ```
@@ -955,7 +890,6 @@ false
 ```
 
 **Negate a number**
-
 ```bash
 yq --null-input '1 | not'
 ```
@@ -965,7 +899,6 @@ false
 ```
 
 **Negate zero**
-
 ```bash
 yq --null-input '0 | not'
 ```
@@ -975,7 +908,6 @@ false
 ```
 
 **Negate null**
-
 ```bash
 yq --null-input '~ | not'
 ```
@@ -993,7 +925,6 @@ expression, including an assignment. To preserve a deliberate false, check exist
 with `has` or test for null explicitly.
 
 **Keep a defined value**
-
 ```bash
 printf '%s\n' 'a: bridge' | yq '.a // "hello"' -
 ```
@@ -1003,7 +934,6 @@ bridge
 ```
 
 **Supply a missing value**
-
 ```bash
 printf '%s\n' '{}' | yq '.a // "hello"' -
 ```
@@ -1013,7 +943,6 @@ hello
 ```
 
 **Replace null**
-
 ```bash
 printf '%s\n' 'a: ~' | yq '.a // "hello"' -
 ```
@@ -1023,7 +952,6 @@ hello
 ```
 
 **Replace false**
-
 ```bash
 printf '%s\n' 'a: false' | yq '.a // "hello"' -
 ```
@@ -1033,7 +961,6 @@ hello
 ```
 
 **Compute the fallback**
-
 ```bash
 yq '.a // .b' - <<'YAML'
 a: false
@@ -1046,7 +973,6 @@ cat
 ```
 
 **Increment an existing field**
-
 ```bash
 printf '%s\n' 'a: 1' | yq '(.a // (.a = 0)) += 1' -
 ```
@@ -1056,7 +982,6 @@ a: 2
 ```
 
 **Initialise and increment a missing field**
-
 ```bash
 printf '%s\n' 'b: camel' | yq '(.a // (.a = 0)) += 1' -
 ```
@@ -1075,7 +1000,6 @@ With no matching branch and no `else`, the original input passes through. A bran
 also select the target of an assignment.
 
 **Choose between two values**
-
 ```bash
 yq '.[] |= if . > 1 then "big" else "small" end' - <<'YAML'
 - 1
@@ -1091,7 +1015,6 @@ YAML
 ```
 
 **Add an `elif` branch**
-
 ```bash
 yq '.[] | if . == 1 then "one" elif . == 2 then "two" else "many" end' - <<'YAML'
 - 1
@@ -1107,7 +1030,6 @@ many
 ```
 
 **Omit the fallback branch**
-
 ```bash
 yq '.[] |= if . == 2 then "two" end' - <<'YAML'
 - 1
@@ -1123,7 +1045,6 @@ YAML
 ```
 
 **Assign to a selected branch**
-
 ```bash
 yq '(if .enabled then .a else .b end) = 10' - <<'YAML'
 enabled: true
@@ -1139,7 +1060,6 @@ b: 2
 ```
 
 **Evaluate a condition with multiple results**
-
 ```bash
 yq --null-input 'if true, false then "yes" else "no" end'
 ```
@@ -1150,7 +1070,6 @@ no
 ```
 
 **Use keywords as field names**
-
 ```bash
 yq 'if .if.then.else.end == 1 then "OK" else "OOPS" end' - <<'YAML'
 if:
@@ -1165,7 +1084,6 @@ OK
 ```
 
 **Test a missing field**
-
 ```bash
 printf '%s\n' 'a: 1' | yq 'if .b then "has b" else "no b" end' -
 ```
@@ -1175,7 +1093,6 @@ no b
 ```
 
 **Test null values**
-
 ```bash
 yq '.[] |= if . then "truthy" else "falsy" end' - <<'YAML'
 a:
@@ -1201,7 +1118,6 @@ Stop evaluation with a message and a failing exit status. Use
 offending path or value in the message when appropriate.
 
 **Validate a specific value**
-
 ```bash
 printf '%s\n' 'a: hello' | yq 'select(.a == "howdy") or error(".a [" + .a + "] is not howdy!")' -
 ```
@@ -1213,7 +1129,6 @@ Error: .a [hello] is not howdy!
 ```
 
 **Reject a non-numeric environment value**
-
 ```bash
 numberOfCats="please" yq --null-input 'env(numberOfCats) | select(tag == "!!int") or error("numberOfCats is not a number :(")'
 ```
@@ -1225,7 +1140,6 @@ Error: numberOfCats is not a number :(
 ```
 
 **Use a validated integer**
-
 ```bash
 numberOfCats="3" yq '
   with(env(numberOfCats); select(tag == "!!int") or error("numberOfCats is not a number :(")) |
@@ -1251,7 +1165,6 @@ selection or chain changes to the same document. See
 [choosing an assignment](index.md#choosing-an-assignment) for precedence.
 
 **Read a value through a pipe**
-
 ```bash
 yq '.a | .b' - <<'YAML'
 a:
@@ -1264,7 +1177,6 @@ cat
 ```
 
 **Chain updates**
-
 ```bash
 yq '.a = "cat" | .b = "dog"' - <<'YAML'
 a: cow
@@ -1287,7 +1199,6 @@ Evaluate multiple expressions against the same input and return their results
 together. Use `(.a, .b)` for multiple update targets or `[.a, .b]` to build one array.
 
 **Combine scalars**
-
 ```bash
 yq --null-input '1, true, "cat"'
 ```
@@ -1299,7 +1210,6 @@ cat
 ```
 
 **Combine paths**
-
 ```bash
 yq '.a, .c' - <<'YAML'
 a: fieldA

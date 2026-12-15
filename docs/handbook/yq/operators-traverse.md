@@ -1,7 +1,7 @@
-# yq for MetaCubeX
 ## 操作符参考 {: #operator-reference }
 ### 遍历与读取 {: #traverse-and-read }
 用点号和从零开始的索引沿着路径访问。负数索引从末尾计数。特殊字符、数字键或计算出的名称请用方括号包裹。`.[]` 会输出数组或映射的每个子节点。可选形式 `.[]?` 和 `.key?` 会在值不兼容时抑制错误。读取不存在的字段通常得到 null。带引号的键模式可包含 `*`。关于合并键优先级，见[锚点与别名](operators-advanced.md#anchors-and-aliases)。
+
 **读取嵌套映射**
 ```bash
 yq '.a' - <<'YAML'
@@ -28,6 +28,7 @@ c: banana
 printf '%s\n' 'cat' | yq '.[]?' -
 ```
 无输出。
+
 **读取带标点的键**
 ```bash
 printf '%s\n' '"{}": frog' | yq '.["{}"]' -
@@ -80,6 +81,7 @@ yq '.a?' - <<'YAML'
 YAML
 ```
 无输出。
+
 **用通配符匹配键**
 ```bash
 yq '.a."*a*"' - <<'YAML'
@@ -443,6 +445,7 @@ foo_a
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 递归下降 {: #recursive-descent }
 两种形式都包含起始节点。`..` 遍历值，`...` 还会访问映射键。把任一形式与 `select` 配合可在任意深度搜索。递归不会跟随别名或展开合并键。如果需要访问继承来的值，请先使用 `explode(.)`。
+
 **访问嵌套值**
 ```bash
 printf '%s\n' 'a: frog' | yq '..' -
@@ -543,6 +546,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 键 {: #keys }
 `keys` 列出映射的键或数组的索引。`key` 访问当前节点的键，因此对它赋值可重命名条目。用 `...` 遍历时，`is_key` 可识别键节点。
+
 **列出映射键**
 ```bash
 yq 'keys' - <<'YAML'
@@ -588,6 +592,7 @@ a
 printf '%s\n' '{}' | yq 'key' -
 ```
 无输出。
+
 **重命名映射键**
 ```bash
 yq '(.a.x | key) = "meow"' - <<'YAML'
@@ -651,6 +656,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 路径 {: #path }
 路径是由映射键和数组索引组成的数组。`setpath(pathArray; value)` 会创建缺失的容器。`delpaths` 接受一个路径数组，即使只删除一条路径也是如此。如果键可能包含点号，请把路径保留为数组。
+
 **读取映射路径**
 ```bash
 yq '.a.b | path' - <<'YAML'
@@ -814,6 +820,7 @@ Error: DELPATHS: expected entry [0] to be a sequence, but its a !!str. Note that
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 父节点与根节点 {: #parent-and-root }
 `parent` 上移一层，`parent(2)` 上移两层。`parents` 按由近及远列出祖先。负数索引从根开始计数，因此 `parent(-1)` 选中根节点。在根处查找父节点没有结果。
+
 **上移一层**
 ```bash
 yq '.a.nested | parent' - <<'YAML'
@@ -940,6 +947,7 @@ printf '%s\n' '{}' | yq 'parent' -
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 切片数组与字符串 {: #slice-arrays-and-strings }
 起始端包含在内，结束端不包含。省略任一边界可延伸到该端。负数边界从末尾计数。对字符串切片按 Unicode 码点工作。
+
 **切片数组**
 ```bash
 yq '.[1:3]' - <<'YAML'
@@ -1046,6 +1054,7 @@ printf '%s\n' 'greeting: héllo' | yq '.greeting[1:3]' -
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 长度 {: #length }
 统计映射的条目数、序列的项数，或标量文本中的 UTF-8 字节数。null 的长度为零。对于非 ASCII 字符串，字节数可能不同于字符数。
+
 **测量字符串长度**
 ```bash
 printf '%s\n' 'a: cat' | yq '.a | length' -
@@ -1085,6 +1094,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 种类 {: #kind }
 检查节点的结构。常见结果是 `map`、`seq` 和 `scalar`。自定义 YAML 标签不会改变这一结构。标量类型请使用 [tag](operators-advanced.md#tag)。
+
 **检查每个节点的结构**
 ```bash
 yq '.. | kind' - <<'YAML'
@@ -1145,6 +1155,7 @@ h: null # this is a scalar
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 行 {: #line }
 读取原始的行号（从 1 开始）。用 `key | line` 获取键的位置。没有记录行号的构造节点返回零。
+
 **查找值的行号**
 ```bash
 yq '.b | line' - <<'YAML'
@@ -1184,6 +1195,7 @@ yq --null-input '{"a": "new entry"} | line'
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 列 {: #column }
 读取原始的列号（从 1 开始）。键和值可能起始于不同的列。缺失的位置返回零。
+
 **查找值的列号**
 ```bash
 yq '.b | column' - <<'YAML'

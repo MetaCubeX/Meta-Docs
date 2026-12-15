@@ -1,5 +1,3 @@
-# yq for MetaCubeX
-
 ## Recipes {: #recipes }
 
 - [Find matching items](#find-matching-items) · [Update matching items](#update-matching-items)

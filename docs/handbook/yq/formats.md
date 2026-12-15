@@ -1,4 +1,3 @@
-# yq for MetaCubeX
 ## 格式 {: #formats }
 
 | 格式与别名 | 读取 | 写入 | 典型用途 |
@@ -95,6 +94,7 @@ find . -name '*.md' -exec yq -f=process '.updated_at = now' {} \;
 ### JSON 与 JSON Lines {: #json-and-json-lines }
 对标准 JSON 用 `-p=json`，包括连续的值和 JSON Lines（NDJSON）。解码器使用 Go 的 `encoding/json`。多余的逗号可能导致解析错误。每个顶层值都是一个文档，有自己的 `di`。
 用 `-o=json -I=0` 每行输出一个紧凑值。如果消费方期待一个 JSON 数组，可用 `[expression]` 收集结果，或用 `yq ea -o=json '[.]'` 跨文档收集。写出 JSON 时注释会消失、别名会展开。若要从 JSON 得到块样式 YAML，请加上 `-P -o=yaml`。
+
 **读取 JSON 对象**
 ```bash
 printf '%s\n' '{"cat": "meow"}' | yq -p=json -o=yaml -
@@ -262,6 +262,7 @@ a number: 4
 ```
 ### Base64 {: #base64 }
 用 `-p=base64` 解码文本流，用 `-o=base64` 编码字符串。解码器会去除首尾空白。要编码整个映射，请先用 `@yaml` 或 `@json` 序列化。关于文档内的转换见[编码与解码](operators-string.md#encode-and-decode)。
+
 **解码文本**
 ```bash
 printf '%s\n' 'YSBzcGVjaWFsIHN0cmluZw==' | yq -p=base64 -oy '.' -
@@ -303,6 +304,7 @@ YSBzcGVjaWFsIHN0cmluZw==
 ```
 ### Base64url {: #base64url }
 Base64url 用 `-` 和 `_` 代替 `+` 和 `/`。编码器包含填充。URL 安全的解码器接受带填充和不带填充的文本。
+
 **解码文本**
 ```bash
 printf '%s\n' 'YSBzcGVjaWFsIHN0cmluZw==' | yq -p=base64url -oy '.' -
@@ -366,6 +368,7 @@ a b+c&d
 ### Shell 变量 {: #shell-variables }
 `-o=shell` 会把路径扁平化为变量名。数组索引变成路径组成部分。空集合没有可输出的叶子。null 叶子会产生一个空的赋值。键会被规范化为 shell 标识符，因此不同的键可能产生相同的名字。请选择适合你键名的分隔符。
 需要引号的值即使使用 `-r` 也会被转义。避免把生成的赋值交给 `eval`。关于自定义字符串中的单个参数，见[编码与解码](operators-string.md#encode-and-decode)下的 `@sh`。
+
 **把路径扁平化为变量名**
 ```bash
 yq -o=shell - <<'YAML'

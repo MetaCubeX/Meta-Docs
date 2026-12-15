@@ -1,4 +1,3 @@
-# yq for MetaCubeX
 ## Команды {: #commands }
 ```text
 yq [eval | e] [flags] [expression] [file ...]

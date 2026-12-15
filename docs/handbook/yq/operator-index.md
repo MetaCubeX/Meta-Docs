@@ -1,4 +1,3 @@
-# yq for MetaCubeX
 ## 操作符索引 {: #operator-index }
 从下面选择一个主题。每个条目都会链接到说明和带示例的用法。
 ### 浏览文档 {: #navigate-a-document }

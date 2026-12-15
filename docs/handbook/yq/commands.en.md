@@ -1,5 +1,3 @@
-# yq for MetaCubeX
-
 ## Commands {: #commands }
 
 ```text

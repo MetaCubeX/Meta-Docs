@@ -1,6 +1,6 @@
-# yq for MetaCubeX
 ### 选择 {: #select }
 当测试为真时保留当前节点。先应用 `.[]` 以选中各个子节点。方括号把保留下来的节点收集成一个新数组。若要在更新中保留其周围的文档，请给整个选择加上括号。
+
 **匹配字符串结尾**
 ```bash
 yq '.[] | select(. == "*at")' - <<'YAML'
@@ -94,6 +94,7 @@ a:
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 过滤 {: #filter }
 返回一个由匹配子节点组成的数组，等价于 `map(select(test))`。以这种方式过滤映射会返回其匹配的值。用 `with_entries(select(.value …))` 可保留键。
+
 **过滤数组元素**
 ```bash
 yq 'filter(. < 3)' - <<'YAML'
@@ -124,6 +125,7 @@ YAML
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 首个 {: #first }
 按迭代顺序返回第一个子节点，可选择只返回通过测试的那些。对映射而言，结果是一个值。没有匹配、空集合或标量输入都不会产生输出。
+
 **查找第一个匹配元素**
 ```bash
 yq 'first(.a == "cat")' - <<'YAML'
@@ -252,21 +254,25 @@ yq 'first(.a == "dog")' - <<'YAML'
 YAML
 ```
 无输出。
+
 **搜索空数组**
 ```bash
 printf '%s\n' '[]' | yq 'first(.a == "cat")' -
 ```
 无输出。
+
 **搜索标量**
 ```bash
 printf '%s\n' 'hello' | yq 'first(. == "hello")' -
 ```
 无输出。
+
 **搜索 null**
 ```bash
 printf '%s\n' 'null' | yq 'first(. == "hello")' -
 ```
 无输出。
+
 **匹配字符串模式**
 ```bash
 yq 'first(.a | test("^c"))' - <<'YAML'
@@ -335,6 +341,7 @@ a: 10
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 存在 {: #has }
 检查映射是否含有某个键，或数组是否含有某个索引。存在但值为 null 的键仍然存在。请对相关字段的父节点应用 `has`。
+
 **检查映射键**
 ```bash
 yq '.[] | has("a")' - <<'YAML'
@@ -387,6 +394,7 @@ true
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 包含 {: #contains }
 字符串使用子串匹配。对映射，请求的每个键和值都必须被包含。对数组，请求的每一项都必须包含在某个元素中。包含关系是递归的，因此 `["cats"] | contains(["cat"])` 为真。
+
 **匹配数组中每个请求的子串**
 ```bash
 yq 'contains(["baz", "bar"])' - <<'YAML'
@@ -455,6 +463,7 @@ true
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 相等 {: #equals }
 测试相等或不相等。在字符串比较中，右侧的 `*` 匹配一串字符。两个不存在的字段比较相等，因为二者都解析为 null。关于正则表达式，见[字符串](operators-string.md#strings)。
+
 **匹配字符串模式**
 ```bash
 yq '.[] | (. == "*at")' - <<'YAML'
@@ -531,6 +540,7 @@ a: frog
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 比较 {: #compare }
 比较数字、字符串或日期时间值。请保持操作数类型可比。对数字字符串用 `to_number`，对自定义日期格式用 `with_dtf`。
+
 **用 `>` 比较数字**
 ```bash
 yq '.a > .b' - <<'YAML'
@@ -588,6 +598,7 @@ true
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 布尔操作符 {: #boolean-operators }
 只有 false 和 null 为假。零、空字符串以及字符串 `yes` 和 `no` 都为真。对布尔数组用 `any` 或 `all`，用 `any_c(test)` 或 `all_c(test)` 逐元素求值。对空数组 `any` 为假，`all` 为真。
+
 **用 `or` 组合替代项**
 ```bash
 yq --null-input 'true or false'
@@ -746,6 +757,7 @@ true
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 替代 {: #alternative }
 当值为缺失、null 或 false 时，用右侧作为回退。它可以是另一个表达式，包括赋值。若要保留有意的 false，请用 `has` 检查存在性或显式测试 null。
+
 **保留已定义的值**
 ```bash
 printf '%s\n' 'a: bridge' | yq '.a // "hello"' -
@@ -802,6 +814,7 @@ a: 1
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 条件 {: #conditionals }
 为条件的每个结果选择一个分支。`elif` 和 `else` 都是可选的。若没有匹配分支也没有 `else`，原始输入会原样通过。分支也可用于选择赋值的目标。
+
 **在两个值之间选择**
 ```bash
 yq '.[] |= if . > 1 then "big" else "small" end' - <<'YAML'
@@ -899,6 +912,7 @@ d: falsy
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 错误 {: #error }
 带消息和失败退出状态停止求值。用 `select(condition) or error("message")` 拒绝意外的值。适当时在消息中包含出错的路径或值。
+
 **校验特定值**
 ```bash
 printf '%s\n' 'a: hello' | yq 'select(.a == "howdy") or error(".a [" + .a + "] is not howdy!")' -
@@ -933,6 +947,7 @@ numPets: 3
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 管道 {: #pipe }
 把左侧的结果送给右侧的表达式。管道可以缩小选择范围，或对同一文档串联修改。关于优先级见[选择赋值方式](index.md#choosing-an-assignment)。
+
 **通过管道读取值**
 ```bash
 yq '.a | .b' - <<'YAML'
@@ -959,6 +974,7 @@ c: same
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 并集 {: #union }
 对同一输入求值多个表达式，并把它们的结果一起返回。用 `(.a, .b)` 可指定多个更新目标，用 `[.a, .b]` 可构建一个数组。
+
 **合并标量**
 ```bash
 yq --null-input '1, true, "cat"'
