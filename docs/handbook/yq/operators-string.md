@@ -1,7 +1,7 @@
 # 字符串与编码
 
 ### 日期与时间 {: #dates-and-times }
-用 `now` 获取当前时间，用 `from_unix` 和 `to_unix` 处理自 Unix 纪元以来的秒数，用 `tz("UTC")` 指定时区。涉及 `now` 的结果取决于时钟。命名时区需要主机上有时区数据。
+`now` 取当前时间；`from_unix` 与 `to_unix` 处理自 Unix 纪元起的秒数；`tz("UTC")` 指定时区。涉及 `now` 的结果取决于时钟。命名时区需要主机上有时区数据。
 时间布局使用 Go 的[参考时间](https://pkg.go.dev/time#Layout)。例如 `2006-01-02` 表示年、月、日。默认时间戳布局是 RFC 3339：`2006-01-02T15:04:05Z07:00`。要解析其他布局，用 `with_dtf(inputLayout; expression)`。要改变显示形式，用 `format_datetime(outputLayout)`。时长使用 `h`、`m`、`s` 等单位。24 小时的时长写作 `"24h"`。
 
 **重新格式化 RFC 3339 时间戳**

@@ -274,7 +274,7 @@ b: !dog woof
 ```
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 在…中处理 {: #with }
-相对每个选中的节点运行一组更新，并返回外围文档。这样可把长路径集中在一处，并使兄弟字段在每次更新中都可访问。
+对每个选中的节点执行一组更新，并返回包含它的整个文档。这样可把长路径集中到一处，并让兄弟字段在每次更新中都可用。
 
 **更新值及其样式**
 ```bash
@@ -321,7 +321,7 @@ myArray:
 ```
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 删除 {: #delete }
-移除选中的映射条目或数组元素，并返回外围文档。未匹配的选择保持输入不变。当路径已存为数组时，请使用 [delpaths](operators-traverse.md#path)。
+删除选中的映射条目或数组元素，并返回包含它的整个文档。未匹配的选择保持输入不变。当路径已存为数组时，请使用 [delpaths](operators-traverse.md#path)。
 
 **删除映射条目**
 ```bash

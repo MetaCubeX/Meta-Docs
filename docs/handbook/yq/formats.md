@@ -10,7 +10,7 @@
 | `uri` | 是 | 是 | URL 查询组件。 |
 | `shell`, `s`, `sh` | 否 | 是 | Shell 变量赋值。 |
 
-当两种格式都为 `auto` 时，yq 会用第一个输入可识别的扩展名同时决定读写方向。标准输入和未知扩展名默认为 YAML。一条命令中的所有文件共用一个解码器。当显式指定 `-p` 而输出为自动时，此分支为兼容性写出 YAML，并可能在标准错误上警告。请同时设置两个参数以使转换可预测，尤其对 `.ndjson` 和 `.jsonl` 文件。
+两种格式均为 `auto` 时，yq 依据第一个输入可识别的扩展名，同时确定读写格式。标准输入和未知扩展名默认为 YAML。一条命令中的所有文件共用一个解码器。若显式指定 `-p` 而输出仍为自动，该分支出于兼容性写出 YAML，并可能在标准错误输出警告。建议同时设置这两个参数，使转换结果可预期，处理 `.ndjson` 和 `.jsonl` 文件时尤其如此。
 ```bash
 yq -p=yaml -o=json '.' fruit.yml
 yq -p=json -o=yaml -P '.' data.json
@@ -18,7 +18,7 @@ yq -p=json -o=json -I=0 '.' events.ndjson
 ```
 当编码后的数据位于某个字段内时，请使用[编码与解码](operators-string.md#encode-and-decode)操作符。
 ### 输出格式 {: #output-formatting }
-输出到终端时会自动着色。对支持颜色的分页器用 `-C`，对纯文本用 `-M`。YAML 往返会保留许多注释、引号、锚点和样式。文档被重写时，布局和注释位置可能变化。此分支使用 Go YAML v3 库。请使用形如 `&remember_name` 的锚点名，因为锚点名中的点可能导致解析错误。
+输出到终端时会自动着色。对支持颜色的分页器用 `-C`，对纯文本用 `-M`。YAML 往返会保留许多注释、引号、锚点和样式。文档被重写时，排版与注释位置可能变动。该分支使用 Go YAML v3 库。请使用形如 `&remember_name` 的锚点名，因为锚点名中的点可能导致解析错误。
 ```bash
 printf '%s\n' '{fruit: [apple, pear]}' | yq -P -I=4 '.' -
 ```
@@ -93,7 +93,7 @@ find . -name '*.md' -exec yq -f=process '.updated_at = now' {} \;
 ```
 ### JSON 与 JSON Lines {: #json-and-json-lines }
 对标准 JSON 用 `-p=json`，包括连续的值和 JSON Lines（NDJSON）。解码器使用 Go 的 `encoding/json`。多余的逗号可能导致解析错误。每个顶层值都是一个文档，有自己的 `di`。
-用 `-o=json -I=0` 每行输出一个紧凑值。如果消费方期待一个 JSON 数组，可用 `[expression]` 收集结果，或用 `yq ea -o=json '[.]'` 跨文档收集。写出 JSON 时注释会消失、别名会展开。若要从 JSON 得到块样式 YAML，请加上 `-P -o=yaml`。
+用 `-o=json -I=0` 每行输出一个紧凑值。若下游需要单个 JSON 数组，可用 `[expression]` 收集结果，或用 `yq ea -o=json '[.]'` 跨文档收集。写出 JSON 时注释会消失、别名会展开。若要从 JSON 得到块样式 YAML，请加上 `-P -o=yaml`。
 
 **读取 JSON 对象**
 ```bash
@@ -366,7 +366,7 @@ printf '%s' 'a+b%2Bc%26d' | yq -p=uri -o=yaml '.' -
 a b+c&d
 ```
 ### Shell 变量 {: #shell-variables }
-`-o=shell` 会把路径扁平化为变量名。数组索引变成路径组成部分。空集合没有可输出的叶子。null 叶子会产生一个空的赋值。键会被规范化为 shell 标识符，因此不同的键可能产生相同的名字。请选择适合你键名的分隔符。
+`-o=shell` 会把路径扁平化为变量名。数组索引变成路径组成部分。空集合没有可输出的末端值；null 末端值会产生一个空赋值。键名会被规范化为 shell 标识符，因此不同的键可能得到相同的名字。请根据键名选择合适的分隔符。
 需要引号的值即使使用 `-r` 也会被转义。避免把生成的赋值交给 `eval`。关于自定义字符串中的单个参数，见[编码与解码](operators-string.md#encode-and-decode)下的 `@sh`。
 
 **把路径扁平化为变量名**
