@@ -13,8 +13,7 @@ listeners:
     username2: password2
   # A base64 string used to fine-tune network behavior
   # traffic-pattern: ""
-  # When enabled, the proxy server rejects clients that do not send a user hint
-  # user-hint-is-mandatory: false
+  # user-hint-is-mandatory: false # Deprecated
   # Close the underlying TCP connection after both upstream and downstream have been idle for this many seconds. Minimum is 60.
   # tcp-idle-timeout: 1800
 ```
