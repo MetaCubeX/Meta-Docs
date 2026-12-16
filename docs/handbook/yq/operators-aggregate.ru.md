@@ -5,7 +5,7 @@
 
 **Перемешивание массива**
 ```bash
-yq 'shuffle' - <<'YAML'
+mihomo yq 'shuffle' - <<'YAML'
 - 1
 - 2
 - 3
@@ -23,7 +23,7 @@ YAML
 ```
 **Перемешивание вложенного массива**
 ```bash
-yq '.cool |= shuffle' - <<'YAML'
+mihomo yq '.cool |= shuffle' - <<'YAML'
 cool:
   - 1
   - 2
@@ -47,7 +47,7 @@ cool:
 
 **Удаление повторяющихся скаляров**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - 2
 - 1
 - 3
@@ -61,7 +61,7 @@ YAML
 ```
 **Сравнение разных написаний null**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - ~
 - null
 - ~
@@ -74,7 +74,7 @@ YAML
 ```
 **Группировка null по тегам**
 ```bash
-yq 'unique_by(tag)' - <<'YAML'
+mihomo yq 'unique_by(tag)' - <<'YAML'
 - ~
 - null
 - ~
@@ -86,7 +86,7 @@ YAML
 ```
 **Удаление повторяющихся отображений**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - name: harry
   pet: cat
 - name: billy
@@ -103,7 +103,7 @@ YAML
 ```
 **Сохранение первого отображения для каждого значения поля**
 ```bash
-yq 'unique_by(.name)' - <<'YAML'
+mihomo yq 'unique_by(.name)' - <<'YAML'
 - name: harry
   pet: cat
 - name: billy
@@ -120,7 +120,7 @@ YAML
 ```
 **Удаление повторяющихся массивов**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - - cat
   - dog
 - - cat
@@ -141,7 +141,7 @@ YAML
 
 **Поиск наименьшего целого**
 ```bash
-yq 'min' - <<'YAML'
+mihomo yq 'min' - <<'YAML'
 - 99
 - 16
 - 12
@@ -154,7 +154,7 @@ YAML
 ```
 **Поиск наименьшей строки**
 ```bash
-yq 'min' - <<'YAML'
+mihomo yq 'min' - <<'YAML'
 - foo
 - bar
 - baz
@@ -165,7 +165,7 @@ bar
 ```
 **Минимум пустого массива**
 ```bash
-printf '%s\n' '[]' | yq 'min' -
+printf '%s\n' '[]' | mihomo yq 'min' -
 ```
 Нет вывода.
 [Указатель операторов](operator-index.md#operator-index) · [Содержание](index.md#contents)
@@ -174,7 +174,7 @@ printf '%s\n' '[]' | yq 'min' -
 
 **Поиск наибольшего целого**
 ```bash
-yq 'max' - <<'YAML'
+mihomo yq 'max' - <<'YAML'
 - 99
 - 16
 - 12
@@ -187,7 +187,7 @@ YAML
 ```
 **Поиск наибольшей строки**
 ```bash
-yq 'max' - <<'YAML'
+mihomo yq 'max' - <<'YAML'
 - foo
 - bar
 - baz
@@ -198,7 +198,7 @@ foo
 ```
 **Максимум пустого массива**
 ```bash
-printf '%s\n' '[]' | yq 'max' -
+printf '%s\n' '[]' | mihomo yq 'max' -
 ```
 Нет вывода.
 [Указатель операторов](operator-index.md#operator-index) · [Содержание](index.md#contents)
@@ -207,7 +207,7 @@ printf '%s\n' '[]' | yq 'max' -
 
 **Объединение двух массивов**
 ```bash
-yq '.a + .b' - <<'YAML'
+mihomo yq '.a + .b' - <<'YAML'
 a:
   - 1
   - 2
@@ -224,7 +224,7 @@ YAML
 ```
 **Расширение существующего массива**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: [1,2]
 b:
   - 3
@@ -239,7 +239,7 @@ b:
 ```
 **Добавление null в массив**
 ```bash
-yq '.a + null' - <<'YAML'
+mihomo yq '.a + null' - <<'YAML'
 a:
   - 1
   - 2
@@ -251,7 +251,7 @@ YAML
 ```
 **Добавление одного элемента**
 ```bash
-yq '.a += "cat"' - <<'YAML'
+mihomo yq '.a += "cat"' - <<'YAML'
 a: ['dog']
 YAML
 ```
@@ -260,7 +260,7 @@ a: ['dog', 'cat']
 ```
 **Добавление элемента в начало**
 ```bash
-yq '.a = ["cat"] + .a' - <<'YAML'
+mihomo yq '.a = ["cat"] + .a' - <<'YAML'
 a:
   - dog
 YAML
@@ -272,7 +272,7 @@ a:
 ```
 **Добавление отображения**
 ```bash
-yq '.a + {"cat": "meow"}' - <<'YAML'
+mihomo yq '.a + {"cat": "meow"}' - <<'YAML'
 a:
   - dog: woof
 YAML
@@ -283,7 +283,7 @@ YAML
 ```
 **Добавление в несколько вложенных массивов**
 ```bash
-yq '.a[].b += ["mouse"]' - <<'YAML'
+mihomo yq '.a[].b += ["mouse"]' - <<'YAML'
 a:
   a1:
     b:
@@ -310,7 +310,7 @@ a:
 ```
 **Объединение строк**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: cat
 b: meow
 YAML
@@ -321,7 +321,7 @@ b: meow
 ```
 **Сложение с числом с плавающей точкой**
 ```bash
-yq '.a = .a + .b' - <<'YAML'
+mihomo yq '.a = .a + .b' - <<'YAML'
 a: 3
 b: 4.9
 YAML
@@ -332,7 +332,7 @@ b: 4.9
 ```
 **Сложение целых чисел**
 ```bash
-yq '.a = .a + .b' - <<'YAML'
+mihomo yq '.a = .a + .b' - <<'YAML'
 a: 3
 b: 4
 YAML
@@ -343,7 +343,7 @@ b: 4
 ```
 **Увеличение каждого значения**
 ```bash
-yq '.[] += 1' - <<'YAML'
+mihomo yq '.[] += 1' - <<'YAML'
 a: 3
 b: 5
 YAML
@@ -354,14 +354,14 @@ b: 6
 ```
 **Прибавление длительности**
 ```bash
-printf '%s\n' 'a: 2021-01-01T00:00:00Z' | yq '.a += "3h10m"' -
+printf '%s\n' 'a: 2021-01-01T00:00:00Z' | mihomo yq '.a += "3h10m"' -
 ```
 ```yaml
 a: 2021-01-01T03:10:00Z
 ```
 **Прибавление длительности с собственным форматом времени**
 ```bash
-yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a += "3h1m")' - <<'YAML'
+mihomo yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a += "3h1m")' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
 YAML
 ```
@@ -370,14 +370,14 @@ a: Saturday, 15-Dec-01 at 6:00AM GMT
 ```
 **Прибавление значения к null**
 ```bash
-yq --null-input 'null + "cat"'
+mihomo yq --null-input 'null + "cat"'
 ```
 ```yaml
 cat
 ```
 **Объединение отображений на один уровень**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a:
   thing:
     name: Astuff
@@ -405,7 +405,7 @@ b:
 ```
 **Объединение строк с тегами**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: !horse cat
 b: !goat _meow
 YAML
@@ -416,7 +416,7 @@ b: !goat _meow
 ```
 **Сложение чисел с тегами**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: !horse 1.2
 b: !goat 2.3
 YAML
@@ -431,14 +431,14 @@ b: !goat 2.3
 
 **Вычитание массивов**
 ```bash
-yq --null-input '[1,2] - [2,3]'
+mihomo yq --null-input '[1,2] - [2,3]'
 ```
 ```yaml
 - 1
 ```
 **Удаление вложенного массива**
 ```bash
-yq --null-input '[[1], 1, 2] - [[1], 3]'
+mihomo yq --null-input '[[1], 1, 2] - [[1], 3]'
 ```
 ```yaml
 - 1
@@ -446,7 +446,7 @@ yq --null-input '[[1], 1, 2] - [[1], 3]'
 ```
 **Удаление вложенного отображения**
 ```bash
-yq '. - [{"c": "d", "a": "b"}]' - <<'YAML'
+mihomo yq '. - [{"c": "d", "a": "b"}]' - <<'YAML'
 - a: b
   c: d
 - a: b
@@ -457,7 +457,7 @@ YAML
 ```
 **Вычитание чисел с плавающей точкой**
 ```bash
-yq '.a = .a - .b' - <<'YAML'
+mihomo yq '.a = .a - .b' - <<'YAML'
 a: 3
 b: 4.5
 YAML
@@ -468,7 +468,7 @@ b: 4.5
 ```
 **Вычитание целых чисел**
 ```bash
-yq '.a = .a - .b' - <<'YAML'
+mihomo yq '.a = .a - .b' - <<'YAML'
 a: 3
 b: 4
 YAML
@@ -479,7 +479,7 @@ b: 4
 ```
 **Уменьшение чисел**
 ```bash
-yq '.[] -= 1' - <<'YAML'
+mihomo yq '.[] -= 1' - <<'YAML'
 a: 3
 b: 5
 YAML
@@ -490,14 +490,14 @@ b: 4
 ```
 **Вычитание длительности**
 ```bash
-printf '%s\n' 'a: 2021-01-01T03:10:00Z' | yq '.a -= "3h10m"' -
+printf '%s\n' 'a: 2021-01-01T03:10:00Z' | mihomo yq '.a -= "3h10m"' -
 ```
 ```yaml
 a: 2021-01-01T00:00:00Z
 ```
 **Вычитание длительности с собственным форматом**
 ```bash
-yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a -= "3h1m")' - <<'YAML'
+mihomo yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a -= "3h1m")' - <<'YAML'
 a: Saturday, 15-Dec-01 at 6:00AM GMT
 YAML
 ```
@@ -506,7 +506,7 @@ a: Saturday, 15-Dec-01 at 2:59AM GMT
 ```
 **Вычитание чисел с тегами**
 ```bash
-yq '.a -= .b' - <<'YAML'
+mihomo yq '.a -= .b' - <<'YAML'
 a: !horse 2
 b: !goat 1
 YAML
@@ -528,11 +528,11 @@ b: !goat 1
 | `n` | Добавлять только поля, отсутствующие слева. |
 | `c` | Заменять пользовательские теги на входящие. |
 
-Для двух файлов можно также использовать `yq '. *= load("local.yml")' base.yml`. Для массивов, где один и тот же элемент может встречаться в разных позициях, см. [объединение массивов по общему ключу](#merge-arrays-by-a-shared-key).
+Для двух файлов можно также использовать `mihomo yq '. *= load("local.yml")' base.yml`. Для массивов, где один и тот же элемент может встречаться в разных позициях, см. [объединение массивов по общему ключу](#merge-arrays-by-a-shared-key).
 
 **Умножение целых чисел**
 ```bash
-yq '.a *= .b' - <<'YAML'
+mihomo yq '.a *= .b' - <<'YAML'
 a: 3
 b: 4
 YAML
@@ -543,35 +543,35 @@ b: 4
 ```
 **Повторение строкового поля**
 ```bash
-printf '%s\n' 'b: banana' | yq '.b * 4' -
+printf '%s\n' 'b: banana' | mihomo yq '.b * 4' -
 ```
 ```yaml
 bananabananabananabanana
 ```
 **Повторение строки с множителем первым**
 ```bash
-printf '%s\n' 'b: banana' | yq '4 * .b' -
+printf '%s\n' 'b: banana' | mihomo yq '4 * .b' -
 ```
 ```yaml
 bananabananabananabanana
 ```
 **Повторение литеральной строки по значению поля**
 ```bash
-printf '%s\n' 'n: 4' | yq '"banana" * .n' -
+printf '%s\n' 'n: 4' | mihomo yq '"banana" * .n' -
 ```
 ```yaml
 bananabananabananabanana
 ```
 **Использование поля как множителя**
 ```bash
-printf '%s\n' 'n: 4' | yq '.n * "banana"' -
+printf '%s\n' 'n: 4' | mihomo yq '.n * "banana"' -
 ```
 ```yaml
 bananabananabananabanana
 ```
 **Возврат только объединённого отображения**
 ```bash
-yq '.a * .b' - <<'YAML'
+mihomo yq '.a * .b' - <<'YAML'
 a:
   field: me
   fieldA: cat
@@ -589,7 +589,7 @@ fieldB: dog
 ```
 **Сохранение родительского отображения**
 ```bash
-yq '. * {"a":.b}' - <<'YAML'
+mihomo yq '. * {"a":.b}' - <<'YAML'
 a:
   field: me
   fieldA: cat
@@ -612,7 +612,7 @@ b:
 ```
 **Сохранение стиля левого отображения**
 ```bash
-yq '. * {"a":.b}' - <<'YAML'
+mihomo yq '. * {"a":.b}' - <<'YAML'
 a: {things: great}
 b:
   also: "me"
@@ -625,7 +625,7 @@ b:
 ```
 **Замена массива**
 ```bash
-yq '. * {"a":.b}' - <<'YAML'
+mihomo yq '. * {"a":.b}' - <<'YAML'
 a:
   - 1
   - 2
@@ -648,7 +648,7 @@ b:
 ```
 **Обновление только существующих полей**
 ```bash
-yq '.a *? .b' - <<'YAML'
+mihomo yq '.a *? .b' - <<'YAML'
 a:
   thing: one
   cat: frog
@@ -663,7 +663,7 @@ cat: frog
 ```
 **Добавление только новых полей**
 ```bash
-yq '.a *n .b' - <<'YAML'
+mihomo yq '.a *n .b' - <<'YAML'
 a:
   thing: one
   cat: frog
@@ -679,7 +679,7 @@ missing: two
 ```
 **Добавление массивов**
 ```bash
-yq '.a *+ .b' - <<'YAML'
+mihomo yq '.a *+ .b' - <<'YAML'
 a:
   array:
     - 1
@@ -706,7 +706,7 @@ value: banana
 ```
 **Добавление массивов только в существующие поля**
 ```bash
-yq '.a *?+ .b' - <<'YAML'
+mihomo yq '.a *?+ .b' - <<'YAML'
 a:
   thing:
     - 1
@@ -728,7 +728,7 @@ thing:
 ```
 **Объединение массивов по позиции**
 ```bash
-yq '.a *d .b' - <<'YAML'
+mihomo yq '.a *d .b' - <<'YAML'
 a:
   - name: fred
     age: 12
@@ -770,7 +770,7 @@ newArray:
     c: dingoC
 ```
 ```bash
-idPath=".a" originalPath=".myArray" otherPath=".newArray" yq ea '
+idPath=".a" originalPath=".myArray" otherPath=".newArray" mihomo yq ea '
   (
     (
       (eval(strenv(originalPath)) + eval(strenv(otherPath))) |
@@ -796,7 +796,7 @@ something: else
 ```
 **Обёртывание значения под новым ключом**
 ```bash
-yq '. * {"a": {"c": .a}}' - <<'YAML'
+mihomo yq '. * {"a": {"c": .a}}' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -809,7 +809,7 @@ b: dog
 **Объединение значений, содержащих псевдонимы**
 Извлечённый фрагмент может содержать псевдоним, якорь которого находится в другом месте входа. Если результат будет использоваться отдельно, примените `explode(.)` к источнику перед извлечением.
 ```bash
-yq '.c * .b' - <<'YAML'
+mihomo yq '.c * .b' - <<'YAML'
 a: &cat
   c: frog
 b:
@@ -824,7 +824,7 @@ f: *cat
 ```
 **Копирование имени якоря**
 ```bash
-yq '.c * .a' - <<'YAML'
+mihomo yq '.c * .a' - <<'YAML'
 a:
   c: &cat frog
 b:
@@ -839,7 +839,7 @@ c: &cat frog
 ```
 **Объединение отображений с ключами слияния**
 ```bash
-yq '.foobar * .foobarList' - <<'YAML'
+mihomo yq '.foobar * .foobarList' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -870,7 +870,7 @@ b: foobarList_b
 ```
 **Умножение чисел с тегами**
 ```bash
-yq '.a = .a * .b' - <<'YAML'
+mihomo yq '.a = .a * .b' - <<'YAML'
 a: !horse 2
 b: !goat 3
 YAML
@@ -881,7 +881,7 @@ b: !goat 3
 ```
 **Объединение отображений с тегами**
 ```bash
-yq '.a = .a * .b' - <<'YAML'
+mihomo yq '.a = .a * .b' - <<'YAML'
 a: !horse
   cat: meow
 b: !goat
@@ -897,7 +897,7 @@ b: !goat
 ```
 **Замена пользовательских тегов**
 ```bash
-yq '.a *=c .b' - <<'YAML'
+mihomo yq '.a *=c .b' - <<'YAML'
 a: !horse
   cat: meow
 b: !goat
@@ -913,28 +913,28 @@ b: !goat
 ```
 **Объединение null с отображением**
 ```bash
-yq --null-input 'null * {"some": "thing"}'
+mihomo yq --null-input 'null * {"some": "thing"}'
 ```
 ```yaml
 some: thing
 ```
 **Объединение отображения с null**
 ```bash
-yq --null-input '{"some": "thing"} * null'
+mihomo yq --null-input '{"some": "thing"} * null'
 ```
 ```yaml
 some: thing
 ```
 **Объединение null с массивом**
 ```bash
-yq --null-input 'null * ["some"]'
+mihomo yq --null-input 'null * ["some"]'
 ```
 ```yaml
 - some
 ```
 **Объединение массива с null**
 ```bash
-yq --null-input '["some"] * null'
+mihomo yq --null-input '["some"] * null'
 ```
 ```yaml
 - some
@@ -945,7 +945,7 @@ yq --null-input '["some"] * null'
 
 **Разбиение строки**
 ```bash
-yq '.c = .a / .b' - <<'YAML'
+mihomo yq '.c = .a / .b' - <<'YAML'
 a: cat_meow
 b: _
 YAML
@@ -959,7 +959,7 @@ c:
 ```
 **Деление чисел**
 ```bash
-yq '.a = .a / .b' - <<'YAML'
+mihomo yq '.a = .a / .b' - <<'YAML'
 a: 12
 b: 2.5
 YAML
@@ -970,7 +970,7 @@ b: 2.5
 ```
 **Деление на ноль**
 ```bash
-yq '.a = .a / 0 | .b = .b / 0' - <<'YAML'
+mihomo yq '.a = .a / 0 | .b = .b / 0' - <<'YAML'
 a: 1
 b: -1
 YAML
@@ -985,7 +985,7 @@ b: -Inf
 
 **Вычисление целого остатка**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 13
 b: 2
 YAML
@@ -996,7 +996,7 @@ b: 2
 ```
 **Вычисление остатка с плавающей точкой**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 12
 b: 2.5
 YAML
@@ -1007,7 +1007,7 @@ b: 2.5
 ```
 **Нулевой делитель с целыми числами**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 1
 b: 0
 YAML
@@ -1018,7 +1018,7 @@ Error: cannot modulo by 0
 ```
 **Нулевой делитель в вычислениях с плавающей точкой**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 1.1
 b: 0
 YAML
@@ -1033,7 +1033,7 @@ b: 0
 
 **Разбор числовых строк**
 ```bash
-yq '.[] | to_number' - <<'YAML'
+mihomo yq '.[] | to_number' - <<'YAML'
 - "3"
 - "3.1"
 - "-1e3"
@@ -1046,7 +1046,7 @@ YAML
 ```
 **Сохранение существующих чисел**
 ```bash
-yq '.[] | to_number' - <<'YAML'
+mihomo yq '.[] | to_number' - <<'YAML'
 - 3
 - 3.1
 - -1e3
@@ -1059,7 +1059,7 @@ YAML
 ```
 **Попытка преобразовать null**
 ```bash
-yq --null-input '.a.b | to_number'
+mihomo yq --null-input '.a.b | to_number'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text

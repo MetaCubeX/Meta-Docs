@@ -4,7 +4,7 @@
 
 **Чтение вложенного отображения**
 ```bash
-yq '.a' - <<'YAML'
+mihomo yq '.a' - <<'YAML'
 a:
   b: apple
 YAML
@@ -14,7 +14,7 @@ b: apple
 ```
 **Перебор дочерних элементов**
 ```bash
-yq '.[]' - <<'YAML'
+mihomo yq '.[]' - <<'YAML'
 - b: apple
 - c: banana
 YAML
@@ -25,20 +25,20 @@ c: banana
 ```
 **Использование необязательной итерации**
 ```bash
-printf '%s\n' 'cat' | yq '.[]?' -
+printf '%s\n' 'cat' | mihomo yq '.[]?' -
 ```
 Нет вывода.
 
 **Чтение ключа с пунктуацией**
 ```bash
-printf '%s\n' '"{}": frog' | yq '.["{}"]' -
+printf '%s\n' '"{}": frog' | mihomo yq '.["{}"]' -
 ```
 ```yaml
 frog
 ```
 **Чтение вложенных ключей с пунктуацией**
 ```bash
-yq '.a["key.withdots"]["another.key"]' - <<'YAML'
+mihomo yq '.a["key.withdots"]["another.key"]' - <<'YAML'
 a:
   "key.withdots":
     "another.key": apple
@@ -49,14 +49,14 @@ apple
 ```
 **Чтение ключа с пробелами**
 ```bash
-printf '%s\n' '"red rabbit": frog' | yq '.["red rabbit"]' -
+printf '%s\n' '"red rabbit": frog' | mihomo yq '.["red rabbit"]' -
 ```
 ```yaml
 frog
 ```
 **Вычисление ключа**
 ```bash
-yq '.[.b]' - <<'YAML'
+mihomo yq '.[.b]' - <<'YAML'
 b: apple
 apple: crispy yum
 banana: soft yum
@@ -67,14 +67,14 @@ crispy yum
 ```
 **Чтение несуществующего пути**
 ```bash
-printf '%s\n' 'c: banana' | yq '.a.b' -
+printf '%s\n' 'c: banana' | mihomo yq '.a.b' -
 ```
 ```yaml
 null
 ```
 **Использование необязательного идентификатора**
 ```bash
-yq '.a?' - <<'YAML'
+mihomo yq '.a?' - <<'YAML'
 - 1
 - 2
 - 3
@@ -84,7 +84,7 @@ YAML
 
 **Сопоставление ключей с подстановочными знаками**
 ```bash
-yq '.a."*a*"' - <<'YAML'
+mihomo yq '.a."*a*"' - <<'YAML'
 a:
   cat: apple
   mad: things
@@ -96,7 +96,7 @@ things
 ```
 **Чтение самого псевдонима**
 ```bash
-yq '.b' - <<'YAML'
+mihomo yq '.b' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -107,7 +107,7 @@ YAML
 ```
 **Перебор псевдонима**
 ```bash
-yq '.b[]' - <<'YAML'
+mihomo yq '.b[]' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -118,7 +118,7 @@ frog
 ```
 **Чтение поля через псевдоним**
 ```bash
-yq '.b.c' - <<'YAML'
+mihomo yq '.b.c' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -129,7 +129,7 @@ frog
 ```
 **Индексирование массива**
 ```bash
-yq '.[0]' - <<'YAML'
+mihomo yq '.[0]' - <<'YAML'
 - 1
 - 2
 - 3
@@ -140,28 +140,28 @@ YAML
 ```
 **Индексирование вложенных массивов**
 ```bash
-printf '%s\n' '[[], [cat]]' | yq '.[1][0]' -
+printf '%s\n' '[[], [cat]]' | mihomo yq '.[1][0]' -
 ```
 ```yaml
 cat
 ```
 **Чтение числового ключа отображения**
 ```bash
-printf '%s\n' '2: cat' | yq '.[2]' -
+printf '%s\n' '2: cat' | mihomo yq '.[2]' -
 ```
 ```yaml
 cat
 ```
 **Чтение несуществующего числового ключа**
 ```bash
-printf '%s\n' 'a: b' | yq '.[0]' -
+printf '%s\n' 'a: b' | mihomo yq '.[0]' -
 ```
 ```yaml
 null
 ```
 **Чтение унаследованного поля**
 ```bash
-yq '.foobar.a' - <<'YAML'
+mihomo yq '.foobar.a' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -187,7 +187,7 @@ foo_a
 ```
 **Чтение локального переопределения**
 ```bash
-yq '.foobar.thing' - <<'YAML'
+mihomo yq '.foobar.thing' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -213,7 +213,7 @@ foobar_thing
 ```
 **Чтение нескольких индексов**
 ```bash
-yq '.a[0, 2]' - <<'YAML'
+mihomo yq '.a[0, 2]' - <<'YAML'
 a:
   - a
   - b
@@ -226,7 +226,7 @@ c
 ```
 **Чтение переопределения в устаревшем режиме**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobar.c' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobar.c' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -252,7 +252,7 @@ foo_c
 ```
 **Чтение списка слияния в устаревшем режиме**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobarList.thing' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobarList.thing' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -278,7 +278,7 @@ bar_thing
 ```
 **Перебор объединённого отображения в устаревшем режиме**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobar[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobar[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -306,7 +306,7 @@ foobar_thing
 ```
 **Перебор списка слияния в устаревшем режиме**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobarList[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobarList[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -335,7 +335,7 @@ foobarList_c
 ```
 **Чтение переопределения с исправленным приоритетом**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobar.c' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobar.c' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -361,7 +361,7 @@ foobar_c
 ```
 **Чтение списка слияния с исправленным приоритетом**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobarList.thing' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobarList.thing' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -387,7 +387,7 @@ foo_thing
 ```
 **Перебор объединённого отображения с исправленным приоритетом**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobar[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobar[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -415,7 +415,7 @@ foobar_c
 ```
 **Перебор списка слияния с исправленным приоритетом**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobarList[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobarList[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -448,7 +448,7 @@ foo_a
 
 **Посещение вложенных значений**
 ```bash
-printf '%s\n' 'a: frog' | yq '..' -
+printf '%s\n' 'a: frog' | mihomo yq '..' -
 ```
 ```yaml
 a: frog
@@ -456,7 +456,7 @@ frog
 ```
 **Поиск узлов по ключу**
 ```bash
-yq '[.. | select(has("name"))]' - <<'YAML'
+mihomo yq '[.. | select(has("name"))]' - <<'YAML'
 a:
   name: frog
   b:
@@ -474,7 +474,7 @@ YAML
 ```
 **Поиск узлов по значению**
 ```bash
-yq '.. | select(. == "frog")' - <<'YAML'
+mihomo yq '.. | select(. == "frog")' - <<'YAML'
 a:
   nameA: frog
   b:
@@ -488,7 +488,7 @@ frog
 ```
 **Посещение ключей и значений**
 ```bash
-printf '%s\n' 'a: frog' | yq '...' -
+printf '%s\n' 'a: frog' | mihomo yq '...' -
 ```
 ```yaml
 a: frog
@@ -497,7 +497,7 @@ frog
 ```
 **Посещение псевдонимов без раскрытия**
 ```bash
-yq '[..]' - <<'YAML'
+mihomo yq '[..]' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -514,7 +514,7 @@ YAML
 ```
 **Обход отображения с ключами слияния**
 ```bash
-yq '.foobar | [..]' - <<'YAML'
+mihomo yq '.foobar | [..]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -549,7 +549,7 @@ YAML
 
 **Список ключей отображения**
 ```bash
-yq 'keys' - <<'YAML'
+mihomo yq 'keys' - <<'YAML'
 dog: woof
 cat: meow
 YAML
@@ -560,7 +560,7 @@ YAML
 ```
 **Список индексов массива**
 ```bash
-yq 'keys' - <<'YAML'
+mihomo yq 'keys' - <<'YAML'
 - apple
 - banana
 YAML
@@ -571,7 +571,7 @@ YAML
 ```
 **Чтение индекса массива**
 ```bash
-yq '.[1] | key' - <<'YAML'
+mihomo yq '.[1] | key' - <<'YAML'
 - 1
 - 2
 - 3
@@ -582,20 +582,20 @@ YAML
 ```
 **Чтение ключа отображения**
 ```bash
-printf '%s\n' 'a: thing' | yq '.a | key' -
+printf '%s\n' 'a: thing' | mihomo yq '.a | key' -
 ```
 ```yaml
 a
 ```
 **Поиск ключа в корне**
 ```bash
-printf '%s\n' '{}' | yq 'key' -
+printf '%s\n' '{}' | mihomo yq 'key' -
 ```
 Нет вывода.
 
 **Переименование ключа отображения**
 ```bash
-yq '(.a.x | key) = "meow"' - <<'YAML'
+mihomo yq '(.a.x | key) = "meow"' - <<'YAML'
 a:
   x: 3
   y: 4
@@ -608,7 +608,7 @@ a:
 ```
 **Чтение комментария ключа**
 ```bash
-yq '.a.x | key | headComment' - <<'YAML'
+mihomo yq '.a.x | key | headComment' - <<'YAML'
 a:
   # comment on key
   x: 3
@@ -620,7 +620,7 @@ comment on key
 ```
 **Определение узлов-ключей**
 ```bash
-yq '[... | { "p": path | join("."), "isKey": is_key, "tag": tag }]' - <<'YAML'
+mihomo yq '[... | { "p": path | join("."), "isKey": is_key, "tag": tag }]' - <<'YAML'
 a:
   b:
     - cat
@@ -659,7 +659,7 @@ YAML
 
 **Чтение пути отображения**
 ```bash
-yq '.a.b | path' - <<'YAML'
+mihomo yq '.a.b | path' - <<'YAML'
 a:
   b: cat
 YAML
@@ -670,7 +670,7 @@ YAML
 ```
 **Чтение последнего ключа**
 ```bash
-yq '.a.b | path | .[-1]' - <<'YAML'
+mihomo yq '.a.b | path | .[-1]' - <<'YAML'
 a:
   b: cat
 YAML
@@ -680,7 +680,7 @@ b
 ```
 **Чтение пути массива**
 ```bash
-yq '.a.[] | select(. == "dog") | path' - <<'YAML'
+mihomo yq '.a.[] | select(. == "dog") | path' - <<'YAML'
 a:
   - cat
   - dog
@@ -692,7 +692,7 @@ YAML
 ```
 **Чтение последнего индекса**
 ```bash
-yq '.a.[] | select(. == "dog") | path | .[-1]' - <<'YAML'
+mihomo yq '.a.[] | select(. == "dog") | path | .[-1]' - <<'YAML'
 a:
   - cat
   - dog
@@ -703,7 +703,7 @@ YAML
 ```
 **Возврат путей со значениями**
 ```bash
-yq '.a[] | select(. == "*og") | [{"path":path, "value":.}]' - <<'YAML'
+mihomo yq '.a[] | select(. == "*og") | [{"path":path, "value":.}]' - <<'YAML'
 a:
   - cat
   - dog
@@ -722,7 +722,7 @@ YAML
 ```
 **Установка пути**
 ```bash
-yq 'setpath(["a", "b"]; "things")' - <<'YAML'
+mihomo yq 'setpath(["a", "b"]; "things")' - <<'YAML'
 a:
   b: cat
 YAML
@@ -733,7 +733,7 @@ a:
 ```
 **Создание отображения по пути**
 ```bash
-yq --null-input 'setpath(["a", "b"]; "things")'
+mihomo yq --null-input 'setpath(["a", "b"]; "things")'
 ```
 ```yaml
 a:
@@ -741,7 +741,7 @@ a:
 ```
 **Сохранение только выбранных путей**
 ```bash
-yq '(.parentB.child2, .parentC.child1) as $i
+mihomo yq '(.parentB.child2, .parentC.child1) as $i
   ireduce({}; setpath($i | path; $i))' - <<'YAML'
 
 parentA: bob
@@ -761,7 +761,7 @@ parentC:
 ```
 **Установка элемента массива**
 ```bash
-yq 'setpath(["a", 0]; "things")' - <<'YAML'
+mihomo yq 'setpath(["a", 0]; "things")' - <<'YAML'
 a:
   - cat
   - frog
@@ -774,7 +774,7 @@ a:
 ```
 **Создание массива по пути**
 ```bash
-yq --null-input 'setpath(["a", 0]; "things")'
+mihomo yq --null-input 'setpath(["a", 0]; "things")'
 ```
 ```yaml
 a:
@@ -782,7 +782,7 @@ a:
 ```
 **Удаление путей отображения**
 ```bash
-yq 'delpaths([["a", "c"], ["a", "d"]])' - <<'YAML'
+mihomo yq 'delpaths([["a", "c"], ["a", "d"]])' - <<'YAML'
 a:
   b: cat
   c: dog
@@ -795,7 +795,7 @@ a:
 ```
 **Удаление пути массива**
 ```bash
-yq 'delpaths([["a", 0]])' - <<'YAML'
+mihomo yq 'delpaths([["a", 0]])' - <<'YAML'
 a:
   - cat
   - frog
@@ -807,7 +807,7 @@ a:
 ```
 **Передача неверного списка путей**
 ```bash
-yq 'delpaths(["a", 0])' - <<'YAML'
+mihomo yq 'delpaths(["a", 0])' - <<'YAML'
 a:
   - cat
   - frog
@@ -823,7 +823,7 @@ Error: DELPATHS: expected entry [0] to be a sequence, but its a !!str. Note that
 
 **Подъём на один уровень**
 ```bash
-yq '.a.nested | parent' - <<'YAML'
+mihomo yq '.a.nested | parent' - <<'YAML'
 a:
   nested: cat
 YAML
@@ -833,7 +833,7 @@ nested: cat
 ```
 **Поиск родителей совпадающих узлов**
 ```bash
-yq '.. | select(. == "banana") | parent' - <<'YAML'
+mihomo yq '.. | select(. == "banana") | parent' - <<'YAML'
 a:
   fruit: apple
   name: bob
@@ -848,7 +848,7 @@ name: sam
 ```
 **Чтение соседнего узла через родителя**
 ```bash
-yq '.. | select(. == "banana") | parent.name' - <<'YAML'
+mihomo yq '.. | select(. == "banana") | parent.name' - <<'YAML'
 a:
   fruit: apple
   name: bob
@@ -862,7 +862,7 @@ sam
 ```
 **Список предков**
 ```bash
-yq '.a.b.c | parents' - <<'YAML'
+mihomo yq '.a.b.c | parents' - <<'YAML'
 a:
   b:
     c: cat
@@ -878,7 +878,7 @@ YAML
 ```
 **Выбор корня по отрицательному индексу**
 ```bash
-yq '.a.b.c | parent(-1)' - <<'YAML'
+mihomo yq '.a.b.c | parent(-1)' - <<'YAML'
 a:
   b:
     c: cat
@@ -891,7 +891,7 @@ a:
 ```
 **Прямой выбор корня**
 ```bash
-yq '.a.b.c | root' - <<'YAML'
+mihomo yq '.a.b.c | root' - <<'YAML'
 a:
   b:
     c: cat
@@ -904,7 +904,7 @@ a:
 ```
 **Подъём на два уровня**
 ```bash
-yq '.a.b.c | parent(2)' - <<'YAML'
+mihomo yq '.a.b.c | parent(2)' - <<'YAML'
 a:
   b:
     c: cat
@@ -916,7 +916,7 @@ b:
 ```
 **Подъём на три уровня**
 ```bash
-yq '.a.b.c | parent(3)' - <<'YAML'
+mihomo yq '.a.b.c | parent(3)' - <<'YAML'
 a:
   b:
     c: cat
@@ -929,7 +929,7 @@ a:
 ```
 **Индексирование предков от корня**
 ```bash
-yq '.a.b.c | parent(-2)' - <<'YAML'
+mihomo yq '.a.b.c | parent(-2)' - <<'YAML'
 a:
   b:
     c: cat
@@ -941,7 +941,7 @@ b:
 ```
 **Запрос родителя в корне**
 ```bash
-printf '%s\n' '{}' | yq 'parent' -
+printf '%s\n' '{}' | mihomo yq 'parent' -
 ```
 Нет вывода.
 [Указатель операторов](operator-index.md#operator-index) · [Содержание](index.md#contents)
@@ -950,7 +950,7 @@ printf '%s\n' '{}' | yq 'parent' -
 
 **Срезание массива**
 ```bash
-yq '.[1:3]' - <<'YAML'
+mihomo yq '.[1:3]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -963,7 +963,7 @@ YAML
 ```
 **Пропуск начала**
 ```bash
-yq '.[:2]' - <<'YAML'
+mihomo yq '.[:2]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -976,7 +976,7 @@ YAML
 ```
 **Пропуск конца**
 ```bash
-yq '.[2:]' - <<'YAML'
+mihomo yq '.[2:]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -989,7 +989,7 @@ YAML
 ```
 **Отсчёт с конца**
 ```bash
-yq '.[1:-1]' - <<'YAML'
+mihomo yq '.[1:-1]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -1002,7 +1002,7 @@ YAML
 ```
 **Вставка в середину массива**
 ```bash
-yq '(.[] | select(. == "dog") | key + 1) as $pos | .[0:($pos)] + ["rabbit"] + .[$pos:]' - <<'YAML'
+mihomo yq '(.[] | select(. == "dog") | key + 1) as $pos | .[0:($pos)] + ["rabbit"] + .[$pos:]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -1018,35 +1018,35 @@ YAML
 ```
 **Срезание строки**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[0:5]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[0:5]' -
 ```
 ```yaml
 Austr
 ```
 **Взятие конца строки**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[5:]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[5:]' -
 ```
 ```yaml
 alia
 ```
 **Взятие начала строки**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[:5]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[:5]' -
 ```
 ```yaml
 Austr
 ```
 **Отсчёт с конца строки**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[-5:]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[-5:]' -
 ```
 ```yaml
 ralia
 ```
 **Срезание текста Unicode**
 ```bash
-printf '%s\n' 'greeting: héllo' | yq '.greeting[1:3]' -
+printf '%s\n' 'greeting: héllo' | mihomo yq '.greeting[1:3]' -
 ```
 ```yaml
 él
@@ -1057,21 +1057,21 @@ printf '%s\n' 'greeting: héllo' | yq '.greeting[1:3]' -
 
 **Измерение длины строки**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a | length' -
+printf '%s\n' 'a: cat' | mihomo yq '.a | length' -
 ```
 ```yaml
 3
 ```
 **Измерение длины null**
 ```bash
-printf '%s\n' 'a: null' | yq '.a | length' -
+printf '%s\n' 'a: null' | mihomo yq '.a | length' -
 ```
 ```yaml
 0
 ```
 **Подсчёт записей отображения**
 ```bash
-yq 'length' - <<'YAML'
+mihomo yq 'length' - <<'YAML'
 a: cat
 c: dog
 YAML
@@ -1081,7 +1081,7 @@ YAML
 ```
 **Подсчёт элементов массива**
 ```bash
-yq 'length' - <<'YAML'
+mihomo yq 'length' - <<'YAML'
 - 2
 - 4
 - 6
@@ -1097,7 +1097,7 @@ YAML
 
 **Проверка структуры каждого узла**
 ```bash
-yq '.. | kind' - <<'YAML'
+mihomo yq '.. | kind' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -1119,7 +1119,7 @@ scalar
 ```
 **Проверка узлов с пользовательскими тегами**
 ```bash
-yq '.. | kind' - <<'YAML'
+mihomo yq '.. | kind' - <<'YAML'
 a: !!thing cat
 b: !!foo {}
 c: !!bar []
@@ -1133,7 +1133,7 @@ seq
 ```
 **Комментирование только скаляров**
 ```bash
-yq '(.. | select(kind == "scalar")) line_comment = "this is a scalar"' - <<'YAML'
+mihomo yq '(.. | select(kind == "scalar")) line_comment = "this is a scalar"' - <<'YAML'
 a:
   b: 5
   c: 3.2
@@ -1158,7 +1158,7 @@ h: null # this is a scalar
 
 **Поиск номера строки значения**
 ```bash
-yq '.b | line' - <<'YAML'
+mihomo yq '.b | line' - <<'YAML'
 a: cat
 b:
   c: cat
@@ -1169,7 +1169,7 @@ YAML
 ```
 **Поиск номера строки ключа**
 ```bash
-yq '.b | key | line' - <<'YAML'
+mihomo yq '.b | key | line' - <<'YAML'
 a: cat
 b:
   c: cat
@@ -1180,14 +1180,14 @@ YAML
 ```
 **Чтение первой строки**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a | line' -
+printf '%s\n' 'a: cat' | mihomo yq '.a | line' -
 ```
 ```yaml
 1
 ```
 **Проверка созданного узла**
 ```bash
-yq --null-input '{"a": "new entry"} | line'
+mihomo yq --null-input '{"a": "new entry"} | line'
 ```
 ```yaml
 0
@@ -1198,7 +1198,7 @@ yq --null-input '{"a": "new entry"} | line'
 
 **Поиск номера столбца значения**
 ```bash
-yq '.b | column' - <<'YAML'
+mihomo yq '.b | column' - <<'YAML'
 a: cat
 b: bob
 YAML
@@ -1208,7 +1208,7 @@ YAML
 ```
 **Поиск номера столбца ключа**
 ```bash
-yq '.b | key | column' - <<'YAML'
+mihomo yq '.b | key | column' - <<'YAML'
 a: cat
 b: bob
 YAML
@@ -1218,14 +1218,14 @@ YAML
 ```
 **Чтение первого столбца**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a | key | column' -
+printf '%s\n' 'a: cat' | mihomo yq '.a | key | column' -
 ```
 ```yaml
 1
 ```
 **Проверка созданного узла**
 ```bash
-yq --null-input '{"a": "new entry"} | column'
+mihomo yq --null-input '{"a": "new entry"} | column'
 ```
 ```yaml
 0

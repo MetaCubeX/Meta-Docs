@@ -5,7 +5,7 @@
 
 **匹配字符串结尾**
 ```bash
-yq '.[] | select(. == "*at")' - <<'YAML'
+mihomo yq '.[] | select(. == "*at")' - <<'YAML'
 - cat
 - goat
 - dog
@@ -17,7 +17,7 @@ goat
 ```
 **匹配字符串开头**
 ```bash
-yq '.[] | select(. == "go*")' - <<'YAML'
+mihomo yq '.[] | select(. == "go*")' - <<'YAML'
 - go-kart
 - goat
 - dog
@@ -29,7 +29,7 @@ goat
 ```
 **用通配符匹配子串**
 ```bash
-yq '.[] | select(. == "*go*")' - <<'YAML'
+mihomo yq '.[] | select(. == "*go*")' - <<'YAML'
 - ago
 - go
 - meow
@@ -43,7 +43,7 @@ going
 ```
 **匹配正则表达式**
 ```bash
-yq '.[] | select(test("[a-zA-Z]+_[0-9]$"))' - <<'YAML'
+mihomo yq '.[] | select(test("[a-zA-Z]+_[0-9]$"))' - <<'YAML'
 - this_0
 - not_this
 - nor_0_this
@@ -56,7 +56,7 @@ thisTo_4
 ```
 **选中映射值**
 ```bash
-yq '.[] | select(. == "cat" or test("og$"))' - <<'YAML'
+mihomo yq '.[] | select(. == "cat" or test("og$"))' - <<'YAML'
 things: cat
 bob: goat
 horse: dog
@@ -68,7 +68,7 @@ dog
 ```
 **过滤映射键**
 ```bash
-yq 'with_entries(select(.key | test("ame$")))' - <<'YAML'
+mihomo yq 'with_entries(select(.key | test("ame$")))' - <<'YAML'
 name: bob
 legs: 2
 game: poker
@@ -80,7 +80,7 @@ game: poker
 ```
 **更新多个匹配值**
 ```bash
-yq '(.a.[] | select(. == "cat" or . == "goat")) |= "rabbit"' - <<'YAML'
+mihomo yq '(.a.[] | select(. == "cat" or . == "goat")) |= "rabbit"' - <<'YAML'
 a:
   things: cat
   bob: goat
@@ -99,7 +99,7 @@ a:
 
 **过滤数组元素**
 ```bash
-yq 'filter(. < 3)' - <<'YAML'
+mihomo yq 'filter(. < 3)' - <<'YAML'
 - 1
 - 2
 - 3
@@ -111,7 +111,7 @@ YAML
 ```
 **过滤映射的值**
 ```bash
-yq 'filter(.things == "cool")' - <<'YAML'
+mihomo yq 'filter(.things == "cool")' - <<'YAML'
 c:
   things: cool
   frog: yes
@@ -130,7 +130,7 @@ YAML
 
 **查找第一个匹配元素**
 ```bash
-yq 'first(.a == "cat")' - <<'YAML'
+mihomo yq 'first(.a == "cat")' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -141,7 +141,7 @@ a: cat
 ```
 **只保留多个匹配中的第一个**
 ```bash
-yq 'first(.a == "cat")' - <<'YAML'
+mihomo yq 'first(.a == "cat")' - <<'YAML'
 - a: banana
 - a: cat
   b: firstCat
@@ -156,7 +156,7 @@ b: firstCat
 ```
 **测试数字字段**
 ```bash
-yq 'first(.a > 50)' - <<'YAML'
+mihomo yq 'first(.a > 50)' - <<'YAML'
 - a: 10
 - a: 100
 - a: 1
@@ -168,7 +168,7 @@ a: 100
 ```
 **测试布尔字段**
 ```bash
-yq 'first(.a == true)' - <<'YAML'
+mihomo yq 'first(.a == true)' - <<'YAML'
 - a: false
 - a: true
   b: firstTrue
@@ -183,7 +183,7 @@ b: firstTrue
 ```
 **跳过 null 值**
 ```bash
-yq 'first(.a != null)' - <<'YAML'
+mihomo yq 'first(.a != null)' - <<'YAML'
 - a: null
 - a: cat
 - a: apple
@@ -194,7 +194,7 @@ a: cat
 ```
 **组合条件**
 ```bash
-yq 'first(.b > 4 and .b < 6)' - <<'YAML'
+mihomo yq 'first(.b > 4 and .b < 6)' - <<'YAML'
 - a: dog
   b: 7
 - a: cat
@@ -209,7 +209,7 @@ b: 5
 ```
 **搜索映射值**
 ```bash
-yq 'first(.a == "cat")' - <<'YAML'
+mihomo yq 'first(.a == "cat")' - <<'YAML'
 x:
   a: banana
 y:
@@ -223,7 +223,7 @@ a: cat
 ```
 **测试映射值中的数字**
 ```bash
-yq 'first(.a > 50)' - <<'YAML'
+mihomo yq 'first(.a > 50)' - <<'YAML'
 x:
   a: 10
 y:
@@ -237,7 +237,7 @@ a: 100
 ```
 **搜索嵌套数组**
 ```bash
-yq '.items | first(.a == "cat")' - <<'YAML'
+mihomo yq '.items | first(.a == "cat")' - <<'YAML'
 items:
   - a: banana
   - a: cat
@@ -249,7 +249,7 @@ a: cat
 ```
 **无匹配的搜索**
 ```bash
-yq 'first(.a == "dog")' - <<'YAML'
+mihomo yq 'first(.a == "dog")' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -259,25 +259,25 @@ YAML
 
 **搜索空数组**
 ```bash
-printf '%s\n' '[]' | yq 'first(.a == "cat")' -
+printf '%s\n' '[]' | mihomo yq 'first(.a == "cat")' -
 ```
 无输出。
 
 **搜索标量**
 ```bash
-printf '%s\n' 'hello' | yq 'first(. == "hello")' -
+printf '%s\n' 'hello' | mihomo yq 'first(. == "hello")' -
 ```
 无输出。
 
 **搜索 null**
 ```bash
-printf '%s\n' 'null' | yq 'first(. == "hello")' -
+printf '%s\n' 'null' | mihomo yq 'first(. == "hello")' -
 ```
 无输出。
 
 **匹配字符串模式**
 ```bash
-yq 'first(.a | test("^c"))' - <<'YAML'
+mihomo yq 'first(.a | test("^c"))' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -288,7 +288,7 @@ a: cat
 ```
 **测试字符串长度**
 ```bash
-yq 'first(.a | length > 4)' - <<'YAML'
+mihomo yq 'first(.a | length > 4)' - <<'YAML'
 - a: hi
 - a: hello
 - a: world
@@ -299,7 +299,7 @@ a: hello
 ```
 **搜索字符串数组**
 ```bash
-yq 'first(. == "cat")' - <<'YAML'
+mihomo yq 'first(. == "cat")' - <<'YAML'
 - banana
 - cat
 - apple
@@ -310,7 +310,7 @@ cat
 ```
 **搜索数字数组**
 ```bash
-yq 'first(. > 50)' - <<'YAML'
+mihomo yq 'first(. > 50)' - <<'YAML'
 - 10
 - 100
 - 1
@@ -321,7 +321,7 @@ YAML
 ```
 **不带测试取第一个值**
 ```bash
-yq 'first' - <<'YAML'
+mihomo yq 'first' - <<'YAML'
 - 10
 - 100
 - 1
@@ -332,7 +332,7 @@ YAML
 ```
 **不带测试取第一个映射**
 ```bash
-yq 'first' - <<'YAML'
+mihomo yq 'first' - <<'YAML'
 - a: 10
 - a: 100
 YAML
@@ -346,7 +346,7 @@ a: 10
 
 **检查映射键**
 ```bash
-yq '.[] | has("a")' - <<'YAML'
+mihomo yq '.[] | has("a")' - <<'YAML'
 - a: yes
 - a: ~
 - a:
@@ -361,7 +361,7 @@ false
 ```
 **检查嵌套键**
 ```bash
-yq '.[] | select(.a.b | has("c"))' - <<'YAML'
+mihomo yq '.[] | select(.a.b | has("c"))' - <<'YAML'
 - a:
     b:
       c: cat
@@ -377,7 +377,7 @@ a:
 ```
 **检查数组索引**
 ```bash
-yq '.[] | has(1)' - <<'YAML'
+mihomo yq '.[] | has(1)' - <<'YAML'
 - []
 - [1]
 - [1, 2]
@@ -399,7 +399,7 @@ true
 
 **匹配数组中每个请求的子串**
 ```bash
-yq 'contains(["baz", "bar"])' - <<'YAML'
+mihomo yq 'contains(["baz", "bar"])' - <<'YAML'
 - foobar
 - foobaz
 - blarp
@@ -411,7 +411,7 @@ true
 **用减法检查确切的数组元素**
 从请求的列表中减去输入。如果仍有完整的字符串留下，说明输入至少缺少一个请求的元素。
 ```bash
-yq '["baz", "bar"] - . | length == 0' - <<'YAML'
+mihomo yq '["baz", "bar"] - . | length == 0' - <<'YAML'
 - foobar
 - foobaz
 - blarp
@@ -422,7 +422,7 @@ false
 ```
 **匹配嵌套数组内的映射**
 ```bash
-yq 'contains({"bar": [{"barp": 12}]})' - <<'YAML'
+mihomo yq 'contains({"bar": [{"barp": 12}]})' - <<'YAML'
 "foo": 12
 "bar":
   - 1
@@ -436,7 +436,7 @@ true
 ```
 **检查缺失的嵌套值**
 ```bash
-yq 'contains({"foo": 12, "bar": [{"barp": 15}]})' - <<'YAML'
+mihomo yq 'contains({"foo": 12, "bar": [{"barp": 15}]})' - <<'YAML'
 "foo": 12
 "bar":
   - 1
@@ -450,14 +450,14 @@ false
 ```
 **查找子串**
 ```bash
-printf '%s\n' 'foobar' | yq 'contains("bar")' -
+printf '%s\n' 'foobar' | mihomo yq 'contains("bar")' -
 ```
 ```yaml
 true
 ```
 **匹配整个字符串**
 ```bash
-printf '%s\n' 'meow' | yq 'contains("meow")' -
+printf '%s\n' 'meow' | mihomo yq 'contains("meow")' -
 ```
 ```yaml
 true
@@ -468,7 +468,7 @@ true
 
 **匹配字符串模式**
 ```bash
-yq '.[] | (. == "*at")' - <<'YAML'
+mihomo yq '.[] | (. == "*at")' - <<'YAML'
 - cat
 - goat
 - dog
@@ -481,7 +481,7 @@ false
 ```
 **拒绝字符串模式**
 ```bash
-yq '.[] | (. != "*at")' - <<'YAML'
+mihomo yq '.[] | (. != "*at")' - <<'YAML'
 - cat
 - goat
 - dog
@@ -494,7 +494,7 @@ true
 ```
 **测试数值相等**
 ```bash
-yq '.[] | (. == 4)' - <<'YAML'
+mihomo yq '.[] | (. == 4)' - <<'YAML'
 - 3
 - 4
 - 5
@@ -507,7 +507,7 @@ false
 ```
 **测试数值不等**
 ```bash
-yq '.[] | (. != 4)' - <<'YAML'
+mihomo yq '.[] | (. != 4)' - <<'YAML'
 - 3
 - 4
 - 5
@@ -520,21 +520,21 @@ true
 ```
 **比较 null 的两种写法**
 ```bash
-yq --null-input 'null == ~'
+mihomo yq --null-input 'null == ~'
 ```
 ```yaml
 true
 ```
 **比较缺失字段与字符串**
 ```bash
-printf '%s\n' 'a: frog' | yq 'select(.b != "thing")' -
+printf '%s\n' 'a: frog' | mihomo yq 'select(.b != "thing")' -
 ```
 ```yaml
 a: frog
 ```
 **比较两个缺失字段**
 ```bash
-printf '%s\n' 'a: frog' | yq 'select(.b == .c)' -
+printf '%s\n' 'a: frog' | mihomo yq 'select(.b == .c)' -
 ```
 ```yaml
 a: frog
@@ -545,7 +545,7 @@ a: frog
 
 **用 `>` 比较数字**
 ```bash
-yq '.a > .b' - <<'YAML'
+mihomo yq '.a > .b' - <<'YAML'
 a: 5
 b: 4
 YAML
@@ -555,7 +555,7 @@ true
 ```
 **用 `>=` 比较相等数字**
 ```bash
-yq '.a >= .b' - <<'YAML'
+mihomo yq '.a >= .b' - <<'YAML'
 a: 5
 b: 5
 YAML
@@ -565,7 +565,7 @@ true
 ```
 **比较字符串**
 ```bash
-yq '.a > .b' - <<'YAML'
+mihomo yq '.a > .b' - <<'YAML'
 a: zoo
 b: apple
 YAML
@@ -575,7 +575,7 @@ true
 ```
 **比较时间戳**
 ```bash
-yq '.a > .b' - <<'YAML'
+mihomo yq '.a > .b' - <<'YAML'
 a: 2021-01-01T03:10:00Z
 b: 2020-01-01T03:10:00Z
 YAML
@@ -585,14 +585,14 @@ true
 ```
 **用 `>` 比较两个 null**
 ```bash
-yq --null-input '.a > .b'
+mihomo yq --null-input '.a > .b'
 ```
 ```yaml
 false
 ```
 **用 `>=` 比较两个 null**
 ```bash
-yq --null-input '.a >= .b'
+mihomo yq --null-input '.a >= .b'
 ```
 ```yaml
 true
@@ -603,14 +603,14 @@ true
 
 **用 `or` 组合替代项**
 ```bash
-yq --null-input 'true or false'
+mihomo yq --null-input 'true or false'
 ```
 ```yaml
 true
 ```
 **检查 `yes` 与 `no` 的标签**
 ```bash
-yq '.[] | tag' - <<'YAML'
+mihomo yq '.[] | tag' - <<'YAML'
 - yes
 - no
 YAML
@@ -621,14 +621,14 @@ YAML
 ```
 **用 `and` 要求两个条件**
 ```bash
-yq --null-input 'true and false'
+mihomo yq --null-input 'true and false'
 ```
 ```yaml
 false
 ```
 **选择任一匹配**
 ```bash
-yq '[.[] | select(.a == "cat" or .b == "dog")]' - <<'YAML'
+mihomo yq '[.[] | select(.a == "cat" or .b == "dog")]' - <<'YAML'
 - a: bird
   b: dog
 - a: frog
@@ -645,7 +645,7 @@ YAML
 ```
 **测试是否有任一值为真**
 ```bash
-yq 'any' - <<'YAML'
+mihomo yq 'any' - <<'YAML'
 - false
 - true
 YAML
@@ -655,14 +655,14 @@ true
 ```
 **对空数组应用 `any`**
 ```bash
-printf '%s\n' '[]' | yq 'any' -
+printf '%s\n' '[]' | mihomo yq 'any' -
 ```
 ```yaml
 false
 ```
 **用 `any_c` 测试每一项**
 ```bash
-yq '.[] |= any_c(. == "awesome")' - <<'YAML'
+mihomo yq '.[] |= any_c(. == "awesome")' - <<'YAML'
 a:
   - rad
   - awesome
@@ -677,7 +677,7 @@ b: false
 ```
 **测试是否所有值都为真**
 ```bash
-yq 'all' - <<'YAML'
+mihomo yq 'all' - <<'YAML'
 - true
 - true
 YAML
@@ -687,14 +687,14 @@ true
 ```
 **对空数组应用 `all`**
 ```bash
-printf '%s\n' '[]' | yq 'all' -
+printf '%s\n' '[]' | mihomo yq 'all' -
 ```
 ```yaml
 true
 ```
 **用 `all_c` 测试每一项**
 ```bash
-yq '.[] |= all_c(tag == "!!str")' - <<'YAML'
+mihomo yq '.[] |= all_c(tag == "!!str")' - <<'YAML'
 a:
   - rad
   - awesome
@@ -709,49 +709,49 @@ b: false
 ```
 **取反 true**
 ```bash
-yq --null-input 'true | not'
+mihomo yq --null-input 'true | not'
 ```
 ```yaml
 false
 ```
 **取反 false**
 ```bash
-yq --null-input 'false | not'
+mihomo yq --null-input 'false | not'
 ```
 ```yaml
 true
 ```
 **取反字符串**
 ```bash
-yq --null-input '"cat" | not'
+mihomo yq --null-input '"cat" | not'
 ```
 ```yaml
 false
 ```
 **取反空字符串**
 ```bash
-yq --null-input '"" | not'
+mihomo yq --null-input '"" | not'
 ```
 ```yaml
 false
 ```
 **取反数字**
 ```bash
-yq --null-input '1 | not'
+mihomo yq --null-input '1 | not'
 ```
 ```yaml
 false
 ```
 **取反零**
 ```bash
-yq --null-input '0 | not'
+mihomo yq --null-input '0 | not'
 ```
 ```yaml
 false
 ```
 **取反 null**
 ```bash
-yq --null-input '~ | not'
+mihomo yq --null-input '~ | not'
 ```
 ```yaml
 true
@@ -762,35 +762,35 @@ true
 
 **保留已定义的值**
 ```bash
-printf '%s\n' 'a: bridge' | yq '.a // "hello"' -
+printf '%s\n' 'a: bridge' | mihomo yq '.a // "hello"' -
 ```
 ```yaml
 bridge
 ```
 **提供缺失的值**
 ```bash
-printf '%s\n' '{}' | yq '.a // "hello"' -
+printf '%s\n' '{}' | mihomo yq '.a // "hello"' -
 ```
 ```yaml
 hello
 ```
 **替换 null**
 ```bash
-printf '%s\n' 'a: ~' | yq '.a // "hello"' -
+printf '%s\n' 'a: ~' | mihomo yq '.a // "hello"' -
 ```
 ```yaml
 hello
 ```
 **替换 false**
 ```bash
-printf '%s\n' 'a: false' | yq '.a // "hello"' -
+printf '%s\n' 'a: false' | mihomo yq '.a // "hello"' -
 ```
 ```yaml
 hello
 ```
 **计算回退值**
 ```bash
-yq '.a // .b' - <<'YAML'
+mihomo yq '.a // .b' - <<'YAML'
 a: false
 b: cat
 YAML
@@ -800,14 +800,14 @@ cat
 ```
 **递增已有字段**
 ```bash
-printf '%s\n' 'a: 1' | yq '(.a // (.a = 0)) += 1' -
+printf '%s\n' 'a: 1' | mihomo yq '(.a // (.a = 0)) += 1' -
 ```
 ```yaml
 a: 2
 ```
 **初始化并递增缺失字段**
 ```bash
-printf '%s\n' 'b: camel' | yq '(.a // (.a = 0)) += 1' -
+printf '%s\n' 'b: camel' | mihomo yq '(.a // (.a = 0)) += 1' -
 ```
 ```yaml
 b: camel
@@ -819,7 +819,7 @@ a: 1
 
 **在两个值之间选择**
 ```bash
-yq '.[] |= if . > 1 then "big" else "small" end' - <<'YAML'
+mihomo yq '.[] |= if . > 1 then "big" else "small" end' - <<'YAML'
 - 1
 - 2
 - 3
@@ -832,7 +832,7 @@ YAML
 ```
 **添加 `elif` 分支**
 ```bash
-yq '.[] | if . == 1 then "one" elif . == 2 then "two" else "many" end' - <<'YAML'
+mihomo yq '.[] | if . == 1 then "one" elif . == 2 then "two" else "many" end' - <<'YAML'
 - 1
 - 2
 - 3
@@ -845,7 +845,7 @@ many
 ```
 **省略回退分支**
 ```bash
-yq '.[] |= if . == 2 then "two" end' - <<'YAML'
+mihomo yq '.[] |= if . == 2 then "two" end' - <<'YAML'
 - 1
 - 2
 - 3
@@ -858,7 +858,7 @@ YAML
 ```
 **赋值给选中的分支**
 ```bash
-yq '(if .enabled then .a else .b end) = 10' - <<'YAML'
+mihomo yq '(if .enabled then .a else .b end) = 10' - <<'YAML'
 enabled: true
 a: 1
 b: 2
@@ -871,7 +871,7 @@ b: 2
 ```
 **求值产生多个结果的条件**
 ```bash
-yq --null-input 'if true, false then "yes" else "no" end'
+mihomo yq --null-input 'if true, false then "yes" else "no" end'
 ```
 ```yaml
 yes
@@ -879,7 +879,7 @@ no
 ```
 **用关键字作为字段名**
 ```bash
-yq 'if .if.then.else.end == 1 then "OK" else "OOPS" end' - <<'YAML'
+mihomo yq 'if .if.then.else.end == 1 then "OK" else "OOPS" end' - <<'YAML'
 if:
   then:
     else:
@@ -891,14 +891,14 @@ OK
 ```
 **测试缺失字段**
 ```bash
-printf '%s\n' 'a: 1' | yq 'if .b then "has b" else "no b" end' -
+printf '%s\n' 'a: 1' | mihomo yq 'if .b then "has b" else "no b" end' -
 ```
 ```yaml
 no b
 ```
 **测试 null 值**
 ```bash
-yq '.[] |= if . then "truthy" else "falsy" end' - <<'YAML'
+mihomo yq '.[] |= if . then "truthy" else "falsy" end' - <<'YAML'
 a:
 b: ~
 c: null
@@ -917,7 +917,7 @@ d: falsy
 
 **校验特定值**
 ```bash
-printf '%s\n' 'a: hello' | yq 'select(.a == "howdy") or error(".a [" + .a + "] is not howdy!")' -
+printf '%s\n' 'a: hello' | mihomo yq 'select(.a == "howdy") or error(".a [" + .a + "] is not howdy!")' -
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -925,7 +925,7 @@ Error: .a [hello] is not howdy!
 ```
 **拒绝非数字的环境值**
 ```bash
-numberOfCats="please" yq --null-input 'env(numberOfCats) | select(tag == "!!int") or error("numberOfCats is not a number :(")'
+numberOfCats="please" mihomo yq --null-input 'env(numberOfCats) | select(tag == "!!int") or error("numberOfCats is not a number :(")'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -933,7 +933,7 @@ Error: numberOfCats is not a number :(
 ```
 **使用已校验的整数**
 ```bash
-numberOfCats="3" yq '
+numberOfCats="3" mihomo yq '
   with(env(numberOfCats); select(tag == "!!int") or error("numberOfCats is not a number :(")) |
   .numPets = env(numberOfCats)
 ' - <<'YAML'
@@ -952,7 +952,7 @@ numPets: 3
 
 **通过管道读取值**
 ```bash
-yq '.a | .b' - <<'YAML'
+mihomo yq '.a | .b' - <<'YAML'
 a:
   b: cat
 YAML
@@ -962,7 +962,7 @@ cat
 ```
 **串联更新**
 ```bash
-yq '.a = "cat" | .b = "dog"' - <<'YAML'
+mihomo yq '.a = "cat" | .b = "dog"' - <<'YAML'
 a: cow
 b: sheep
 c: same
@@ -979,7 +979,7 @@ c: same
 
 **合并标量**
 ```bash
-yq --null-input '1, true, "cat"'
+mihomo yq --null-input '1, true, "cat"'
 ```
 ```yaml
 1
@@ -988,7 +988,7 @@ cat
 ```
 **合并路径**
 ```bash
-yq '.a, .c' - <<'YAML'
+mihomo yq '.a, .c' - <<'YAML'
 a: fieldA
 b: fieldB
 c: fieldC

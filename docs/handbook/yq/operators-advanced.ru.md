@@ -5,13 +5,13 @@
 
 **Разбиение пустого входа**
 ```bash
-yq --null-input 'split_doc'
+mihomo yq --null-input 'split_doc'
 ```
 Нет вывода.
 
 **Вывод одного документа на элемент массива**
 ```bash
-yq '.[] | split_doc' - <<'YAML'
+mihomo yq '.[] | split_doc' - <<'YAML'
 - a: cat
 - b: dog
 YAML
@@ -24,14 +24,14 @@ b: dog
 [Указатель операторов](operator-index.md#operator-index) · [Содержание](index.md#contents)
 ### Якоря и псевдонимы {: #anchors-and-aliases }
 Читайте или устанавливайте имя якоря YAML или псевдонима без ведущих `&` или `*`. `explode(path)` заменяет псевдонимы их значениями и удаляет якоря под выбранным путём. Перед извлечением фрагмента используйте `explode(.)`, иначе фрагмент будет ссылаться на якоря вне его.
-Ключ слияния `<<` из YAML 1.1 по-прежнему широко используется. yq, интегрированный в mihomo, сохраняет обычный `<<:` и явно заданный тег `!!merge`. Два режима влияют как на обход, так и на раскрытие.
+Ключ слияния `<<` из YAML 1.1 по-прежнему широко используется. mihomo yq, интегрированный в mihomo, сохраняет обычный `<<:` и явно заданный тег `!!merge`. Два режима влияют как на обход, так и на раскрытие.
 - `--yaml-fix-merge-anchor-to-spec=false` выбирает поведение по умолчанию (устаревшее). Более поздний ключ слияния может переопределить локальное поле.
 - `--yaml-fix-merge-anchor-to-spec=true` отдаёт приоритет локальным полям. Для списка объединяемых отображений более ранние отображения имеют приоритет над более поздними. Этот режим также обрабатывает встроенные отображения слияния.
 Сравните одинаковые входы при обоих режимах в разделе [обход и чтение](operators-traverse.md#traverse-and-read).
 
 **Объединение одного отображения**
 ```bash
-yq '.[4] | explode(.)' - <<'YAML'
+mihomo yq '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
   x: 1
   y: 2
@@ -53,21 +53,21 @@ r: 10
 ```
 **Чтение имени якоря**
 ```bash
-printf '%s\n' 'a: &billyBob cat' | yq '.a | anchor' -
+printf '%s\n' 'a: &billyBob cat' | mihomo yq '.a | anchor' -
 ```
 ```yaml
 billyBob
 ```
 **Установка имени якоря**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a anchor = "foobar"' -
+printf '%s\n' 'a: cat' | mihomo yq '.a anchor = "foobar"' -
 ```
 ```yaml
 a: &foobar cat
 ```
 **Вычисление имени якоря по цели**
 ```bash
-yq '.a anchor |= .b' - <<'YAML'
+mihomo yq '.a anchor |= .b' - <<'YAML'
 a:
   b: cat
 YAML
@@ -78,7 +78,7 @@ a: &cat
 ```
 **Чтение имени псевдонима**
 ```bash
-yq '.a | alias' - <<'YAML'
+mihomo yq '.a | alias' - <<'YAML'
 b: &billyBob meow
 a: *billyBob
 YAML
@@ -88,7 +88,7 @@ billyBob
 ```
 **Установка псевдонима**
 ```bash
-yq '.a alias = "meow"' - <<'YAML'
+mihomo yq '.a alias = "meow"' - <<'YAML'
 b: &meow purr
 a: cat
 YAML
@@ -99,7 +99,7 @@ a: *meow
 ```
 **Попытка использовать пустое имя псевдонима**
 ```bash
-yq '.a alias = ""' - <<'YAML'
+mihomo yq '.a alias = ""' - <<'YAML'
 b: &meow purr
 a: cat
 YAML
@@ -110,7 +110,7 @@ a: cat
 ```
 **Вычисление псевдонима по цели**
 ```bash
-yq '.a alias |= .f' - <<'YAML'
+mihomo yq '.a alias |= .f' - <<'YAML'
 b: &meow purr
 a:
   f: meow
@@ -122,7 +122,7 @@ a: *meow
 ```
 **Раскрытие псевдонимов и удаление якорей**
 ```bash
-yq 'explode(.f)' - <<'YAML'
+mihomo yq 'explode(.f)' - <<'YAML'
 f:
   a: &a cat
   b: *a
@@ -135,14 +135,14 @@ f:
 ```
 **Раскрытие документа без якорей**
 ```bash
-printf '%s\n' 'a: mike' | yq 'explode(.a)' -
+printf '%s\n' 'a: mike' | mihomo yq 'explode(.a)' -
 ```
 ```yaml
 a: mike
 ```
 **Раскрытие псевдонимов, используемых как ключи**
 ```bash
-yq 'explode(.f)' - <<'YAML'
+mihomo yq 'explode(.f)' - <<'YAML'
 f:
   a: &a cat
   *a: b
@@ -155,7 +155,7 @@ f:
 ```
 **Раскрытие и обновление одного поля**
 ```bash
-yq '.thingOne |= (explode(.) | sort_keys(.)) * {"value": false}' - <<'YAML'
+mihomo yq '.thingOne |= (explode(.) | sort_keys(.)) * {"value": false}' - <<'YAML'
 item_value: &item_value
   value: true
 thingOne:
@@ -178,7 +178,7 @@ thingTwo:
 ```
 **Раскрытие ключей слияния в устаревшем режиме**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false 'explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false 'explode(.)' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -220,7 +220,7 @@ foobar:
 ```
 **Объединение нескольких отображений в устаревшем режиме**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.[4] | explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
   x: 1
   y: 2
@@ -243,7 +243,7 @@ y: 2
 ```
 **Переопределение унаследованного поля в устаревшем режиме**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.[4] | explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
   x: 1
   y: 2
@@ -268,7 +268,7 @@ y: 2
 ```
 **Раскрытие ключей слияния с исправленным приоритетом**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true 'explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true 'explode(.)' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -310,7 +310,7 @@ foobar:
 ```
 **Объединение нескольких отображений с исправленным приоритетом**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.[4] | explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
   x: 1
   y: 2
@@ -333,7 +333,7 @@ r: 10
 ```
 **Переопределение унаследованного поля с исправленным приоритетом**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.[4] | explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
   x: 1
   y: 2
@@ -358,7 +358,7 @@ x: 1
 ```
 **Раскрытие встроенного отображения слияния**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true 'explode(.) | sort_keys(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true 'explode(.) | sort_keys(.)' - <<'YAML'
 a:
   b: &b 42
 <<:
@@ -376,14 +376,14 @@ c: 42
 
 **Установка строчного комментария**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a line_comment="single"' -
+printf '%s\n' 'a: cat' | mihomo yq '.a line_comment="single"' -
 ```
 ```yaml
 a: cat # single
 ```
 **Комментирование записи отображения или массива**
 ```bash
-yq '(.a | key) line_comment="single"' - <<'YAML'
+mihomo yq '(.a | key) line_comment="single"' - <<'YAML'
 a:
   b: things
 YAML
@@ -394,7 +394,7 @@ a: # single
 ```
 **Вычисление комментария по каждой цели**
 ```bash
-yq '.. line_comment |= .' - <<'YAML'
+mihomo yq '.. line_comment |= .' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -406,7 +406,7 @@ b: dog # dog
 **Поиск комментария на ключе отображения**
 Сам по себе путь не различает ключ и значение. Проверяйте `isKey` вместе с тремя полями комментариев.
 ```bash
-yq '[... | {"p": path | join("."), "isKey": is_key, "hc": headComment, "lc": lineComment, "fc": footComment}]' - <<'YAML'
+mihomo yq '[... | {"p": path | join("."), "isKey": is_key, "hc": headComment, "lc": lineComment, "fc": footComment}]' - <<'YAML'
 hello: # hello-world-comment
   message: world
 YAML
@@ -440,7 +440,7 @@ YAML
 ```
 **Чтение комментария ключа отображения**
 ```bash
-yq '.hello | key | line_comment' - <<'YAML'
+mihomo yq '.hello | key | line_comment' - <<'YAML'
 hello: # hello-world-comment
   message: world
 YAML
@@ -451,7 +451,7 @@ hello-world-comment
 **Поиск комментария на элементе массива**
 Здесь головной комментарий принадлежит первому элементу последовательности.
 ```bash
-yq '[... | {"p": path | join("."), "isKey": is_key, "hc": headComment, "lc": lineComment, "fc": footComment}]' - <<'YAML'
+mihomo yq '[... | {"p": path | join("."), "isKey": is_key, "hc": headComment, "lc": lineComment, "fc": footComment}]' - <<'YAML'
 name:
   # under-name-comment
   - first-array-child
@@ -481,7 +481,7 @@ YAML
 ```
 **Чтение комментария элемента массива**
 ```bash
-yq '.name[0] | headComment' - <<'YAML'
+mihomo yq '.name[0] | headComment' - <<'YAML'
 name:
   # under-name-comment
   - first-array-child
@@ -492,7 +492,7 @@ under-name-comment
 ```
 **Установка головного комментария**
 ```bash
-printf '%s\n' 'a: cat' | yq '. head_comment="single"' -
+printf '%s\n' 'a: cat' | mihomo yq '. head_comment="single"' -
 ```
 ```yaml
 # single
@@ -500,7 +500,7 @@ a: cat
 ```
 **Комментарий над записью отображения**
 ```bash
-yq '(.a | key) head_comment="single"' - <<'YAML'
+mihomo yq '(.a | key) head_comment="single"' - <<'YAML'
 f: foo
 a:
   b: cat
@@ -514,7 +514,7 @@ a:
 ```
 **Вычисление конечного комментария**
 ```bash
-printf '%s\n' 'a: cat' | yq '. foot_comment=.a' -
+printf '%s\n' 'a: cat' | mihomo yq '. foot_comment=.a' -
 ```
 ```yaml
 a: cat
@@ -522,7 +522,7 @@ a: cat
 ```
 **Удаление одного комментария**
 ```bash
-yq '.a line_comment=""' - <<'YAML'
+mihomo yq '.a line_comment=""' - <<'YAML'
 a: cat # comment
 b: dog # leave this
 YAML
@@ -533,7 +533,7 @@ b: dog # leave this
 ```
 **Удаление всех комментариев**
 ```bash
-yq '... comments=""' - <<'YAML'
+mihomo yq '... comments=""' - <<'YAML'
 # hi
 
 a: cat # comment
@@ -547,7 +547,7 @@ b:
 ```
 **Чтение строчного комментария**
 ```bash
-yq '.a | line_comment' - <<'YAML'
+mihomo yq '.a | line_comment' - <<'YAML'
 # welcome!
 
 a: cat # meow
@@ -559,7 +559,7 @@ meow
 ```
 **Чтение головного комментария**
 ```bash
-yq '. | head_comment' - <<'YAML'
+mihomo yq '. | head_comment' - <<'YAML'
 # welcome!
 
 a: cat # meow
@@ -572,7 +572,7 @@ welcome!
 ```
 **Чтение головного комментария у границы документа**
 ```bash
-yq 'head_comment' - <<'YAML'
+mihomo yq 'head_comment' - <<'YAML'
 # welcome!
 ---
 # bob
@@ -587,7 +587,7 @@ bob
 ```
 **Чтение конечного комментария**
 ```bash
-yq '. | foot_comment' - <<'YAML'
+mihomo yq '. | foot_comment' - <<'YAML'
 # welcome!
 
 a: cat # meow
@@ -606,7 +606,7 @@ no really
 
 **Установка значения и его стиля**
 ```bash
-yq '.a.b = "new" | .a.b style="double"' - <<'YAML'
+mihomo yq '.a.b = "new" | .a.b style="double"' - <<'YAML'
 a:
   b: thing
   c: something
@@ -619,7 +619,7 @@ a:
 ```
 **Использование `with` для обновления значения и стиля**
 ```bash
-yq 'with(.a.b ; . = "new" | . style="double")' - <<'YAML'
+mihomo yq 'with(.a.b ; . = "new" | . style="double")' - <<'YAML'
 a:
   b: thing
   c: something
@@ -632,7 +632,7 @@ a:
 ```
 **Показ явных тегов**
 ```bash
-yq '.. style="tagged"' - <<'YAML'
+mihomo yq '.. style="tagged"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -660,7 +660,7 @@ g: !!map
 ```
 **Заключение значений в двойные кавычки**
 ```bash
-yq '.. style="double"' - <<'YAML'
+mihomo yq '.. style="double"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -687,7 +687,7 @@ g:
 ```
 **Заключение ключей и значений в двойные кавычки**
 ```bash
-yq '... style="double"' - <<'YAML'
+mihomo yq '... style="double"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -714,7 +714,7 @@ YAML
 ```
 **Заключение значений в одинарные кавычки**
 ```bash
-yq '.. style="single"' - <<'YAML'
+mihomo yq '.. style="single"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -741,7 +741,7 @@ g:
 ```
 **Использование литеральных блоков**
 ```bash
-yq '.. style="literal"' - <<'YAML'
+mihomo yq '.. style="literal"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -776,7 +776,7 @@ g:
 ```
 **Использование свёрнутых блоков**
 ```bash
-yq '.. style="folded"' - <<'YAML'
+mihomo yq '.. style="folded"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -811,7 +811,7 @@ g:
 ```
 **Использование потоковых коллекций**
 ```bash
-yq '.. style="flow"' - <<'YAML'
+mihomo yq '.. style="flow"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -829,7 +829,7 @@ YAML
 ```
 **Сброс стилей**
 ```bash
-yq '... style=""' - <<'YAML'
+mihomo yq '... style=""' - <<'YAML'
 {a: cat, "b": 5, 'c': 3.2, "e": true,  f: [1,2,3], "g": { something: "cool"} }
 YAML
 ```
@@ -847,7 +847,7 @@ g:
 ```
 **Вычисление стилей по целевым значениям**
 ```bash
-yq '.[] style |= .' - <<'YAML'
+mihomo yq '.[] style |= .' - <<'YAML'
 a: single
 b: double
 YAML
@@ -858,7 +858,7 @@ b: "double"
 ```
 **Чтение стилей**
 ```bash
-yq '.. | style' - <<'YAML'
+mihomo yq '.. | style' - <<'YAML'
 {a: "cat", b: 'thing'}
 YAML
 ```
@@ -873,7 +873,7 @@ single
 
 **Чтение тегов**
 ```bash
-yq '.. | tag' - <<'YAML'
+mihomo yq '.. | tag' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -891,7 +891,7 @@ YAML
 ```
 **Использование псевдонима `type`**
 ```bash
-yq '.. | type' - <<'YAML'
+mihomo yq '.. | type' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -909,14 +909,14 @@ YAML
 ```
 **Установка пользовательского тега**
 ```bash
-printf '%s\n' 'a: str' | yq '.a tag = "!!mikefarah"' -
+printf '%s\n' 'a: str' | mihomo yq '.a tag = "!!mikefarah"' -
 ```
 ```yaml
 a: !!mikefarah str
 ```
 **Перемаркировка чисел как строк**
 ```bash
-yq '(.. | select(tag == "!!int")) tag= "!!str"' - <<'YAML'
+mihomo yq '(.. | select(tag == "!!int")) tag= "!!str"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2

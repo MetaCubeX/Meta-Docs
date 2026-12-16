@@ -4,7 +4,7 @@
 
 **读取嵌套映射**
 ```bash
-yq '.a' - <<'YAML'
+mihomo yq '.a' - <<'YAML'
 a:
   b: apple
 YAML
@@ -14,7 +14,7 @@ b: apple
 ```
 **遍历子节点**
 ```bash
-yq '.[]' - <<'YAML'
+mihomo yq '.[]' - <<'YAML'
 - b: apple
 - c: banana
 YAML
@@ -25,20 +25,20 @@ c: banana
 ```
 **使用可选迭代**
 ```bash
-printf '%s\n' 'cat' | yq '.[]?' -
+printf '%s\n' 'cat' | mihomo yq '.[]?' -
 ```
 无输出。
 
 **读取带标点的键**
 ```bash
-printf '%s\n' '"{}": frog' | yq '.["{}"]' -
+printf '%s\n' '"{}": frog' | mihomo yq '.["{}"]' -
 ```
 ```yaml
 frog
 ```
 **读取带标点的嵌套键**
 ```bash
-yq '.a["key.withdots"]["another.key"]' - <<'YAML'
+mihomo yq '.a["key.withdots"]["another.key"]' - <<'YAML'
 a:
   "key.withdots":
     "another.key": apple
@@ -49,14 +49,14 @@ apple
 ```
 **读取带空格的键**
 ```bash
-printf '%s\n' '"red rabbit": frog' | yq '.["red rabbit"]' -
+printf '%s\n' '"red rabbit": frog' | mihomo yq '.["red rabbit"]' -
 ```
 ```yaml
 frog
 ```
 **计算键名**
 ```bash
-yq '.[.b]' - <<'YAML'
+mihomo yq '.[.b]' - <<'YAML'
 b: apple
 apple: crispy yum
 banana: soft yum
@@ -67,14 +67,14 @@ crispy yum
 ```
 **读取不存在的路径**
 ```bash
-printf '%s\n' 'c: banana' | yq '.a.b' -
+printf '%s\n' 'c: banana' | mihomo yq '.a.b' -
 ```
 ```yaml
 null
 ```
 **使用可选标识符**
 ```bash
-yq '.a?' - <<'YAML'
+mihomo yq '.a?' - <<'YAML'
 - 1
 - 2
 - 3
@@ -84,7 +84,7 @@ YAML
 
 **用通配符匹配键**
 ```bash
-yq '.a."*a*"' - <<'YAML'
+mihomo yq '.a."*a*"' - <<'YAML'
 a:
   cat: apple
   mad: things
@@ -96,7 +96,7 @@ things
 ```
 **读取别名本身**
 ```bash
-yq '.b' - <<'YAML'
+mihomo yq '.b' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -107,7 +107,7 @@ YAML
 ```
 **遍历别名**
 ```bash
-yq '.b[]' - <<'YAML'
+mihomo yq '.b[]' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -118,7 +118,7 @@ frog
 ```
 **通过别名读取字段**
 ```bash
-yq '.b.c' - <<'YAML'
+mihomo yq '.b.c' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -129,7 +129,7 @@ frog
 ```
 **索引数组**
 ```bash
-yq '.[0]' - <<'YAML'
+mihomo yq '.[0]' - <<'YAML'
 - 1
 - 2
 - 3
@@ -140,28 +140,28 @@ YAML
 ```
 **索引嵌套数组**
 ```bash
-printf '%s\n' '[[], [cat]]' | yq '.[1][0]' -
+printf '%s\n' '[[], [cat]]' | mihomo yq '.[1][0]' -
 ```
 ```yaml
 cat
 ```
 **读取数字映射键**
 ```bash
-printf '%s\n' '2: cat' | yq '.[2]' -
+printf '%s\n' '2: cat' | mihomo yq '.[2]' -
 ```
 ```yaml
 cat
 ```
 **读取不存在的数字键**
 ```bash
-printf '%s\n' 'a: b' | yq '.[0]' -
+printf '%s\n' 'a: b' | mihomo yq '.[0]' -
 ```
 ```yaml
 null
 ```
 **读取继承的字段**
 ```bash
-yq '.foobar.a' - <<'YAML'
+mihomo yq '.foobar.a' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -187,7 +187,7 @@ foo_a
 ```
 **读取局部覆盖值**
 ```bash
-yq '.foobar.thing' - <<'YAML'
+mihomo yq '.foobar.thing' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -213,7 +213,7 @@ foobar_thing
 ```
 **读取多个索引**
 ```bash
-yq '.a[0, 2]' - <<'YAML'
+mihomo yq '.a[0, 2]' - <<'YAML'
 a:
   - a
   - b
@@ -226,7 +226,7 @@ c
 ```
 **以旧模式读取覆盖值**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobar.c' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobar.c' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -252,7 +252,7 @@ foo_c
 ```
 **以旧模式读取合并列表**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobarList.thing' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobarList.thing' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -278,7 +278,7 @@ bar_thing
 ```
 **以旧模式遍历合并后的映射**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobar[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobar[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -306,7 +306,7 @@ foobar_thing
 ```
 **以旧模式遍历合并列表**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobarList[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobarList[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -335,7 +335,7 @@ foobarList_c
 ```
 **以修正后的优先级读取覆盖值**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobar.c' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobar.c' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -361,7 +361,7 @@ foobar_c
 ```
 **以修正后的优先级读取合并列表**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobarList.thing' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobarList.thing' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -387,7 +387,7 @@ foo_thing
 ```
 **以修正后的优先级遍历合并后的映射**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobar[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobar[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -415,7 +415,7 @@ foobar_c
 ```
 **以修正后的优先级遍历合并列表**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobarList[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobarList[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -448,7 +448,7 @@ foo_a
 
 **访问嵌套值**
 ```bash
-printf '%s\n' 'a: frog' | yq '..' -
+printf '%s\n' 'a: frog' | mihomo yq '..' -
 ```
 ```yaml
 a: frog
@@ -456,7 +456,7 @@ frog
 ```
 **按键查找节点**
 ```bash
-yq '[.. | select(has("name"))]' - <<'YAML'
+mihomo yq '[.. | select(has("name"))]' - <<'YAML'
 a:
   name: frog
   b:
@@ -474,7 +474,7 @@ YAML
 ```
 **按值查找节点**
 ```bash
-yq '.. | select(. == "frog")' - <<'YAML'
+mihomo yq '.. | select(. == "frog")' - <<'YAML'
 a:
   nameA: frog
   b:
@@ -488,7 +488,7 @@ frog
 ```
 **同时访问键和值**
 ```bash
-printf '%s\n' 'a: frog' | yq '...' -
+printf '%s\n' 'a: frog' | mihomo yq '...' -
 ```
 ```yaml
 a: frog
@@ -497,7 +497,7 @@ frog
 ```
 **访问别名但不展开**
 ```bash
-yq '[..]' - <<'YAML'
+mihomo yq '[..]' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -514,7 +514,7 @@ YAML
 ```
 **遍历含合并键的映射**
 ```bash
-yq '.foobar | [..]' - <<'YAML'
+mihomo yq '.foobar | [..]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -549,7 +549,7 @@ YAML
 
 **列出映射键**
 ```bash
-yq 'keys' - <<'YAML'
+mihomo yq 'keys' - <<'YAML'
 dog: woof
 cat: meow
 YAML
@@ -560,7 +560,7 @@ YAML
 ```
 **列出数组索引**
 ```bash
-yq 'keys' - <<'YAML'
+mihomo yq 'keys' - <<'YAML'
 - apple
 - banana
 YAML
@@ -571,7 +571,7 @@ YAML
 ```
 **读取数组索引**
 ```bash
-yq '.[1] | key' - <<'YAML'
+mihomo yq '.[1] | key' - <<'YAML'
 - 1
 - 2
 - 3
@@ -582,20 +582,20 @@ YAML
 ```
 **读取映射键**
 ```bash
-printf '%s\n' 'a: thing' | yq '.a | key' -
+printf '%s\n' 'a: thing' | mihomo yq '.a | key' -
 ```
 ```yaml
 a
 ```
 **在根处查找键**
 ```bash
-printf '%s\n' '{}' | yq 'key' -
+printf '%s\n' '{}' | mihomo yq 'key' -
 ```
 无输出。
 
 **重命名映射键**
 ```bash
-yq '(.a.x | key) = "meow"' - <<'YAML'
+mihomo yq '(.a.x | key) = "meow"' - <<'YAML'
 a:
   x: 3
   y: 4
@@ -608,7 +608,7 @@ a:
 ```
 **读取键的注释**
 ```bash
-yq '.a.x | key | headComment' - <<'YAML'
+mihomo yq '.a.x | key | headComment' - <<'YAML'
 a:
   # comment on key
   x: 3
@@ -620,7 +620,7 @@ comment on key
 ```
 **识别键节点**
 ```bash
-yq '[... | { "p": path | join("."), "isKey": is_key, "tag": tag }]' - <<'YAML'
+mihomo yq '[... | { "p": path | join("."), "isKey": is_key, "tag": tag }]' - <<'YAML'
 a:
   b:
     - cat
@@ -659,7 +659,7 @@ YAML
 
 **读取映射路径**
 ```bash
-yq '.a.b | path' - <<'YAML'
+mihomo yq '.a.b | path' - <<'YAML'
 a:
   b: cat
 YAML
@@ -670,7 +670,7 @@ YAML
 ```
 **读取最后一个键**
 ```bash
-yq '.a.b | path | .[-1]' - <<'YAML'
+mihomo yq '.a.b | path | .[-1]' - <<'YAML'
 a:
   b: cat
 YAML
@@ -680,7 +680,7 @@ b
 ```
 **读取数组路径**
 ```bash
-yq '.a.[] | select(. == "dog") | path' - <<'YAML'
+mihomo yq '.a.[] | select(. == "dog") | path' - <<'YAML'
 a:
   - cat
   - dog
@@ -692,7 +692,7 @@ YAML
 ```
 **读取最后一个索引**
 ```bash
-yq '.a.[] | select(. == "dog") | path | .[-1]' - <<'YAML'
+mihomo yq '.a.[] | select(. == "dog") | path | .[-1]' - <<'YAML'
 a:
   - cat
   - dog
@@ -703,7 +703,7 @@ YAML
 ```
 **返回带值的路径**
 ```bash
-yq '.a[] | select(. == "*og") | [{"path":path, "value":.}]' - <<'YAML'
+mihomo yq '.a[] | select(. == "*og") | [{"path":path, "value":.}]' - <<'YAML'
 a:
   - cat
   - dog
@@ -722,7 +722,7 @@ YAML
 ```
 **设置路径**
 ```bash
-yq 'setpath(["a", "b"]; "things")' - <<'YAML'
+mihomo yq 'setpath(["a", "b"]; "things")' - <<'YAML'
 a:
   b: cat
 YAML
@@ -733,7 +733,7 @@ a:
 ```
 **由路径构建映射**
 ```bash
-yq --null-input 'setpath(["a", "b"]; "things")'
+mihomo yq --null-input 'setpath(["a", "b"]; "things")'
 ```
 ```yaml
 a:
@@ -741,7 +741,7 @@ a:
 ```
 **只保留选中的路径**
 ```bash
-yq '(.parentB.child2, .parentC.child1) as $i
+mihomo yq '(.parentB.child2, .parentC.child1) as $i
   ireduce({}; setpath($i | path; $i))' - <<'YAML'
 
 parentA: bob
@@ -761,7 +761,7 @@ parentC:
 ```
 **设置数组元素**
 ```bash
-yq 'setpath(["a", 0]; "things")' - <<'YAML'
+mihomo yq 'setpath(["a", 0]; "things")' - <<'YAML'
 a:
   - cat
   - frog
@@ -774,7 +774,7 @@ a:
 ```
 **由路径创建数组**
 ```bash
-yq --null-input 'setpath(["a", 0]; "things")'
+mihomo yq --null-input 'setpath(["a", 0]; "things")'
 ```
 ```yaml
 a:
@@ -782,7 +782,7 @@ a:
 ```
 **删除映射路径**
 ```bash
-yq 'delpaths([["a", "c"], ["a", "d"]])' - <<'YAML'
+mihomo yq 'delpaths([["a", "c"], ["a", "d"]])' - <<'YAML'
 a:
   b: cat
   c: dog
@@ -795,7 +795,7 @@ a:
 ```
 **删除数组路径**
 ```bash
-yq 'delpaths([["a", 0]])' - <<'YAML'
+mihomo yq 'delpaths([["a", 0]])' - <<'YAML'
 a:
   - cat
   - frog
@@ -807,7 +807,7 @@ a:
 ```
 **传入无效的路径列表**
 ```bash
-yq 'delpaths(["a", 0])' - <<'YAML'
+mihomo yq 'delpaths(["a", 0])' - <<'YAML'
 a:
   - cat
   - frog
@@ -823,7 +823,7 @@ Error: DELPATHS: expected entry [0] to be a sequence, but its a !!str. Note that
 
 **上移一层**
 ```bash
-yq '.a.nested | parent' - <<'YAML'
+mihomo yq '.a.nested | parent' - <<'YAML'
 a:
   nested: cat
 YAML
@@ -833,7 +833,7 @@ nested: cat
 ```
 **查找匹配节点的父节点**
 ```bash
-yq '.. | select(. == "banana") | parent' - <<'YAML'
+mihomo yq '.. | select(. == "banana") | parent' - <<'YAML'
 a:
   fruit: apple
   name: bob
@@ -848,7 +848,7 @@ name: sam
 ```
 **通过父节点读取兄弟节点**
 ```bash
-yq '.. | select(. == "banana") | parent.name' - <<'YAML'
+mihomo yq '.. | select(. == "banana") | parent.name' - <<'YAML'
 a:
   fruit: apple
   name: bob
@@ -862,7 +862,7 @@ sam
 ```
 **列出祖先节点**
 ```bash
-yq '.a.b.c | parents' - <<'YAML'
+mihomo yq '.a.b.c | parents' - <<'YAML'
 a:
   b:
     c: cat
@@ -878,7 +878,7 @@ YAML
 ```
 **用负索引选择根节点**
 ```bash
-yq '.a.b.c | parent(-1)' - <<'YAML'
+mihomo yq '.a.b.c | parent(-1)' - <<'YAML'
 a:
   b:
     c: cat
@@ -891,7 +891,7 @@ a:
 ```
 **直接选择根节点**
 ```bash
-yq '.a.b.c | root' - <<'YAML'
+mihomo yq '.a.b.c | root' - <<'YAML'
 a:
   b:
     c: cat
@@ -904,7 +904,7 @@ a:
 ```
 **上移两层**
 ```bash
-yq '.a.b.c | parent(2)' - <<'YAML'
+mihomo yq '.a.b.c | parent(2)' - <<'YAML'
 a:
   b:
     c: cat
@@ -916,7 +916,7 @@ b:
 ```
 **上移三层**
 ```bash
-yq '.a.b.c | parent(3)' - <<'YAML'
+mihomo yq '.a.b.c | parent(3)' - <<'YAML'
 a:
   b:
     c: cat
@@ -929,7 +929,7 @@ a:
 ```
 **从根开始索引祖先**
 ```bash
-yq '.a.b.c | parent(-2)' - <<'YAML'
+mihomo yq '.a.b.c | parent(-2)' - <<'YAML'
 a:
   b:
     c: cat
@@ -941,7 +941,7 @@ b:
 ```
 **在根处请求父节点**
 ```bash
-printf '%s\n' '{}' | yq 'parent' -
+printf '%s\n' '{}' | mihomo yq 'parent' -
 ```
 无输出。
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
@@ -950,7 +950,7 @@ printf '%s\n' '{}' | yq 'parent' -
 
 **切片数组**
 ```bash
-yq '.[1:3]' - <<'YAML'
+mihomo yq '.[1:3]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -963,7 +963,7 @@ YAML
 ```
 **省略起始**
 ```bash
-yq '.[:2]' - <<'YAML'
+mihomo yq '.[:2]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -976,7 +976,7 @@ YAML
 ```
 **省略结束**
 ```bash
-yq '.[2:]' - <<'YAML'
+mihomo yq '.[2:]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -989,7 +989,7 @@ YAML
 ```
 **从末尾倒数**
 ```bash
-yq '.[1:-1]' - <<'YAML'
+mihomo yq '.[1:-1]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -1002,7 +1002,7 @@ YAML
 ```
 **插入数组中间**
 ```bash
-yq '(.[] | select(. == "dog") | key + 1) as $pos | .[0:($pos)] + ["rabbit"] + .[$pos:]' - <<'YAML'
+mihomo yq '(.[] | select(. == "dog") | key + 1) as $pos | .[0:($pos)] + ["rabbit"] + .[$pos:]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -1018,35 +1018,35 @@ YAML
 ```
 **切片字符串**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[0:5]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[0:5]' -
 ```
 ```yaml
 Austr
 ```
 **取字符串末尾**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[5:]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[5:]' -
 ```
 ```yaml
 alia
 ```
 **取字符串开头**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[:5]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[:5]' -
 ```
 ```yaml
 Austr
 ```
 **从字符串末尾倒数**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[-5:]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[-5:]' -
 ```
 ```yaml
 ralia
 ```
 **切片 Unicode 文本**
 ```bash
-printf '%s\n' 'greeting: héllo' | yq '.greeting[1:3]' -
+printf '%s\n' 'greeting: héllo' | mihomo yq '.greeting[1:3]' -
 ```
 ```yaml
 él
@@ -1057,21 +1057,21 @@ printf '%s\n' 'greeting: héllo' | yq '.greeting[1:3]' -
 
 **测量字符串长度**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a | length' -
+printf '%s\n' 'a: cat' | mihomo yq '.a | length' -
 ```
 ```yaml
 3
 ```
 **测量 null 长度**
 ```bash
-printf '%s\n' 'a: null' | yq '.a | length' -
+printf '%s\n' 'a: null' | mihomo yq '.a | length' -
 ```
 ```yaml
 0
 ```
 **统计映射条目数**
 ```bash
-yq 'length' - <<'YAML'
+mihomo yq 'length' - <<'YAML'
 a: cat
 c: dog
 YAML
@@ -1081,7 +1081,7 @@ YAML
 ```
 **统计数组元素数**
 ```bash
-yq 'length' - <<'YAML'
+mihomo yq 'length' - <<'YAML'
 - 2
 - 4
 - 6
@@ -1097,7 +1097,7 @@ YAML
 
 **检查每个节点的结构**
 ```bash
-yq '.. | kind' - <<'YAML'
+mihomo yq '.. | kind' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -1119,7 +1119,7 @@ scalar
 ```
 **检查带自定义标签的节点**
 ```bash
-yq '.. | kind' - <<'YAML'
+mihomo yq '.. | kind' - <<'YAML'
 a: !!thing cat
 b: !!foo {}
 c: !!bar []
@@ -1133,7 +1133,7 @@ seq
 ```
 **只为标量添加注释**
 ```bash
-yq '(.. | select(kind == "scalar")) line_comment = "this is a scalar"' - <<'YAML'
+mihomo yq '(.. | select(kind == "scalar")) line_comment = "this is a scalar"' - <<'YAML'
 a:
   b: 5
   c: 3.2
@@ -1158,7 +1158,7 @@ h: null # this is a scalar
 
 **查找值的行号**
 ```bash
-yq '.b | line' - <<'YAML'
+mihomo yq '.b | line' - <<'YAML'
 a: cat
 b:
   c: cat
@@ -1169,7 +1169,7 @@ YAML
 ```
 **查找键的行号**
 ```bash
-yq '.b | key | line' - <<'YAML'
+mihomo yq '.b | key | line' - <<'YAML'
 a: cat
 b:
   c: cat
@@ -1180,14 +1180,14 @@ YAML
 ```
 **读取第一行**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a | line' -
+printf '%s\n' 'a: cat' | mihomo yq '.a | line' -
 ```
 ```yaml
 1
 ```
 **检查生成的节点**
 ```bash
-yq --null-input '{"a": "new entry"} | line'
+mihomo yq --null-input '{"a": "new entry"} | line'
 ```
 ```yaml
 0
@@ -1198,7 +1198,7 @@ yq --null-input '{"a": "new entry"} | line'
 
 **查找值的列号**
 ```bash
-yq '.b | column' - <<'YAML'
+mihomo yq '.b | column' - <<'YAML'
 a: cat
 b: bob
 YAML
@@ -1208,7 +1208,7 @@ YAML
 ```
 **查找键的列号**
 ```bash
-yq '.b | key | column' - <<'YAML'
+mihomo yq '.b | key | column' - <<'YAML'
 a: cat
 b: bob
 YAML
@@ -1218,14 +1218,14 @@ YAML
 ```
 **读取第一列**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a | key | column' -
+printf '%s\n' 'a: cat' | mihomo yq '.a | key | column' -
 ```
 ```yaml
 1
 ```
 **检查生成的节点**
 ```bash
-yq --null-input '{"a": "new entry"} | column'
+mihomo yq --null-input '{"a": "new entry"} | column'
 ```
 ```yaml
 0

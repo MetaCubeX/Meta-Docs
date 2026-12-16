@@ -1,11 +1,11 @@
 # yq for mihomo
 
-Use `yq` to read, filter, edit and combine structured data from the command line.
-This guide is for the yq integrated in mihomo.
+Use `mihomo yq` to read, filter, edit and combine structured data from the command line.
+This guide is for the mihomo yq integrated in mihomo.
 
 ## Basic usage {: #basic-usage }
 
-To use the yq integrated into mihomo, invoke it as `mihomo yq`. Pass the expression as the first argument to `mihomo yq`; the trailing `-` means standard input.
+To use the mihomo yq integrated into mihomo, invoke it as `mihomo yq`. Pass the expression as the first argument to `mihomo yq`; the trailing `-` means standard input.
 
 To read a setting, pass its key as the expression. The example below reads the value of `port`:
 

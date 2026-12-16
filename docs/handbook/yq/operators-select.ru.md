@@ -5,7 +5,7 @@
 
 **Совпадение с концом строки**
 ```bash
-yq '.[] | select(. == "*at")' - <<'YAML'
+mihomo yq '.[] | select(. == "*at")' - <<'YAML'
 - cat
 - goat
 - dog
@@ -17,7 +17,7 @@ goat
 ```
 **Совпадение с началом строки**
 ```bash
-yq '.[] | select(. == "go*")' - <<'YAML'
+mihomo yq '.[] | select(. == "go*")' - <<'YAML'
 - go-kart
 - goat
 - dog
@@ -29,7 +29,7 @@ goat
 ```
 **Сопоставление подстроки с подстановочными знаками**
 ```bash
-yq '.[] | select(. == "*go*")' - <<'YAML'
+mihomo yq '.[] | select(. == "*go*")' - <<'YAML'
 - ago
 - go
 - meow
@@ -43,7 +43,7 @@ going
 ```
 **Сопоставление регулярного выражения**
 ```bash
-yq '.[] | select(test("[a-zA-Z]+_[0-9]$"))' - <<'YAML'
+mihomo yq '.[] | select(test("[a-zA-Z]+_[0-9]$"))' - <<'YAML'
 - this_0
 - not_this
 - nor_0_this
@@ -56,7 +56,7 @@ thisTo_4
 ```
 **Выбор значений отображения**
 ```bash
-yq '.[] | select(. == "cat" or test("og$"))' - <<'YAML'
+mihomo yq '.[] | select(. == "cat" or test("og$"))' - <<'YAML'
 things: cat
 bob: goat
 horse: dog
@@ -68,7 +68,7 @@ dog
 ```
 **Фильтрация ключей отображения**
 ```bash
-yq 'with_entries(select(.key | test("ame$")))' - <<'YAML'
+mihomo yq 'with_entries(select(.key | test("ame$")))' - <<'YAML'
 name: bob
 legs: 2
 game: poker
@@ -80,7 +80,7 @@ game: poker
 ```
 **Обновление нескольких совпадающих значений**
 ```bash
-yq '(.a.[] | select(. == "cat" or . == "goat")) |= "rabbit"' - <<'YAML'
+mihomo yq '(.a.[] | select(. == "cat" or . == "goat")) |= "rabbit"' - <<'YAML'
 a:
   things: cat
   bob: goat
@@ -99,7 +99,7 @@ a:
 
 **Фильтрация элементов массива**
 ```bash
-yq 'filter(. < 3)' - <<'YAML'
+mihomo yq 'filter(. < 3)' - <<'YAML'
 - 1
 - 2
 - 3
@@ -111,7 +111,7 @@ YAML
 ```
 **Фильтрация значений отображения**
 ```bash
-yq 'filter(.things == "cool")' - <<'YAML'
+mihomo yq 'filter(.things == "cool")' - <<'YAML'
 c:
   things: cool
   frog: yes
@@ -130,7 +130,7 @@ YAML
 
 **Поиск первого совпадающего элемента**
 ```bash
-yq 'first(.a == "cat")' - <<'YAML'
+mihomo yq 'first(.a == "cat")' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -141,7 +141,7 @@ a: cat
 ```
 **Сохранение только первого из нескольких совпадений**
 ```bash
-yq 'first(.a == "cat")' - <<'YAML'
+mihomo yq 'first(.a == "cat")' - <<'YAML'
 - a: banana
 - a: cat
   b: firstCat
@@ -156,7 +156,7 @@ b: firstCat
 ```
 **Проверка числового поля**
 ```bash
-yq 'first(.a > 50)' - <<'YAML'
+mihomo yq 'first(.a > 50)' - <<'YAML'
 - a: 10
 - a: 100
 - a: 1
@@ -168,7 +168,7 @@ a: 100
 ```
 **Проверка логического поля**
 ```bash
-yq 'first(.a == true)' - <<'YAML'
+mihomo yq 'first(.a == true)' - <<'YAML'
 - a: false
 - a: true
   b: firstTrue
@@ -183,7 +183,7 @@ b: firstTrue
 ```
 **Пропуск значений null**
 ```bash
-yq 'first(.a != null)' - <<'YAML'
+mihomo yq 'first(.a != null)' - <<'YAML'
 - a: null
 - a: cat
 - a: apple
@@ -194,7 +194,7 @@ a: cat
 ```
 **Объединение условий**
 ```bash
-yq 'first(.b > 4 and .b < 6)' - <<'YAML'
+mihomo yq 'first(.b > 4 and .b < 6)' - <<'YAML'
 - a: dog
   b: 7
 - a: cat
@@ -209,7 +209,7 @@ b: 5
 ```
 **Поиск значений отображения**
 ```bash
-yq 'first(.a == "cat")' - <<'YAML'
+mihomo yq 'first(.a == "cat")' - <<'YAML'
 x:
   a: banana
 y:
@@ -223,7 +223,7 @@ a: cat
 ```
 **Проверка числа в значении отображения**
 ```bash
-yq 'first(.a > 50)' - <<'YAML'
+mihomo yq 'first(.a > 50)' - <<'YAML'
 x:
   a: 10
 y:
@@ -237,7 +237,7 @@ a: 100
 ```
 **Поиск во вложенном массиве**
 ```bash
-yq '.items | first(.a == "cat")' - <<'YAML'
+mihomo yq '.items | first(.a == "cat")' - <<'YAML'
 items:
   - a: banana
   - a: cat
@@ -249,7 +249,7 @@ a: cat
 ```
 **Поиск без совпадений**
 ```bash
-yq 'first(.a == "dog")' - <<'YAML'
+mihomo yq 'first(.a == "dog")' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -259,25 +259,25 @@ YAML
 
 **Поиск в пустом массиве**
 ```bash
-printf '%s\n' '[]' | yq 'first(.a == "cat")' -
+printf '%s\n' '[]' | mihomo yq 'first(.a == "cat")' -
 ```
 Нет вывода.
 
 **Поиск в скаляре**
 ```bash
-printf '%s\n' 'hello' | yq 'first(. == "hello")' -
+printf '%s\n' 'hello' | mihomo yq 'first(. == "hello")' -
 ```
 Нет вывода.
 
 **Поиск в null**
 ```bash
-printf '%s\n' 'null' | yq 'first(. == "hello")' -
+printf '%s\n' 'null' | mihomo yq 'first(. == "hello")' -
 ```
 Нет вывода.
 
 **Сопоставление шаблона строки**
 ```bash
-yq 'first(.a | test("^c"))' - <<'YAML'
+mihomo yq 'first(.a | test("^c"))' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -288,7 +288,7 @@ a: cat
 ```
 **Проверка длины строки**
 ```bash
-yq 'first(.a | length > 4)' - <<'YAML'
+mihomo yq 'first(.a | length > 4)' - <<'YAML'
 - a: hi
 - a: hello
 - a: world
@@ -299,7 +299,7 @@ a: hello
 ```
 **Поиск в массиве строк**
 ```bash
-yq 'first(. == "cat")' - <<'YAML'
+mihomo yq 'first(. == "cat")' - <<'YAML'
 - banana
 - cat
 - apple
@@ -310,7 +310,7 @@ cat
 ```
 **Поиск в массиве чисел**
 ```bash
-yq 'first(. > 50)' - <<'YAML'
+mihomo yq 'first(. > 50)' - <<'YAML'
 - 10
 - 100
 - 1
@@ -321,7 +321,7 @@ YAML
 ```
 **Взятие первого значения без проверки**
 ```bash
-yq 'first' - <<'YAML'
+mihomo yq 'first' - <<'YAML'
 - 10
 - 100
 - 1
@@ -332,7 +332,7 @@ YAML
 ```
 **Взятие первого отображения без проверки**
 ```bash
-yq 'first' - <<'YAML'
+mihomo yq 'first' - <<'YAML'
 - a: 10
 - a: 100
 YAML
@@ -346,7 +346,7 @@ a: 10
 
 **Проверка ключа отображения**
 ```bash
-yq '.[] | has("a")' - <<'YAML'
+mihomo yq '.[] | has("a")' - <<'YAML'
 - a: yes
 - a: ~
 - a:
@@ -361,7 +361,7 @@ false
 ```
 **Проверка вложенного ключа**
 ```bash
-yq '.[] | select(.a.b | has("c"))' - <<'YAML'
+mihomo yq '.[] | select(.a.b | has("c"))' - <<'YAML'
 - a:
     b:
       c: cat
@@ -377,7 +377,7 @@ a:
 ```
 **Проверка индекса массива**
 ```bash
-yq '.[] | has(1)' - <<'YAML'
+mihomo yq '.[] | has(1)' - <<'YAML'
 - []
 - [1]
 - [1, 2]
@@ -399,7 +399,7 @@ true
 
 **Сопоставление каждой запрошенной подстроки в массиве**
 ```bash
-yq 'contains(["baz", "bar"])' - <<'YAML'
+mihomo yq 'contains(["baz", "bar"])' - <<'YAML'
 - foobar
 - foobaz
 - blarp
@@ -411,7 +411,7 @@ true
 **Проверка точных элементов массива вычитанием**
 Вычтите вход из запрошенного списка. Если остались целые строки, значит во входе отсутствует хотя бы один запрошенный элемент.
 ```bash
-yq '["baz", "bar"] - . | length == 0' - <<'YAML'
+mihomo yq '["baz", "bar"] - . | length == 0' - <<'YAML'
 - foobar
 - foobaz
 - blarp
@@ -422,7 +422,7 @@ false
 ```
 **Сопоставление отображения во вложенном массиве**
 ```bash
-yq 'contains({"bar": [{"barp": 12}]})' - <<'YAML'
+mihomo yq 'contains({"bar": [{"barp": 12}]})' - <<'YAML'
 "foo": 12
 "bar":
   - 1
@@ -436,7 +436,7 @@ true
 ```
 **Проверка отсутствующего вложенного значения**
 ```bash
-yq 'contains({"foo": 12, "bar": [{"barp": 15}]})' - <<'YAML'
+mihomo yq 'contains({"foo": 12, "bar": [{"barp": 15}]})' - <<'YAML'
 "foo": 12
 "bar":
   - 1
@@ -450,14 +450,14 @@ false
 ```
 **Поиск подстроки**
 ```bash
-printf '%s\n' 'foobar' | yq 'contains("bar")' -
+printf '%s\n' 'foobar' | mihomo yq 'contains("bar")' -
 ```
 ```yaml
 true
 ```
 **Сопоставление всей строки**
 ```bash
-printf '%s\n' 'meow' | yq 'contains("meow")' -
+printf '%s\n' 'meow' | mihomo yq 'contains("meow")' -
 ```
 ```yaml
 true
@@ -468,7 +468,7 @@ true
 
 **Сопоставление шаблона строки**
 ```bash
-yq '.[] | (. == "*at")' - <<'YAML'
+mihomo yq '.[] | (. == "*at")' - <<'YAML'
 - cat
 - goat
 - dog
@@ -481,7 +481,7 @@ false
 ```
 **Отклонение шаблона строки**
 ```bash
-yq '.[] | (. != "*at")' - <<'YAML'
+mihomo yq '.[] | (. != "*at")' - <<'YAML'
 - cat
 - goat
 - dog
@@ -494,7 +494,7 @@ true
 ```
 **Проверка числового равенства**
 ```bash
-yq '.[] | (. == 4)' - <<'YAML'
+mihomo yq '.[] | (. == 4)' - <<'YAML'
 - 3
 - 4
 - 5
@@ -507,7 +507,7 @@ false
 ```
 **Проверка числового неравенства**
 ```bash
-yq '.[] | (. != 4)' - <<'YAML'
+mihomo yq '.[] | (. != 4)' - <<'YAML'
 - 3
 - 4
 - 5
@@ -520,21 +520,21 @@ true
 ```
 **Сравнение двух написаний null**
 ```bash
-yq --null-input 'null == ~'
+mihomo yq --null-input 'null == ~'
 ```
 ```yaml
 true
 ```
 **Сравнение отсутствующего поля со строкой**
 ```bash
-printf '%s\n' 'a: frog' | yq 'select(.b != "thing")' -
+printf '%s\n' 'a: frog' | mihomo yq 'select(.b != "thing")' -
 ```
 ```yaml
 a: frog
 ```
 **Сравнение двух отсутствующих полей**
 ```bash
-printf '%s\n' 'a: frog' | yq 'select(.b == .c)' -
+printf '%s\n' 'a: frog' | mihomo yq 'select(.b == .c)' -
 ```
 ```yaml
 a: frog
@@ -545,7 +545,7 @@ a: frog
 
 **Сравнение чисел через `>`**
 ```bash
-yq '.a > .b' - <<'YAML'
+mihomo yq '.a > .b' - <<'YAML'
 a: 5
 b: 4
 YAML
@@ -555,7 +555,7 @@ true
 ```
 **Сравнение равных чисел через `>=`**
 ```bash
-yq '.a >= .b' - <<'YAML'
+mihomo yq '.a >= .b' - <<'YAML'
 a: 5
 b: 5
 YAML
@@ -565,7 +565,7 @@ true
 ```
 **Сравнение строк**
 ```bash
-yq '.a > .b' - <<'YAML'
+mihomo yq '.a > .b' - <<'YAML'
 a: zoo
 b: apple
 YAML
@@ -575,7 +575,7 @@ true
 ```
 **Сравнение меток времени**
 ```bash
-yq '.a > .b' - <<'YAML'
+mihomo yq '.a > .b' - <<'YAML'
 a: 2021-01-01T03:10:00Z
 b: 2020-01-01T03:10:00Z
 YAML
@@ -585,14 +585,14 @@ true
 ```
 **Проверка двух null через `>`**
 ```bash
-yq --null-input '.a > .b'
+mihomo yq --null-input '.a > .b'
 ```
 ```yaml
 false
 ```
 **Проверка двух null через `>=`**
 ```bash
-yq --null-input '.a >= .b'
+mihomo yq --null-input '.a >= .b'
 ```
 ```yaml
 true
@@ -603,14 +603,14 @@ true
 
 **Объединение альтернатив через `or`**
 ```bash
-yq --null-input 'true or false'
+mihomo yq --null-input 'true or false'
 ```
 ```yaml
 true
 ```
 **Проверка тегов `yes` и `no`**
 ```bash
-yq '.[] | tag' - <<'YAML'
+mihomo yq '.[] | tag' - <<'YAML'
 - yes
 - no
 YAML
@@ -621,14 +621,14 @@ YAML
 ```
 **Требование обоих условий через `and`**
 ```bash
-yq --null-input 'true and false'
+mihomo yq --null-input 'true and false'
 ```
 ```yaml
 false
 ```
 **Выбор любого совпадения**
 ```bash
-yq '[.[] | select(.a == "cat" or .b == "dog")]' - <<'YAML'
+mihomo yq '[.[] | select(.a == "cat" or .b == "dog")]' - <<'YAML'
 - a: bird
   b: dog
 - a: frog
@@ -645,7 +645,7 @@ YAML
 ```
 **Проверка, есть ли истинное значение**
 ```bash
-yq 'any' - <<'YAML'
+mihomo yq 'any' - <<'YAML'
 - false
 - true
 YAML
@@ -655,14 +655,14 @@ true
 ```
 **Применение `any` к пустому массиву**
 ```bash
-printf '%s\n' '[]' | yq 'any' -
+printf '%s\n' '[]' | mihomo yq 'any' -
 ```
 ```yaml
 false
 ```
 **Проверка каждого элемента через `any_c`**
 ```bash
-yq '.[] |= any_c(. == "awesome")' - <<'YAML'
+mihomo yq '.[] |= any_c(. == "awesome")' - <<'YAML'
 a:
   - rad
   - awesome
@@ -677,7 +677,7 @@ b: false
 ```
 **Проверка, все ли значения истинны**
 ```bash
-yq 'all' - <<'YAML'
+mihomo yq 'all' - <<'YAML'
 - true
 - true
 YAML
@@ -687,14 +687,14 @@ true
 ```
 **Применение `all` к пустому массиву**
 ```bash
-printf '%s\n' '[]' | yq 'all' -
+printf '%s\n' '[]' | mihomo yq 'all' -
 ```
 ```yaml
 true
 ```
 **Проверка каждого элемента через `all_c`**
 ```bash
-yq '.[] |= all_c(tag == "!!str")' - <<'YAML'
+mihomo yq '.[] |= all_c(tag == "!!str")' - <<'YAML'
 a:
   - rad
   - awesome
@@ -709,49 +709,49 @@ b: false
 ```
 **Отрицание true**
 ```bash
-yq --null-input 'true | not'
+mihomo yq --null-input 'true | not'
 ```
 ```yaml
 false
 ```
 **Отрицание false**
 ```bash
-yq --null-input 'false | not'
+mihomo yq --null-input 'false | not'
 ```
 ```yaml
 true
 ```
 **Отрицание строки**
 ```bash
-yq --null-input '"cat" | not'
+mihomo yq --null-input '"cat" | not'
 ```
 ```yaml
 false
 ```
 **Отрицание пустой строки**
 ```bash
-yq --null-input '"" | not'
+mihomo yq --null-input '"" | not'
 ```
 ```yaml
 false
 ```
 **Отрицание числа**
 ```bash
-yq --null-input '1 | not'
+mihomo yq --null-input '1 | not'
 ```
 ```yaml
 false
 ```
 **Отрицание нуля**
 ```bash
-yq --null-input '0 | not'
+mihomo yq --null-input '0 | not'
 ```
 ```yaml
 false
 ```
 **Отрицание null**
 ```bash
-yq --null-input '~ | not'
+mihomo yq --null-input '~ | not'
 ```
 ```yaml
 true
@@ -762,35 +762,35 @@ true
 
 **Сохранение определённого значения**
 ```bash
-printf '%s\n' 'a: bridge' | yq '.a // "hello"' -
+printf '%s\n' 'a: bridge' | mihomo yq '.a // "hello"' -
 ```
 ```yaml
 bridge
 ```
 **Подстановка отсутствующего значения**
 ```bash
-printf '%s\n' '{}' | yq '.a // "hello"' -
+printf '%s\n' '{}' | mihomo yq '.a // "hello"' -
 ```
 ```yaml
 hello
 ```
 **Замена null**
 ```bash
-printf '%s\n' 'a: ~' | yq '.a // "hello"' -
+printf '%s\n' 'a: ~' | mihomo yq '.a // "hello"' -
 ```
 ```yaml
 hello
 ```
 **Замена false**
 ```bash
-printf '%s\n' 'a: false' | yq '.a // "hello"' -
+printf '%s\n' 'a: false' | mihomo yq '.a // "hello"' -
 ```
 ```yaml
 hello
 ```
 **Вычисление резервного значения**
 ```bash
-yq '.a // .b' - <<'YAML'
+mihomo yq '.a // .b' - <<'YAML'
 a: false
 b: cat
 YAML
@@ -800,14 +800,14 @@ cat
 ```
 **Увеличение существующего поля**
 ```bash
-printf '%s\n' 'a: 1' | yq '(.a // (.a = 0)) += 1' -
+printf '%s\n' 'a: 1' | mihomo yq '(.a // (.a = 0)) += 1' -
 ```
 ```yaml
 a: 2
 ```
 **Инициализация и увеличение отсутствующего поля**
 ```bash
-printf '%s\n' 'b: camel' | yq '(.a // (.a = 0)) += 1' -
+printf '%s\n' 'b: camel' | mihomo yq '(.a // (.a = 0)) += 1' -
 ```
 ```yaml
 b: camel
@@ -819,7 +819,7 @@ a: 1
 
 **Выбор между двумя значениями**
 ```bash
-yq '.[] |= if . > 1 then "big" else "small" end' - <<'YAML'
+mihomo yq '.[] |= if . > 1 then "big" else "small" end' - <<'YAML'
 - 1
 - 2
 - 3
@@ -832,7 +832,7 @@ YAML
 ```
 **Добавление ветви `elif`**
 ```bash
-yq '.[] | if . == 1 then "one" elif . == 2 then "two" else "many" end' - <<'YAML'
+mihomo yq '.[] | if . == 1 then "one" elif . == 2 then "two" else "many" end' - <<'YAML'
 - 1
 - 2
 - 3
@@ -845,7 +845,7 @@ many
 ```
 **Пропуск резервной ветви**
 ```bash
-yq '.[] |= if . == 2 then "two" end' - <<'YAML'
+mihomo yq '.[] |= if . == 2 then "two" end' - <<'YAML'
 - 1
 - 2
 - 3
@@ -858,7 +858,7 @@ YAML
 ```
 **Присваивание выбранной ветви**
 ```bash
-yq '(if .enabled then .a else .b end) = 10' - <<'YAML'
+mihomo yq '(if .enabled then .a else .b end) = 10' - <<'YAML'
 enabled: true
 a: 1
 b: 2
@@ -871,7 +871,7 @@ b: 2
 ```
 **Вычисление условия с несколькими результатами**
 ```bash
-yq --null-input 'if true, false then "yes" else "no" end'
+mihomo yq --null-input 'if true, false then "yes" else "no" end'
 ```
 ```yaml
 yes
@@ -879,7 +879,7 @@ no
 ```
 **Использование ключевых слов как имён полей**
 ```bash
-yq 'if .if.then.else.end == 1 then "OK" else "OOPS" end' - <<'YAML'
+mihomo yq 'if .if.then.else.end == 1 then "OK" else "OOPS" end' - <<'YAML'
 if:
   then:
     else:
@@ -891,14 +891,14 @@ OK
 ```
 **Проверка отсутствующего поля**
 ```bash
-printf '%s\n' 'a: 1' | yq 'if .b then "has b" else "no b" end' -
+printf '%s\n' 'a: 1' | mihomo yq 'if .b then "has b" else "no b" end' -
 ```
 ```yaml
 no b
 ```
 **Проверка значений null**
 ```bash
-yq '.[] |= if . then "truthy" else "falsy" end' - <<'YAML'
+mihomo yq '.[] |= if . then "truthy" else "falsy" end' - <<'YAML'
 a:
 b: ~
 c: null
@@ -917,7 +917,7 @@ d: falsy
 
 **Проверка определённого значения**
 ```bash
-printf '%s\n' 'a: hello' | yq 'select(.a == "howdy") or error(".a [" + .a + "] is not howdy!")' -
+printf '%s\n' 'a: hello' | mihomo yq 'select(.a == "howdy") or error(".a [" + .a + "] is not howdy!")' -
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -925,7 +925,7 @@ Error: .a [hello] is not howdy!
 ```
 **Отклонение нечислового значения окружения**
 ```bash
-numberOfCats="please" yq --null-input 'env(numberOfCats) | select(tag == "!!int") or error("numberOfCats is not a number :(")'
+numberOfCats="please" mihomo yq --null-input 'env(numberOfCats) | select(tag == "!!int") or error("numberOfCats is not a number :(")'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -933,7 +933,7 @@ Error: numberOfCats is not a number :(
 ```
 **Использование проверенного целого**
 ```bash
-numberOfCats="3" yq '
+numberOfCats="3" mihomo yq '
   with(env(numberOfCats); select(tag == "!!int") or error("numberOfCats is not a number :(")) |
   .numPets = env(numberOfCats)
 ' - <<'YAML'
@@ -952,7 +952,7 @@ numPets: 3
 
 **Чтение значения через конвейер**
 ```bash
-yq '.a | .b' - <<'YAML'
+mihomo yq '.a | .b' - <<'YAML'
 a:
   b: cat
 YAML
@@ -962,7 +962,7 @@ cat
 ```
 **Цепочка обновлений**
 ```bash
-yq '.a = "cat" | .b = "dog"' - <<'YAML'
+mihomo yq '.a = "cat" | .b = "dog"' - <<'YAML'
 a: cow
 b: sheep
 c: same
@@ -979,7 +979,7 @@ c: same
 
 **Объединение скаляров**
 ```bash
-yq --null-input '1, true, "cat"'
+mihomo yq --null-input '1, true, "cat"'
 ```
 ```yaml
 1
@@ -988,7 +988,7 @@ cat
 ```
 **Объединение путей**
 ```bash
-yq '.a, .c' - <<'YAML'
+mihomo yq '.a, .c' - <<'YAML'
 a: fieldA
 b: fieldB
 c: fieldC

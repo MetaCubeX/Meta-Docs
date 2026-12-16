@@ -8,7 +8,7 @@ empty sequence. The brackets in `[.items[]]` collect the items emitted by the in
 
 **Construct an empty array**
 ```bash
-yq --null-input '[]'
+mihomo yq --null-input '[]'
 ```
 
 ```yaml
@@ -17,7 +17,7 @@ yq --null-input '[]'
 
 **Collect one value**
 ```bash
-yq --null-input '["cat"]'
+mihomo yq --null-input '["cat"]'
 ```
 
 ```yaml
@@ -26,7 +26,7 @@ yq --null-input '["cat"]'
 
 **Collect multiple results**
 ```bash
-yq '[.a, .b]' - <<'YAML'
+mihomo yq '[.a, .b]' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -47,7 +47,7 @@ multiple maps.
 
 **Create an empty map**
 ```bash
-yq --null-input '{}'
+mihomo yq --null-input '{}'
 ```
 
 ```yaml
@@ -56,7 +56,7 @@ yq --null-input '{}'
 
 **Wrap an existing map**
 ```bash
-printf '%s\n' 'name: Mike' | yq '{"wrap": .}' -
+printf '%s\n' 'name: Mike' | mihomo yq '{"wrap": .}' -
 ```
 
 ```yaml
@@ -69,7 +69,7 @@ wrap:
 Several values can give the same key more than once. Use a single array value, such as `{.name: [.pets[]]}`, when the result must have unique keys.
 
 ```bash
-yq '{.name: .pets.[]}' - <<'YAML'
+mihomo yq '{.name: .pets.[]}' - <<'YAML'
 name: Mike
 pets:
   - cat
@@ -84,7 +84,7 @@ Mike: dog
 
 **Construct maps across documents**
 ```bash
-yq '{.name: .pets.[]}' - <<'YAML'
+mihomo yq '{.name: .pets.[]}' - <<'YAML'
 name: Mike
 pets:
   - cat
@@ -107,7 +107,7 @@ Rosey: sheep
 
 **Create a map without input**
 ```bash
-yq --null-input '{"wrap": "frog"}'
+mihomo yq --null-input '{"wrap": "frog"}'
 ```
 
 ```yaml
@@ -116,7 +116,7 @@ wrap: frog
 
 **Create several nested maps**
 ```bash
-yq --null-input '(.a.b = "foo") | (.d.e = "bar")'
+mihomo yq --null-input '(.a.b = "foo") | (.d.e = "bar")'
 ```
 
 ```yaml
@@ -137,7 +137,7 @@ replacement’s tag.
 
 **Create a nested document**
 ```bash
-yq --null-input '.a.b = "cat" | .x = "frog"'
+mihomo yq --null-input '.a.b = "cat" | .x = "frog"'
 ```
 
 ```yaml
@@ -148,7 +148,7 @@ x: frog
 
 **Replace a node with its child**
 ```bash
-yq '.a |= .b' - <<'YAML'
+mihomo yq '.a |= .b' - <<'YAML'
 a:
   b:
     g: foof
@@ -162,7 +162,7 @@ a:
 
 **Double every array element**
 ```bash
-yq '.[] |= . * 2' - <<'YAML'
+mihomo yq '.[] |= . * 2' - <<'YAML'
 - 1
 - 2
 - 3
@@ -190,7 +190,7 @@ b: bob
 ```
 
 ```bash
-yq eval-all 'select(fileIndex==0).a = select(fileIndex==1) | select(fileIndex==0)' sample.yml another.yml
+mihomo yq eval-all 'select(fileIndex==0).a = select(fileIndex==1) | select(fileIndex==0)' sample.yml another.yml
 ```
 
 ```yaml
@@ -200,7 +200,7 @@ a:
 
 **Copy a sibling’s value**
 ```bash
-yq '.a = .b' - <<'YAML'
+mihomo yq '.a = .b' - <<'YAML'
 a:
   b: child
 b: sibling
@@ -214,7 +214,7 @@ b: sibling
 
 **Update several paths**
 ```bash
-yq '(.a, .c) = "potato"' - <<'YAML'
+mihomo yq '(.a, .c) = "potato"' - <<'YAML'
 a: fieldA
 b: fieldB
 c: fieldC
@@ -229,7 +229,7 @@ c: potato
 
 **Assign a string**
 ```bash
-yq '.a.b = "frog"' - <<'YAML'
+mihomo yq '.a.b = "frog"' - <<'YAML'
 a:
   b: apple
 YAML
@@ -242,7 +242,7 @@ a:
 
 **Use a relative assignment**
 ```bash
-yq '.a.b |= "frog"' - <<'YAML'
+mihomo yq '.a.b |= "frog"' - <<'YAML'
 a:
   b: apple
 YAML
@@ -255,7 +255,7 @@ a:
 
 **Update a nested selection**
 ```bash
-yq '(.a[] | select(. == "apple")) = "frog"' - <<'YAML'
+mihomo yq '(.a[] | select(. == "apple")) = "frog"' - <<'YAML'
 a:
   b: apple
   c: cactus
@@ -270,7 +270,7 @@ a:
 
 **Replace selected array elements**
 ```bash
-yq '(.[] | select(. == "*andy")) = "bogs"' - <<'YAML'
+mihomo yq '(.[] | select(. == "*andy")) = "bogs"' - <<'YAML'
 - candy
 - apple
 - sandy
@@ -285,7 +285,7 @@ YAML
 
 **Create a missing map**
 ```bash
-printf '%s\n' '{}' | yq '.a.b |= "bogs"' -
+printf '%s\n' '{}' | mihomo yq '.a.b |= "bogs"' -
 ```
 
 ```yaml
@@ -295,7 +295,7 @@ a:
 
 **Keep an anchor when replacing its value**
 ```bash
-printf '%s\n' 'a: &cool cat' | yq '.a = "dog"' -
+printf '%s\n' 'a: &cool cat' | mihomo yq '.a = "dog"' -
 ```
 
 ```yaml
@@ -304,7 +304,7 @@ a: &cool dog
 
 **Create missing maps and arrays**
 ```bash
-printf '%s\n' '{}' | yq '.a.b.[0] |= "bogs"' -
+printf '%s\n' '{}' | mihomo yq '.a.b.[0] |= "bogs"' -
 ```
 
 ```yaml
@@ -315,7 +315,7 @@ a:
 
 **Keep the target’s custom tag**
 ```bash
-yq '.a = .b' - <<'YAML'
+mihomo yq '.a = .b' - <<'YAML'
 a: !cat meow
 b: !dog woof
 YAML
@@ -328,7 +328,7 @@ b: !dog woof
 
 **Replace the target’s custom tag**
 ```bash
-yq '.a =c .b' - <<'YAML'
+mihomo yq '.a =c .b' - <<'YAML'
 a: !cat meow
 b: !dog woof
 YAML
@@ -349,7 +349,7 @@ each update.
 
 **Update a value and its style**
 ```bash
-yq 'with(.a.deeply.nested; . = "newValue" | . style="single")' - <<'YAML'
+mihomo yq 'with(.a.deeply.nested; . = "newValue" | . style="single")' - <<'YAML'
 a:
   deeply:
     nested: value
@@ -364,7 +364,7 @@ a:
 
 **Edit several nested properties**
 ```bash
-yq 'with(.a.deeply; .nested = "newValue" | .other= "newThing")' - <<'YAML'
+mihomo yq 'with(.a.deeply; .nested = "newValue" | .other= "newThing")' - <<'YAML'
 a:
   deeply:
     nested: value
@@ -381,7 +381,7 @@ a:
 
 **Update array items relative to each item**
 ```bash
-yq 'with(.myArray[]; .b = .a + " yum")' - <<'YAML'
+mihomo yq 'with(.myArray[]; .b = .a + " yum")' - <<'YAML'
 myArray:
   - a: apple
   - a: banana
@@ -406,7 +406,7 @@ are already stored as arrays.
 
 **Delete a map entry**
 ```bash
-yq 'del(.b)' - <<'YAML'
+mihomo yq 'del(.b)' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -418,7 +418,7 @@ a: cat
 
 **Delete a nested field**
 ```bash
-yq 'del(.a.a1)' - <<'YAML'
+mihomo yq 'del(.a.a1)' - <<'YAML'
 a:
   a1: fred
   a2: frood
@@ -432,7 +432,7 @@ a:
 
 **Delete an array element**
 ```bash
-yq 'del(.[1])' - <<'YAML'
+mihomo yq 'del(.[1])' - <<'YAML'
 - 1
 - 2
 - 3
@@ -446,7 +446,7 @@ YAML
 
 **Delete a nested array element**
 ```bash
-yq 'del(.[0].a)' - <<'YAML'
+mihomo yq 'del(.[0].a)' - <<'YAML'
 - a: cat
   b: dog
 YAML
@@ -458,7 +458,7 @@ YAML
 
 **Leave unmatched entries intact**
 ```bash
-yq 'del(.c)' - <<'YAML'
+mihomo yq 'del(.c)' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -471,7 +471,7 @@ b: dog
 
 **Delete matching entries**
 ```bash
-yq 'del( .[] | select(. == "*at") )' - <<'YAML'
+mihomo yq 'del( .[] | select(. == "*at") )' - <<'YAML'
 a: cat
 b: dog
 c: bat
@@ -484,7 +484,7 @@ b: dog
 
 **Delete matching keys recursively**
 ```bash
-yq 'del(.. | select(has("name")).name)' - <<'YAML'
+mihomo yq 'del(.. | select(has("name")).name)' - <<'YAML'
 a:
   name: frog
   b:
@@ -508,7 +508,7 @@ array, in the desired result order.
 
 **Choose map keys**
 ```bash
-yq '.myMap |= pick(["hamster", "cat", "goat"])' - <<'YAML'
+mihomo yq '.myMap |= pick(["hamster", "cat", "goat"])' - <<'YAML'
 myMap:
   cat: meow
   dog: bark
@@ -525,7 +525,7 @@ myMap:
 
 **Put one key first and keep the others**
 ```bash
-yq '.myMap |= pick( (["thing"] + keys) | unique)' - <<'YAML'
+mihomo yq '.myMap |= pick( (["thing"] + keys) | unique)' - <<'YAML'
 myMap:
   cat: meow
   dog: bark
@@ -544,7 +544,7 @@ myMap:
 
 **Choose array indices**
 ```bash
-yq 'pick([2, 0, 734, -5])' - <<'YAML'
+mihomo yq 'pick([2, 0, 734, -5])' - <<'YAML'
 - cat
 - leopard
 - lion
@@ -565,7 +565,7 @@ while leaving all fields except a few.
 
 **Omit map keys**
 ```bash
-yq '.myMap |= omit(["hamster", "cat", "goat"])' - <<'YAML'
+mihomo yq '.myMap |= omit(["hamster", "cat", "goat"])' - <<'YAML'
 myMap:
   cat: meow
   dog: bark
@@ -582,7 +582,7 @@ myMap:
 
 **Omit array indices**
 ```bash
-yq 'omit([2, 0, 734, -5])' - <<'YAML'
+mihomo yq 'omit([2, 0, 734, -5])' - <<'YAML'
 - cat
 - leopard
 - lion
@@ -603,7 +603,7 @@ rebuilds the map. Use it to rename, sort or filter keys.
 
 **List the entries of a map**
 ```bash
-yq 'to_entries' - <<'YAML'
+mihomo yq 'to_entries' - <<'YAML'
 a: 1
 b: 2
 YAML
@@ -618,7 +618,7 @@ YAML
 
 **List indexed array entries**
 ```bash
-yq 'to_entries' - <<'YAML'
+mihomo yq 'to_entries' - <<'YAML'
 - a
 - b
 YAML
@@ -633,14 +633,14 @@ YAML
 
 **List entries of null**
 ```bash
-printf '%s\n' 'null' | yq 'to_entries' -
+printf '%s\n' 'null' | mihomo yq 'to_entries' -
 ```
 
 No output.
 
 **Rebuild a map from entries**
 ```bash
-yq 'to_entries | from_entries' - <<'YAML'
+mihomo yq 'to_entries | from_entries' - <<'YAML'
 a: 1
 b: 2
 YAML
@@ -653,7 +653,7 @@ b: 2
 
 **Build a map with numeric keys**
 ```bash
-yq 'to_entries | from_entries' - <<'YAML'
+mihomo yq 'to_entries | from_entries' - <<'YAML'
 - a
 - b
 YAML
@@ -666,7 +666,7 @@ YAML
 
 **Rename keys**
 ```bash
-yq 'with_entries(.key |= "KEY_" + .)' - <<'YAML'
+mihomo yq 'with_entries(.key |= "KEY_" + .)' - <<'YAML'
 a: 1
 b: 2
 YAML
@@ -679,7 +679,7 @@ KEY_b: 2
 
 **Rename keys recursively**
 ```bash
-yq '(.. | select(tag=="!!map")) |= with_entries(.key |= "KEY_" + .)' - <<'YAML'
+mihomo yq '(.. | select(tag=="!!map")) |= with_entries(.key |= "KEY_" + .)' - <<'YAML'
 a: 1
 b:
   b_a: nested
@@ -696,7 +696,7 @@ KEY_b:
 
 **Sort map keys in descending order**
 ```bash
-yq 'to_entries | sort_by(.key) | reverse | from_entries' - <<'YAML'
+mihomo yq 'to_entries | sort_by(.key) | reverse | from_entries' - <<'YAML'
 a: 1
 c: 3
 b: 2
@@ -711,7 +711,7 @@ a: 1
 
 **Filter entries by value**
 ```bash
-yq 'with_entries(select(.value | has("b")))' - <<'YAML'
+mihomo yq 'with_entries(select(.value | has("b")))' - <<'YAML'
 a:
   b: bird
 c:
@@ -733,7 +733,7 @@ keys can have gaps.
 
 **Keep the original indices of non-null items**
 ```bash
-yq '.cool |= array_to_map' - <<'YAML'
+mihomo yq '.cool |= array_to_map' - <<'YAML'
 cool:
   - null
   - null
@@ -756,7 +756,7 @@ results can remove its entry.
 
 **Transform each array element**
 ```bash
-yq 'map(. + 1)' - <<'YAML'
+mihomo yq 'map(. + 1)' - <<'YAML'
 - 1
 - 2
 - 3
@@ -771,7 +771,7 @@ YAML
 
 **Transform each map value**
 ```bash
-yq 'map_values(. + 1)' - <<'YAML'
+mihomo yq 'map_values(. + 1)' - <<'YAML'
 a: 1
 b: 2
 c: 3
@@ -786,7 +786,7 @@ c: 4
 
 **Remove entries while mapping**
 ```bash
-yq 'map_values(select(. != null))' - <<'YAML'
+mihomo yq 'map_values(select(. != null))' - <<'YAML'
 a: 1
 b: null
 c: 3
@@ -809,7 +809,7 @@ accumulator and `$item` is the next input. Start with `0` for a sum, `{}` for a 
 
 **Sum numbers**
 ```bash
-yq '.[] as $item ireduce (0; . + $item)' - <<'YAML'
+mihomo yq '.[] as $item ireduce (0; . + $item)' - <<'YAML'
 - 10
 - 2
 - 5
@@ -838,7 +838,7 @@ b: dog
 ```
 
 ```bash
-yq eval-all '. as $item ireduce ({}; . * $item )' sample.yml another.yml
+mihomo yq eval-all '. as $item ireduce ({}; . * $item )' sample.yml another.yml
 ```
 
 ```yaml
@@ -848,7 +848,7 @@ b: dog
 
 **Index an array by a field**
 ```bash
-yq '.[] as $item ireduce ({}; .[$item | .name] = ($item | .has) )' - <<'YAML'
+mihomo yq '.[] as $item ireduce ({}; .[$item | .name] = ($item | .has) )' - <<'YAML'
 - name: Cathy
   has: apples
 - name: Bob
@@ -870,7 +870,7 @@ removed. Maps within the array are retained.
 
 **Remove all nested array levels**
 ```bash
-yq 'flatten' - <<'YAML'
+mihomo yq 'flatten' - <<'YAML'
 - 1
 - - 2
 - - - 3
@@ -885,7 +885,7 @@ YAML
 
 **Remove one level**
 ```bash
-yq 'flatten(1)' - <<'YAML'
+mihomo yq 'flatten(1)' - <<'YAML'
 - 1
 - - 2
 - - - 3
@@ -900,7 +900,7 @@ YAML
 
 **Flatten an empty array**
 ```bash
-printf '%s\n' '- []' | yq 'flatten' -
+printf '%s\n' '- []' | mihomo yq 'flatten' -
 ```
 
 ```yaml
@@ -909,7 +909,7 @@ printf '%s\n' '- []' | yq 'flatten' -
 
 **Keep maps intact**
 ```bash
-yq 'flatten' - <<'YAML'
+mihomo yq 'flatten' - <<'YAML'
 - foo: bar
 - - foo: baz
 YAML
@@ -929,7 +929,7 @@ grouping field can appear together in a null group.
 
 **Group items by a field**
 ```bash
-yq 'group_by(.foo)' - <<'YAML'
+mihomo yq 'group_by(.foo)' - <<'YAML'
 - foo: 1
   bar: 10
 - foo: 3
@@ -950,7 +950,7 @@ YAML
 
 **Group items with missing or null keys**
 ```bash
-yq 'group_by(.foo)' - <<'YAML'
+mihomo yq 'group_by(.foo)' - <<'YAML'
 - cat: dog
 - foo: 1
   bar: 10
@@ -982,7 +982,7 @@ arrays. Missing cells are represented by null values.
 
 **Transpose arrays**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - - foo
   - bar
   - baz
@@ -1003,7 +1003,7 @@ YAML
 
 **Transpose rows of different lengths**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - - foo
   - bar
   - baz
@@ -1027,7 +1027,7 @@ YAML
 
 **Turn maps into columns**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - foo: a
   bar: b
   baz: c
@@ -1051,7 +1051,7 @@ baz:
 
 **Handle missing fields**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - foo: a
   bar: b
   baz: c
@@ -1087,7 +1087,7 @@ into `reverse` for descending order.
 
 **Sort by a string field**
 ```bash
-yq 'sort_by(.a)' - <<'YAML'
+mihomo yq 'sort_by(.a)' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -1102,7 +1102,7 @@ YAML
 
 **Sort by multiple fields**
 ```bash
-yq 'sort_by(.a, .b)' - <<'YAML'
+mihomo yq 'sort_by(.a, .b)' - <<'YAML'
 - a: dog
 - a: cat
   b: banana
@@ -1121,7 +1121,7 @@ YAML
 
 **Sort in descending order**
 ```bash
-yq 'sort_by(.a) | reverse' - <<'YAML'
+mihomo yq 'sort_by(.a) | reverse' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -1136,7 +1136,7 @@ YAML
 
 **Sort a nested array**
 ```bash
-yq '.cool |= sort_by(.a)' - <<'YAML'
+mihomo yq '.cool |= sort_by(.a)' - <<'YAML'
 cool:
   - a: banana
   - a: cat
@@ -1153,7 +1153,7 @@ cool:
 
 **Sort maps by their first key**
 ```bash
-yq '.cool |= sort_by(keys | .[0])' - <<'YAML'
+mihomo yq '.cool |= sort_by(keys | .[0])' - <<'YAML'
 cool:
   - b: banana
   - a: banana
@@ -1170,7 +1170,7 @@ cool:
 
 **Sort a map by value**
 ```bash
-yq 'sort' - <<'YAML'
+mihomo yq 'sort' - <<'YAML'
 y: b
 z: a
 x: c
@@ -1185,7 +1185,7 @@ x: c
 
 **Sort a map by key**
 ```bash
-yq 'sort_by(key | downcase)' - <<'YAML'
+mihomo yq 'sort_by(key | downcase)' - <<'YAML'
 Y: b
 z: a
 x: c
@@ -1200,7 +1200,7 @@ z: a
 
 **Preserve the order of equal keys**
 ```bash
-yq 'sort_by(.a)' - <<'YAML'
+mihomo yq 'sort_by(.a)' - <<'YAML'
 - a: banana
   b: 1
 - a: banana
@@ -1225,7 +1225,7 @@ YAML
 
 **Sort by a number**
 ```bash
-yq 'sort_by(.a)' - <<'YAML'
+mihomo yq 'sort_by(.a)' - <<'YAML'
 - a: 10
 - a: 100
 - a: 1
@@ -1240,7 +1240,7 @@ YAML
 
 **Sort by a custom date field**
 ```bash
-yq 'with_dtf("02-Jan-2006"; sort_by(.a))' - <<'YAML'
+mihomo yq 'with_dtf("02-Jan-2006"; sort_by(.a))' - <<'YAML'
 - a: 12-Jun-2011
 - a: 23-Dec-2010
 - a: 10-Aug-2011
@@ -1255,7 +1255,7 @@ YAML
 
 **Sort mixed values with nulls first**
 ```bash
-yq 'sort' - <<'YAML'
+mihomo yq 'sort' - <<'YAML'
 - 8
 - 3
 - null
@@ -1286,7 +1286,7 @@ before sorting if the output needs to stand alone.
 
 **Sort the keys of one map**
 ```bash
-yq 'sort_keys(.)' - <<'YAML'
+mihomo yq 'sort_keys(.)' - <<'YAML'
 c: frog
 a: blah
 b: bing
@@ -1301,7 +1301,7 @@ c: frog
 
 **Sort keys recursively**
 ```bash
-yq 'sort_keys(..)' - <<'YAML'
+mihomo yq 'sort_keys(..)' - <<'YAML'
 bParent:
   c: dog
   array:
@@ -1343,7 +1343,7 @@ latest values first.
 
 **Reverse an array**
 ```bash
-yq 'reverse' - <<'YAML'
+mihomo yq 'reverse' - <<'YAML'
 - 1
 - 2
 - 3
@@ -1358,7 +1358,7 @@ YAML
 
 **Sort a string field in descending order**
 ```bash
-yq 'sort_by(.a) | reverse' - <<'YAML'
+mihomo yq 'sort_by(.a) | reverse' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple

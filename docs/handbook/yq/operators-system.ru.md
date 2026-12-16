@@ -12,53 +12,53 @@
 
 Используйте `${NAME-default}`, чтобы подставить значение, если `NAME` не задана. В примерах предполагается, что `myenvnonexisting`, `notThere` и `alsoNotThere` не заданы. Чтобы заменить переменные во всех строковых значениях документа, примените относительное обновление к подходящим узлам.
 ```bash
-yq '(.. | select(tag == "!!str")) |= envsubst(nu,ne)' config.yml
+mihomo yq '(.. | select(tag == "!!str")) |= envsubst(nu,ne)' config.yml
 ```
 **Чтение строки**
 ```bash
-myenv="cat meow" yq --null-input '.a = env(myenv)'
+myenv="cat meow" mihomo yq --null-input '.a = env(myenv)'
 ```
 ```yaml
 a: cat meow
 ```
 **Чтение логического значения**
 ```bash
-myenv="true" yq --null-input '.a = env(myenv)'
+myenv="true" mihomo yq --null-input '.a = env(myenv)'
 ```
 ```yaml
 a: true
 ```
 **Чтение числа**
 ```bash
-myenv="12" yq --null-input '.a = env(myenv)'
+myenv="12" mihomo yq --null-input '.a = env(myenv)'
 ```
 ```yaml
 a: 12
 ```
 **Чтение отображения YAML**
 ```bash
-myenv="{b: fish}" yq --null-input '.a = env(myenv)'
+myenv="{b: fish}" mihomo yq --null-input '.a = env(myenv)'
 ```
 ```yaml
 a: {b: fish}
 ```
 **Сохранение логического текста как строки**
 ```bash
-myenv="true" yq --null-input '.a = strenv(myenv)'
+myenv="true" mihomo yq --null-input '.a = strenv(myenv)'
 ```
 ```yaml
 a: "true"
 ```
 **Сохранение числового текста как строки**
 ```bash
-myenv="12" yq --null-input '.a = strenv(myenv)'
+myenv="12" mihomo yq --null-input '.a = strenv(myenv)'
 ```
 ```yaml
 a: "12"
 ```
 **Обновление доверенного пути из окружения**
 ```bash
-pathEnv=".a.b[0].name" valueEnv="moo" yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
+pathEnv=".a.b[0].name" valueEnv="moo" mihomo yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
 a:
   b:
     - name: dog
@@ -73,7 +73,7 @@ a:
 ```
 **Чтение поля по имени**
 ```bash
-myenv="cat" yq '.[env(myenv)]' - <<'YAML'
+myenv="cat" mihomo yq '.[env(myenv)]' - <<'YAML'
 cat: meow
 dog: woof
 YAML
@@ -83,21 +83,21 @@ meow
 ```
 **Раскрытие переменной в тексте**
 ```bash
-myenv="cat" yq --null-input '"the ${myenv} meows" | envsubst'
+myenv="cat" mihomo yq --null-input '"the ${myenv} meows" | envsubst'
 ```
 ```yaml
 the cat meows
 ```
 **Раскрытие неустановленной переменной**
 ```bash
-yq --null-input '"the ${myenvnonexisting} meows" | envsubst'
+mihomo yq --null-input '"the ${myenvnonexisting} meows" | envsubst'
 ```
 ```yaml
 the  meows
 ```
 **Отклонение неустановленной переменной через `nu`**
 ```bash
-yq --null-input '"the ${myenvnonexisting} meows" | envsubst(nu)'
+mihomo yq --null-input '"the ${myenvnonexisting} meows" | envsubst(nu)'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -105,14 +105,14 @@ Error: variable ${myenvnonexisting} not set
 ```
 **Разрешение неустановленной переменной через `ne`**
 ```bash
-yq --null-input '"the ${myenvnonexisting} meows" | envsubst(ne)'
+mihomo yq --null-input '"the ${myenvnonexisting} meows" | envsubst(ne)'
 ```
 ```yaml
 the  meows
 ```
 **Отклонение пустой строки через `ne`**
 ```bash
-myenv="" yq --null-input '"the ${myenv} meows" | envsubst(ne)'
+myenv="" mihomo yq --null-input '"the ${myenv} meows" | envsubst(ne)'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -120,21 +120,21 @@ Error: variable ${myenv} set but empty
 ```
 **Подстановка значения по умолчанию для неустановленной переменной**
 ```bash
-yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst'
+mihomo yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst'
 ```
 ```yaml
 the dog meows
 ```
 **Использование значения по умолчанию с `nu`**
 ```bash
-yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst(nu)'
+mihomo yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst(nu)'
 ```
 ```yaml
 the dog meows
 ```
 **Применение `ne` к установленной, но пустой переменной**
 ```bash
-myEmptyEnv="" yq --null-input '"the ${myEmptyEnv-dog} meows" | envsubst(ne)'
+myEmptyEnv="" mihomo yq --null-input '"the ${myEmptyEnv-dog} meows" | envsubst(ne)'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -142,14 +142,14 @@ Error: variable ${myEmptyEnv} set but empty
 ```
 **Замена внутри документа**
 ```bash
-printf '%s\n' 'v: ${myenv}' | myenv="cat meow" yq '.v |= envsubst' -
+printf '%s\n' 'v: ${myenv}' | myenv="cat meow" mihomo yq '.v |= envsubst' -
 ```
 ```yaml
 v: cat meow
 ```
 **Сбор всех ошибок замены**
 ```bash
-yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu)'
+mihomo yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu)'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -158,7 +158,7 @@ variable ${alsoNotThere} not set
 ```
 **Остановка на первой ошибке замены**
 ```bash
-yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu,ff)'
+mihomo yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu,ff)'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -166,7 +166,7 @@ Error: variable ${notThere} not set
 ```
 **Отключение `env`**
 ```bash
-yq --security-disable-env-ops --null-input 'env(MYENV)'
+mihomo yq --security-disable-env-ops --null-input 'env(MYENV)'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -174,7 +174,7 @@ Error: env operations have been disabled
 ```
 **Отключение `strenv`**
 ```bash
-yq --security-disable-env-ops --null-input 'strenv(MYENV)'
+mihomo yq --security-disable-env-ops --null-input 'strenv(MYENV)'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -182,7 +182,7 @@ Error: env operations have been disabled
 ```
 **Отключение `envsubst`**
 ```bash
-yq --security-disable-env-ops --null-input '"value: ${MYENV}" | envsubst'
+mihomo yq --security-disable-env-ops --null-input '"value: ${MYENV}" | envsubst'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -194,14 +194,14 @@ Error: env operations have been disabled
 
 **Связывание одного значения**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a as $foo | $foo' -
+printf '%s\n' 'a: cat' | mihomo yq '.a as $foo | $foo' -
 ```
 ```yaml
 cat
 ```
 **Связывание нескольких значений**
 ```bash
-yq '.[] as $foo | $foo' - <<'YAML'
+mihomo yq '.[] as $foo | $foo' - <<'YAML'
 - cat
 - dog
 YAML
@@ -212,7 +212,7 @@ dog
 ```
 **Использование переменной для поиска**
 ```bash
-yq '.realnames as $names | .posts[] | {"title":.title, "author": $names[.author]}' - <<'YAML'
+mihomo yq '.realnames as $names | .posts[] | {"title":.title, "author": $names[.author]}' - <<'YAML'
 "posts":
   - "title": First post
     "author": anon
@@ -231,7 +231,7 @@ author: Person McPherson
 ```
 **Обмен двух значений**
 ```bash
-yq '.a as $x  | .b as $y | .b = $x | .a = $y' - <<'YAML'
+mihomo yq '.a as $x  | .b as $y | .b = $x | .a = $y' - <<'YAML'
 a: a_value
 b: b_value
 YAML
@@ -242,7 +242,7 @@ b: a_value
 ```
 **Многократное обращение к одному пути**
 ```bash
-yq '.a.b ref $x | $x = "new" | $x style="double"' - <<'YAML'
+mihomo yq '.a.b ref $x | $x = "new" | $x style="double"' - <<'YAML'
 a:
   b: thing
   c: something
@@ -255,11 +255,11 @@ a:
 ```
 [Указатель операторов](operator-index.md#operator-index) · [Содержание](index.md#contents)
 ### Вычисление выражения {: #evaluate-an-expression }
-Разберите строку как выражение yq и вычислите её в текущем контексте. Этот оператор отличается от [команды eval](commands.md#evaluate). Вычисляйте только доверенные выражения. Для динамического имени поля используйте `.[strenv(KEY)]`.
+Разберите строку как выражение mihomo yq и вычислите её в текущем контексте. Этот оператор отличается от [команды eval](commands.md#evaluate). Вычисляйте только доверенные выражения. Для динамического имени поля используйте `.[strenv(KEY)]`.
 
 **Вычисление пути, хранящегося в поле**
 ```bash
-yq 'eval(.pathExp)' - <<'YAML'
+mihomo yq 'eval(.pathExp)' - <<'YAML'
 pathExp: .a.b[] | select(.name == "cat")
 a:
   b:
@@ -272,7 +272,7 @@ name: cat
 ```
 **Обновление пути из окружения**
 ```bash
-pathEnv=".a.b[0].name" valueEnv="moo" yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
+pathEnv=".a.b[0].name" valueEnv="moo" mihomo yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
 a:
   b:
     - name: dog
@@ -296,7 +296,7 @@ printf '%s' 'bXkgc2VjcmV0IGNoaWxsaSByZWNpcGUgaXMuLi4u' > base64.txt
 ```
 **Загрузка документа из поля, задающего файл**
 ```bash
-printf '%s\n' 'myFile: thing.yml' | yq 'load(.myFile)' -
+printf '%s\n' 'myFile: thing.yml' | mihomo yq 'load(.myFile)' -
 ```
 ```yaml
 a: apple is included
@@ -304,7 +304,7 @@ b: cool.
 ```
 **Замена одной ссылки**
 ```bash
-yq '.something |= load("./" + .file)' - <<'YAML'
+mihomo yq '.something |= load("./" + .file)' - <<'YAML'
 something:
   file: thing.yml
 YAML
@@ -316,7 +316,7 @@ something:
 ```
 **Рекурсивная замена ссылок**
 ```bash
-yq '(.. | select(has("file"))) |= load("./" + .file)' - <<'YAML'
+mihomo yq '(.. | select(has("file"))) |= load("./" + .file)' - <<'YAML'
 something:
   file: thing.yml
 over:
@@ -335,7 +335,7 @@ over:
 ```
 **Загрузка содержимого как строки**
 ```bash
-yq '.something |= load_str("./" + .file)' - <<'YAML'
+mihomo yq '.something |= load_str("./" + .file)' - <<'YAML'
 something:
   file: thing.yml
 YAML
@@ -347,7 +347,7 @@ something: |-
 ```
 **Декодирование файла Base64**
 ```bash
-printf '%s\n' 'cool: things' | yq '.more_stuff = load_base64("base64.txt")' -
+printf '%s\n' 'cool: things' | mihomo yq '.more_stuff = load_base64("base64.txt")' -
 ```
 ```yaml
 cool: things
@@ -355,7 +355,7 @@ more_stuff: my secret chilli recipe is....
 ```
 **Отключение `load`**
 ```bash
-yq --security-disable-file-ops --null-input 'load("thing.yml")'
+mihomo yq --security-disable-file-ops --null-input 'load("thing.yml")'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -363,7 +363,7 @@ Error: file operations have been disabled
 ```
 **Отключение `load_str`**
 ```bash
-yq --security-disable-file-ops --null-input 'load_str("thing.yml")'
+mihomo yq --security-disable-file-ops --null-input 'load_str("thing.yml")'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -371,7 +371,7 @@ Error: file operations have been disabled
 ```
 **Отключение `load_base64`**
 ```bash
-yq --security-disable-file-ops --null-input 'load_base64("base64.txt")'
+mihomo yq --security-disable-file-ops --null-input 'load_base64("base64.txt")'
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -380,17 +380,17 @@ Error: file operations have been disabled
 [Указатель операторов](operator-index.md#operator-index) · [Содержание](index.md#contents)
 ### Система {: #system }
 Внешние команды отключены по умолчанию. С `--security-enable-system-operator` исполняемый файл запускается напрямую, по одному разу на узел. Узел передаётся в стандартный ввод как сериализованный YAML. Стандартный вывод становится строкой, у которой удалён один конечный перевод строки. Неудачная команда вызывает ошибку.
-Второй аргумент необязателен. Передайте скаляр как один аргумент или массив ненулевых скаляров как несколько аргументов. shell не запускается автоматически. Включённая программа может обращаться к файлам и переменным окружения независимо от ограничений на операторы yq.
+Второй аргумент необязателен. Передайте скаляр как один аргумент или массив ненулевых скаляров как несколько аргументов. shell не запускается автоматически. Включённая программа может обращаться к файлам и переменным окружения независимо от ограничений на операторы mihomo yq.
 
 **Запуск доверенного исполняемого файла на хосте Unix**
 Эти примеры требуют наличия указанных исполняемых файлов в `PATH` хоста. Они выводят соответственно `hello` и `hello world`.
 ```bash
-yq -n --security-enable-system-operator 'system("echo"; "hello")'
-yq -n --security-enable-system-operator 'system("echo"; ["hello", "world"])'
+mihomo yq -n --security-enable-system-operator 'system("echo"; "hello")'
+mihomo yq -n --security-enable-system-operator 'system("echo"; ["hello", "world"])'
 ```
 **Попытка запустить команду с правами по умолчанию**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country = system("echo"; "test")' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country = system("echo"; "test")' -
 ```
 Ожидается стандартный поток ошибок (статус выхода 1)
 ```text
@@ -402,7 +402,7 @@ Error: system operations are disabled, use --security-enable-system-operator to 
 
 **Чтение индекса документа**
 ```bash
-yq '.a | document_index' - <<'YAML'
+mihomo yq '.a | document_index' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -415,7 +415,7 @@ YAML
 ```
 **Чтение индекса через `di`**
 ```bash
-yq '.a | di' - <<'YAML'
+mihomo yq '.a | di' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -428,7 +428,7 @@ YAML
 ```
 **Фильтрация по индексу документа**
 ```bash
-yq 'select(document_index == 1)' - <<'YAML'
+mihomo yq 'select(document_index == 1)' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -439,7 +439,7 @@ a: frog
 ```
 **Фильтрация через `di`**
 ```bash
-yq 'select(di == 1)' - <<'YAML'
+mihomo yq 'select(di == 1)' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -450,7 +450,7 @@ a: frog
 ```
 **Включение индекса документа в каждое совпадение**
 ```bash
-yq '.a | ({"match": ., "doc": document_index})' - <<'YAML'
+mihomo yq '.a | ({"match": ., "doc": document_index})' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -473,7 +473,7 @@ doc: 1
 a: cat
 ```
 ```bash
-yq 'filename' sample.yml
+mihomo yq 'filename' sample.yml
 ```
 ```yaml
 sample.yml
@@ -484,7 +484,7 @@ sample.yml
 a: cat
 ```
 ```bash
-yq 'file_index' sample.yml
+mihomo yq 'file_index' sample.yml
 ```
 ```yaml
 0
@@ -499,7 +499,7 @@ a: cat
 a: cat
 ```
 ```bash
-yq eval-all 'file_index' sample.yml another.yml
+mihomo yq eval-all 'file_index' sample.yml another.yml
 ```
 ```yaml
 0
@@ -511,7 +511,7 @@ yq eval-all 'file_index' sample.yml another.yml
 a: cat
 ```
 ```bash
-yq 'fi' sample.yml
+mihomo yq 'fi' sample.yml
 ```
 ```yaml
 0

@@ -12,53 +12,53 @@
 
 用 `${NAME-default}` 在 `NAME` 未设置时提供值。以下例子假定 `myenvnonexisting`、`notThere` 和 `alsoNotThere` 都未设置。要对文档中所有字符串值替换变量，可对匹配的节点应用相对更新。
 ```bash
-yq '(.. | select(tag == "!!str")) |= envsubst(nu,ne)' config.yml
+mihomo yq '(.. | select(tag == "!!str")) |= envsubst(nu,ne)' config.yml
 ```
 **读取字符串**
 ```bash
-myenv="cat meow" yq --null-input '.a = env(myenv)'
+myenv="cat meow" mihomo yq --null-input '.a = env(myenv)'
 ```
 ```yaml
 a: cat meow
 ```
 **读取布尔值**
 ```bash
-myenv="true" yq --null-input '.a = env(myenv)'
+myenv="true" mihomo yq --null-input '.a = env(myenv)'
 ```
 ```yaml
 a: true
 ```
 **读取数字**
 ```bash
-myenv="12" yq --null-input '.a = env(myenv)'
+myenv="12" mihomo yq --null-input '.a = env(myenv)'
 ```
 ```yaml
 a: 12
 ```
 **读取 YAML 映射**
 ```bash
-myenv="{b: fish}" yq --null-input '.a = env(myenv)'
+myenv="{b: fish}" mihomo yq --null-input '.a = env(myenv)'
 ```
 ```yaml
 a: {b: fish}
 ```
 **把布尔文本保留为字符串**
 ```bash
-myenv="true" yq --null-input '.a = strenv(myenv)'
+myenv="true" mihomo yq --null-input '.a = strenv(myenv)'
 ```
 ```yaml
 a: "true"
 ```
 **把数字文本保留为字符串**
 ```bash
-myenv="12" yq --null-input '.a = strenv(myenv)'
+myenv="12" mihomo yq --null-input '.a = strenv(myenv)'
 ```
 ```yaml
 a: "12"
 ```
 **用环境值更新可信路径**
 ```bash
-pathEnv=".a.b[0].name" valueEnv="moo" yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
+pathEnv=".a.b[0].name" valueEnv="moo" mihomo yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
 a:
   b:
     - name: dog
@@ -73,7 +73,7 @@ a:
 ```
 **按名称读取字段**
 ```bash
-myenv="cat" yq '.[env(myenv)]' - <<'YAML'
+myenv="cat" mihomo yq '.[env(myenv)]' - <<'YAML'
 cat: meow
 dog: woof
 YAML
@@ -83,21 +83,21 @@ meow
 ```
 **在文本中展开变量**
 ```bash
-myenv="cat" yq --null-input '"the ${myenv} meows" | envsubst'
+myenv="cat" mihomo yq --null-input '"the ${myenv} meows" | envsubst'
 ```
 ```yaml
 the cat meows
 ```
 **展开未设置的变量**
 ```bash
-yq --null-input '"the ${myenvnonexisting} meows" | envsubst'
+mihomo yq --null-input '"the ${myenvnonexisting} meows" | envsubst'
 ```
 ```yaml
 the  meows
 ```
 **用 `nu` 拒绝未设置的变量**
 ```bash
-yq --null-input '"the ${myenvnonexisting} meows" | envsubst(nu)'
+mihomo yq --null-input '"the ${myenvnonexisting} meows" | envsubst(nu)'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -105,14 +105,14 @@ Error: variable ${myenvnonexisting} not set
 ```
 **用 `ne` 允许未设置的变量**
 ```bash
-yq --null-input '"the ${myenvnonexisting} meows" | envsubst(ne)'
+mihomo yq --null-input '"the ${myenvnonexisting} meows" | envsubst(ne)'
 ```
 ```yaml
 the  meows
 ```
 **用 `ne` 拒绝空字符串**
 ```bash
-myenv="" yq --null-input '"the ${myenv} meows" | envsubst(ne)'
+myenv="" mihomo yq --null-input '"the ${myenv} meows" | envsubst(ne)'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -120,21 +120,21 @@ Error: variable ${myenv} set but empty
 ```
 **为未设置的变量提供默认值**
 ```bash
-yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst'
+mihomo yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst'
 ```
 ```yaml
 the dog meows
 ```
 **配合 `nu` 使用默认值**
 ```bash
-yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst(nu)'
+mihomo yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst(nu)'
 ```
 ```yaml
 the dog meows
 ```
 **对已设置但为空的变量应用 `ne`**
 ```bash
-myEmptyEnv="" yq --null-input '"the ${myEmptyEnv-dog} meows" | envsubst(ne)'
+myEmptyEnv="" mihomo yq --null-input '"the ${myEmptyEnv-dog} meows" | envsubst(ne)'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -142,14 +142,14 @@ Error: variable ${myEmptyEnv} set but empty
 ```
 **在文档内替换**
 ```bash
-printf '%s\n' 'v: ${myenv}' | myenv="cat meow" yq '.v |= envsubst' -
+printf '%s\n' 'v: ${myenv}' | myenv="cat meow" mihomo yq '.v |= envsubst' -
 ```
 ```yaml
 v: cat meow
 ```
 **收集所有替换错误**
 ```bash
-yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu)'
+mihomo yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu)'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -158,7 +158,7 @@ variable ${alsoNotThere} not set
 ```
 **在第一个替换错误处停止**
 ```bash
-yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu,ff)'
+mihomo yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu,ff)'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -166,7 +166,7 @@ Error: variable ${notThere} not set
 ```
 **禁用 `env`**
 ```bash
-yq --security-disable-env-ops --null-input 'env(MYENV)'
+mihomo yq --security-disable-env-ops --null-input 'env(MYENV)'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -174,7 +174,7 @@ Error: env operations have been disabled
 ```
 **禁用 `strenv`**
 ```bash
-yq --security-disable-env-ops --null-input 'strenv(MYENV)'
+mihomo yq --security-disable-env-ops --null-input 'strenv(MYENV)'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -182,7 +182,7 @@ Error: env operations have been disabled
 ```
 **禁用 `envsubst`**
 ```bash
-yq --security-disable-env-ops --null-input '"value: ${MYENV}" | envsubst'
+mihomo yq --security-disable-env-ops --null-input '"value: ${MYENV}" | envsubst'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -194,14 +194,14 @@ Error: env operations have been disabled
 
 **绑定一个值**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a as $foo | $foo' -
+printf '%s\n' 'a: cat' | mihomo yq '.a as $foo | $foo' -
 ```
 ```yaml
 cat
 ```
 **绑定多个值**
 ```bash
-yq '.[] as $foo | $foo' - <<'YAML'
+mihomo yq '.[] as $foo | $foo' - <<'YAML'
 - cat
 - dog
 YAML
@@ -212,7 +212,7 @@ dog
 ```
 **用变量进行查找**
 ```bash
-yq '.realnames as $names | .posts[] | {"title":.title, "author": $names[.author]}' - <<'YAML'
+mihomo yq '.realnames as $names | .posts[] | {"title":.title, "author": $names[.author]}' - <<'YAML'
 "posts":
   - "title": First post
     "author": anon
@@ -231,7 +231,7 @@ author: Person McPherson
 ```
 **交换两个值**
 ```bash
-yq '.a as $x  | .b as $y | .b = $x | .a = $y' - <<'YAML'
+mihomo yq '.a as $x  | .b as $y | .b = $x | .a = $y' - <<'YAML'
 a: a_value
 b: b_value
 YAML
@@ -242,7 +242,7 @@ b: a_value
 ```
 **多次引用同一路径**
 ```bash
-yq '.a.b ref $x | $x = "new" | $x style="double"' - <<'YAML'
+mihomo yq '.a.b ref $x | $x = "new" | $x style="double"' - <<'YAML'
 a:
   b: thing
   c: something
@@ -255,11 +255,11 @@ a:
 ```
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 求值表达式 {: #evaluate-an-expression }
-把字符串解析为 yq 表达式，并在当前上下文中求值。该操作符不同于 [eval 命令](commands.md#evaluate)。只要求值可信的表达式。对于动态字段名，请用 `.[strenv(KEY)]`。
+把字符串解析为 mihomo yq 表达式，并在当前上下文中求值。该操作符不同于 [eval 命令](commands.md#evaluate)。只要求值可信的表达式。对于动态字段名，请用 `.[strenv(KEY)]`。
 
 **求值时使用字段中存储的路径**
 ```bash
-yq 'eval(.pathExp)' - <<'YAML'
+mihomo yq 'eval(.pathExp)' - <<'YAML'
 pathExp: .a.b[] | select(.name == "cat")
 a:
   b:
@@ -272,7 +272,7 @@ name: cat
 ```
 **用环境值更新路径**
 ```bash
-pathEnv=".a.b[0].name" valueEnv="moo" yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
+pathEnv=".a.b[0].name" valueEnv="moo" mihomo yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
 a:
   b:
     - name: dog
@@ -296,7 +296,7 @@ printf '%s' 'bXkgc2VjcmV0IGNoaWxsaSByZWNpcGUgaXMuLi4u' > base64.txt
 ```
 **从指定文件的字段加载文档**
 ```bash
-printf '%s\n' 'myFile: thing.yml' | yq 'load(.myFile)' -
+printf '%s\n' 'myFile: thing.yml' | mihomo yq 'load(.myFile)' -
 ```
 ```yaml
 a: apple is included
@@ -304,7 +304,7 @@ b: cool.
 ```
 **替换一个引用**
 ```bash
-yq '.something |= load("./" + .file)' - <<'YAML'
+mihomo yq '.something |= load("./" + .file)' - <<'YAML'
 something:
   file: thing.yml
 YAML
@@ -316,7 +316,7 @@ something:
 ```
 **递归替换引用**
 ```bash
-yq '(.. | select(has("file"))) |= load("./" + .file)' - <<'YAML'
+mihomo yq '(.. | select(has("file"))) |= load("./" + .file)' - <<'YAML'
 something:
   file: thing.yml
 over:
@@ -335,7 +335,7 @@ over:
 ```
 **把内容加载为字符串**
 ```bash
-yq '.something |= load_str("./" + .file)' - <<'YAML'
+mihomo yq '.something |= load_str("./" + .file)' - <<'YAML'
 something:
   file: thing.yml
 YAML
@@ -347,7 +347,7 @@ something: |-
 ```
 **解码 Base64 文件**
 ```bash
-printf '%s\n' 'cool: things' | yq '.more_stuff = load_base64("base64.txt")' -
+printf '%s\n' 'cool: things' | mihomo yq '.more_stuff = load_base64("base64.txt")' -
 ```
 ```yaml
 cool: things
@@ -355,7 +355,7 @@ more_stuff: my secret chilli recipe is....
 ```
 **禁用 `load`**
 ```bash
-yq --security-disable-file-ops --null-input 'load("thing.yml")'
+mihomo yq --security-disable-file-ops --null-input 'load("thing.yml")'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -363,7 +363,7 @@ Error: file operations have been disabled
 ```
 **禁用 `load_str`**
 ```bash
-yq --security-disable-file-ops --null-input 'load_str("thing.yml")'
+mihomo yq --security-disable-file-ops --null-input 'load_str("thing.yml")'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -371,7 +371,7 @@ Error: file operations have been disabled
 ```
 **禁用 `load_base64`**
 ```bash
-yq --security-disable-file-ops --null-input 'load_base64("base64.txt")'
+mihomo yq --security-disable-file-ops --null-input 'load_base64("base64.txt")'
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -380,17 +380,17 @@ Error: file operations have been disabled
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 系统 {: #system }
 外部命令默认禁用。使用 `--security-enable-system-operator` 后，可执行文件会直接运行，每个节点运行一次。节点以 YAML 序列化的形式传入标准输入。标准输出会变成一个字符串，并去掉末尾的一个换行。命令失败会报错。
-第二个参数可选。传一个标量作为一个参数，或传一个由非空标量组成的数组作为多个参数。不会自动启动 shell。已启用的程序可以访问文件和环境变量，不受 yq 操作符限制的影响。
+第二个参数可选。传一个标量作为一个参数，或传一个由非空标量组成的数组作为多个参数。不会自动启动 shell。已启用的程序可以访问文件和环境变量，不受 mihomo yq 操作符限制的影响。
 
 **在 Unix 主机上运行可信可执行文件**
 这些例子要求主机 `PATH` 上有相应的可执行文件。它们分别输出 `hello` 和 `hello world`。
 ```bash
-yq -n --security-enable-system-operator 'system("echo"; "hello")'
-yq -n --security-enable-system-operator 'system("echo"; ["hello", "world"])'
+mihomo yq -n --security-enable-system-operator 'system("echo"; "hello")'
+mihomo yq -n --security-enable-system-operator 'system("echo"; ["hello", "world"])'
 ```
 **尝试以默认权限运行命令**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country = system("echo"; "test")' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country = system("echo"; "test")' -
 ```
 预期标准错误（退出状态 1）
 ```text
@@ -402,7 +402,7 @@ Error: system operations are disabled, use --security-enable-system-operator to 
 
 **读取文档索引**
 ```bash
-yq '.a | document_index' - <<'YAML'
+mihomo yq '.a | document_index' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -415,7 +415,7 @@ YAML
 ```
 **用 `di` 读取索引**
 ```bash
-yq '.a | di' - <<'YAML'
+mihomo yq '.a | di' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -428,7 +428,7 @@ YAML
 ```
 **按文档索引过滤**
 ```bash
-yq 'select(document_index == 1)' - <<'YAML'
+mihomo yq 'select(document_index == 1)' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -439,7 +439,7 @@ a: frog
 ```
 **用 `di` 过滤**
 ```bash
-yq 'select(di == 1)' - <<'YAML'
+mihomo yq 'select(di == 1)' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -450,7 +450,7 @@ a: frog
 ```
 **在每个匹配中包含文档索引**
 ```bash
-yq '.a | ({"match": ., "doc": document_index})' - <<'YAML'
+mihomo yq '.a | ({"match": ., "doc": document_index})' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -473,7 +473,7 @@ doc: 1
 a: cat
 ```
 ```bash
-yq 'filename' sample.yml
+mihomo yq 'filename' sample.yml
 ```
 ```yaml
 sample.yml
@@ -484,7 +484,7 @@ sample.yml
 a: cat
 ```
 ```bash
-yq 'file_index' sample.yml
+mihomo yq 'file_index' sample.yml
 ```
 ```yaml
 0
@@ -499,7 +499,7 @@ a: cat
 a: cat
 ```
 ```bash
-yq eval-all 'file_index' sample.yml another.yml
+mihomo yq eval-all 'file_index' sample.yml another.yml
 ```
 ```yaml
 0
@@ -511,7 +511,7 @@ yq eval-all 'file_index' sample.yml another.yml
 a: cat
 ```
 ```bash
-yq 'fi' sample.yml
+mihomo yq 'fi' sample.yml
 ```
 ```yaml
 0

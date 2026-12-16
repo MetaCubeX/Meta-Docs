@@ -12,7 +12,7 @@ Iterate with `.[]`. The condition inside `select` sees one map at a time. Each m
 passes through with all of its fields.
 
 ```bash
-yq '.[] | select(.name == "Foo")' - <<'YAML'
+mihomo yq '.[] | select(.name == "Foo")' - <<'YAML'
 - name: Foo
   numBuckets: 0
 - name: Bar
@@ -31,7 +31,7 @@ Parentheses keep the entire selection on the left of `|=`. Inside the update, `.
 the old bucket count. The result still contains the unmatched item.
 
 ```bash
-yq '(.[] | select(.name == "Foo") | .numBuckets) |= . + 1' - <<'YAML'
+mihomo yq '(.[] | select(.name == "Foo") | .numBuckets) |= . + 1' - <<'YAML'
 - name: Foo
   numBuckets: 0
 - name: Bar
@@ -54,7 +54,7 @@ non-null children. Each child retains its original path. Starting with an empty 
 values.
 
 ```bash
-yq '(
+mihomo yq '(
   .. | select(has("child1") or has("child2")) |
   (.child1, .child2) | select(. != null)
 ) as $child ireduce ({}; setpath($child | path; $child))' - <<'YAML'
@@ -82,7 +82,7 @@ Use `with` to set the context to each array item. Both `.name` and `.type` now r
 to fields on that item. Add more updates inside the block with a pipe.
 
 ```bash
-yq 'with(.myArray[]; .name = .name + " - " + .type)' - <<'YAML'
+mihomo yq 'with(.myArray[]; .name = .name + " - " + .type)' - <<'YAML'
 myArray:
   - name: Foo
     type: cat
@@ -105,7 +105,7 @@ Sort the array relative to its current value so the enclosing map survives. Pipe
 `sort_by(.numBuckets)` through `reverse` for descending order.
 
 ```bash
-yq '.myArray |= sort_by(.numBuckets)' - <<'YAML'
+mihomo yq '.myArray |= sort_by(.numBuckets)' - <<'YAML'
 myArray:
   - name: Foo
     numBuckets: 1
@@ -128,7 +128,7 @@ Collect the names from matching entries, flatten the mixture of lists and scalar
 names, sort, then discard duplicates.
 
 ```bash
-yq '[.[] | select(.type == "foo") | .names] | flatten | sort | unique' - <<'YAML'
+mihomo yq '[.[] | select(.type == "foo") | .names] | flatten | sort | unique' - <<'YAML'
 - type: foo
   names:
     - Fred
@@ -156,7 +156,7 @@ before joining array elements with spaces. The result shows Bash assignment synt
 The keys are copied verbatim, so review them before using this output in a script.
 
 ```bash
-yq '.[] | (
+mihomo yq '.[] | (
   (select(kind == "scalar") | key + "=" + (. | @sh)),
   (select(kind == "seq") | key + "=(" + (map(@sh) | join(" ")) + ")")
 )' - <<'YAML'
@@ -183,7 +183,7 @@ and arrays of non-empty strings. For a general flattened representation, use
 [shell variables](formats.md#shell-variables).
 
 ```bash
-yq '.. | (
+mihomo yq '.. | (
   (select(kind == "scalar" and (parent | kind) != "seq") |
     (path | join("_")) + "=" + (. | @sh)),
   (select(kind == "seq") |

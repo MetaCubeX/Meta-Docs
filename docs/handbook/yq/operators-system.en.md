@@ -21,12 +21,12 @@ To substitute variables in all string values of a document, apply a relative
 update to the matching nodes.
 
 ```bash
-yq '(.. | select(tag == "!!str")) |= envsubst(nu,ne)' config.yml
+mihomo yq '(.. | select(tag == "!!str")) |= envsubst(nu,ne)' config.yml
 ```
 
 **Read a string**
 ```bash
-myenv="cat meow" yq --null-input '.a = env(myenv)'
+myenv="cat meow" mihomo yq --null-input '.a = env(myenv)'
 ```
 
 ```yaml
@@ -35,7 +35,7 @@ a: cat meow
 
 **Read a boolean**
 ```bash
-myenv="true" yq --null-input '.a = env(myenv)'
+myenv="true" mihomo yq --null-input '.a = env(myenv)'
 ```
 
 ```yaml
@@ -44,7 +44,7 @@ a: true
 
 **Read a number**
 ```bash
-myenv="12" yq --null-input '.a = env(myenv)'
+myenv="12" mihomo yq --null-input '.a = env(myenv)'
 ```
 
 ```yaml
@@ -53,7 +53,7 @@ a: 12
 
 **Read a YAML map**
 ```bash
-myenv="{b: fish}" yq --null-input '.a = env(myenv)'
+myenv="{b: fish}" mihomo yq --null-input '.a = env(myenv)'
 ```
 
 ```yaml
@@ -62,7 +62,7 @@ a: {b: fish}
 
 **Keep boolean text as a string**
 ```bash
-myenv="true" yq --null-input '.a = strenv(myenv)'
+myenv="true" mihomo yq --null-input '.a = strenv(myenv)'
 ```
 
 ```yaml
@@ -71,7 +71,7 @@ a: "true"
 
 **Keep numeric text as a string**
 ```bash
-myenv="12" yq --null-input '.a = strenv(myenv)'
+myenv="12" mihomo yq --null-input '.a = strenv(myenv)'
 ```
 
 ```yaml
@@ -80,7 +80,7 @@ a: "12"
 
 **Update a trusted path from the environment**
 ```bash
-pathEnv=".a.b[0].name" valueEnv="moo" yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
+pathEnv=".a.b[0].name" valueEnv="moo" mihomo yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
 a:
   b:
     - name: dog
@@ -97,7 +97,7 @@ a:
 
 **Read a field by name**
 ```bash
-myenv="cat" yq '.[env(myenv)]' - <<'YAML'
+myenv="cat" mihomo yq '.[env(myenv)]' - <<'YAML'
 cat: meow
 dog: woof
 YAML
@@ -109,7 +109,7 @@ meow
 
 **Expand a variable in text**
 ```bash
-myenv="cat" yq --null-input '"the ${myenv} meows" | envsubst'
+myenv="cat" mihomo yq --null-input '"the ${myenv} meows" | envsubst'
 ```
 
 ```yaml
@@ -118,7 +118,7 @@ the cat meows
 
 **Expand an unset variable**
 ```bash
-yq --null-input '"the ${myenvnonexisting} meows" | envsubst'
+mihomo yq --null-input '"the ${myenvnonexisting} meows" | envsubst'
 ```
 
 ```yaml
@@ -127,7 +127,7 @@ the  meows
 
 **Reject an unset variable with `nu`**
 ```bash
-yq --null-input '"the ${myenvnonexisting} meows" | envsubst(nu)'
+mihomo yq --null-input '"the ${myenvnonexisting} meows" | envsubst(nu)'
 ```
 
 Expected standard error (exit status 1)
@@ -138,7 +138,7 @@ Error: variable ${myenvnonexisting} not set
 
 **Allow an unset variable with `ne`**
 ```bash
-yq --null-input '"the ${myenvnonexisting} meows" | envsubst(ne)'
+mihomo yq --null-input '"the ${myenvnonexisting} meows" | envsubst(ne)'
 ```
 
 ```yaml
@@ -147,7 +147,7 @@ the  meows
 
 **Reject an empty string with `ne`**
 ```bash
-myenv="" yq --null-input '"the ${myenv} meows" | envsubst(ne)'
+myenv="" mihomo yq --null-input '"the ${myenv} meows" | envsubst(ne)'
 ```
 
 Expected standard error (exit status 1)
@@ -158,7 +158,7 @@ Error: variable ${myenv} set but empty
 
 **Supply a default for an unset variable**
 ```bash
-yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst'
+mihomo yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst'
 ```
 
 ```yaml
@@ -167,7 +167,7 @@ the dog meows
 
 **Use a default with `nu`**
 ```bash
-yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst(nu)'
+mihomo yq --null-input '"the ${myenvnonexisting-dog} meows" | envsubst(nu)'
 ```
 
 ```yaml
@@ -176,7 +176,7 @@ the dog meows
 
 **Apply `ne` to a set but empty variable**
 ```bash
-myEmptyEnv="" yq --null-input '"the ${myEmptyEnv-dog} meows" | envsubst(ne)'
+myEmptyEnv="" mihomo yq --null-input '"the ${myEmptyEnv-dog} meows" | envsubst(ne)'
 ```
 
 Expected standard error (exit status 1)
@@ -187,7 +187,7 @@ Error: variable ${myEmptyEnv} set but empty
 
 **Substitute inside a document**
 ```bash
-printf '%s\n' 'v: ${myenv}' | myenv="cat meow" yq '.v |= envsubst' -
+printf '%s\n' 'v: ${myenv}' | myenv="cat meow" mihomo yq '.v |= envsubst' -
 ```
 
 ```yaml
@@ -196,7 +196,7 @@ v: cat meow
 
 **Collect all substitution errors**
 ```bash
-yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu)'
+mihomo yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu)'
 ```
 
 Expected standard error (exit status 1)
@@ -208,7 +208,7 @@ variable ${alsoNotThere} not set
 
 **Stop at the first substitution error**
 ```bash
-yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu,ff)'
+mihomo yq --null-input '"the ${notThere} ${alsoNotThere}" | envsubst(nu,ff)'
 ```
 
 Expected standard error (exit status 1)
@@ -219,7 +219,7 @@ Error: variable ${notThere} not set
 
 **Disable `env`**
 ```bash
-yq --security-disable-env-ops --null-input 'env(MYENV)'
+mihomo yq --security-disable-env-ops --null-input 'env(MYENV)'
 ```
 
 Expected standard error (exit status 1)
@@ -230,7 +230,7 @@ Error: env operations have been disabled
 
 **Disable `strenv`**
 ```bash
-yq --security-disable-env-ops --null-input 'strenv(MYENV)'
+mihomo yq --security-disable-env-ops --null-input 'strenv(MYENV)'
 ```
 
 Expected standard error (exit status 1)
@@ -241,7 +241,7 @@ Error: env operations have been disabled
 
 **Disable `envsubst`**
 ```bash
-yq --security-disable-env-ops --null-input '"value: ${MYENV}" | envsubst'
+mihomo yq --security-disable-env-ops --null-input '"value: ${MYENV}" | envsubst'
 ```
 
 Expected standard error (exit status 1)
@@ -260,7 +260,7 @@ quotes keep `$name` intact.
 
 **Bind one value**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a as $foo | $foo' -
+printf '%s\n' 'a: cat' | mihomo yq '.a as $foo | $foo' -
 ```
 
 ```yaml
@@ -269,7 +269,7 @@ cat
 
 **Bind multiple values**
 ```bash
-yq '.[] as $foo | $foo' - <<'YAML'
+mihomo yq '.[] as $foo | $foo' - <<'YAML'
 - cat
 - dog
 YAML
@@ -282,7 +282,7 @@ dog
 
 **Use a variable for lookups**
 ```bash
-yq '.realnames as $names | .posts[] | {"title":.title, "author": $names[.author]}' - <<'YAML'
+mihomo yq '.realnames as $names | .posts[] | {"title":.title, "author": $names[.author]}' - <<'YAML'
 "posts":
   - "title": First post
     "author": anon
@@ -303,7 +303,7 @@ author: Person McPherson
 
 **Swap two values**
 ```bash
-yq '.a as $x  | .b as $y | .b = $x | .a = $y' - <<'YAML'
+mihomo yq '.a as $x  | .b as $y | .b = $x | .a = $y' - <<'YAML'
 a: a_value
 b: b_value
 YAML
@@ -316,7 +316,7 @@ b: a_value
 
 **Refer to the same path several times**
 ```bash
-yq '.a.b ref $x | $x = "new" | $x style="double"' - <<'YAML'
+mihomo yq '.a.b ref $x | $x = "new" | $x style="double"' - <<'YAML'
 a:
   b: thing
   c: something
@@ -333,13 +333,13 @@ a:
 
 ### Evaluate an expression {: #evaluate-an-expression }
 
-Parse a string as a yq expression and evaluate it in the current context. This
+Parse a string as a mihomo yq expression and evaluate it in the current context. This
 operator is distinct from the [eval command](commands.md#evaluate). Only evaluate trusted
 expressions. For a dynamic field name use `.[strenv(KEY)]`.
 
 **Evaluate a path stored in a field**
 ```bash
-yq 'eval(.pathExp)' - <<'YAML'
+mihomo yq 'eval(.pathExp)' - <<'YAML'
 pathExp: .a.b[] | select(.name == "cat")
 a:
   b:
@@ -354,7 +354,7 @@ name: cat
 
 **Update a path from the environment**
 ```bash
-pathEnv=".a.b[0].name" valueEnv="moo" yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
+pathEnv=".a.b[0].name" valueEnv="moo" mihomo yq 'eval(strenv(pathEnv)) = strenv(valueEnv)' - <<'YAML'
 a:
   b:
     - name: dog
@@ -389,7 +389,7 @@ printf '%s' 'bXkgc2VjcmV0IGNoaWxsaSByZWNpcGUgaXMuLi4u' > base64.txt
 
 **Load a document from a field naming a file**
 ```bash
-printf '%s\n' 'myFile: thing.yml' | yq 'load(.myFile)' -
+printf '%s\n' 'myFile: thing.yml' | mihomo yq 'load(.myFile)' -
 ```
 
 ```yaml
@@ -399,7 +399,7 @@ b: cool.
 
 **Replace one reference**
 ```bash
-yq '.something |= load("./" + .file)' - <<'YAML'
+mihomo yq '.something |= load("./" + .file)' - <<'YAML'
 something:
   file: thing.yml
 YAML
@@ -413,7 +413,7 @@ something:
 
 **Replace references recursively**
 ```bash
-yq '(.. | select(has("file"))) |= load("./" + .file)' - <<'YAML'
+mihomo yq '(.. | select(has("file"))) |= load("./" + .file)' - <<'YAML'
 something:
   file: thing.yml
 over:
@@ -434,7 +434,7 @@ over:
 
 **Load the contents as a string**
 ```bash
-yq '.something |= load_str("./" + .file)' - <<'YAML'
+mihomo yq '.something |= load_str("./" + .file)' - <<'YAML'
 something:
   file: thing.yml
 YAML
@@ -448,7 +448,7 @@ something: |-
 
 **Decode a Base64 file**
 ```bash
-printf '%s\n' 'cool: things' | yq '.more_stuff = load_base64("base64.txt")' -
+printf '%s\n' 'cool: things' | mihomo yq '.more_stuff = load_base64("base64.txt")' -
 ```
 
 ```yaml
@@ -458,7 +458,7 @@ more_stuff: my secret chilli recipe is....
 
 **Disable `load`**
 ```bash
-yq --security-disable-file-ops --null-input 'load("thing.yml")'
+mihomo yq --security-disable-file-ops --null-input 'load("thing.yml")'
 ```
 
 Expected standard error (exit status 1)
@@ -469,7 +469,7 @@ Error: file operations have been disabled
 
 **Disable `load_str`**
 ```bash
-yq --security-disable-file-ops --null-input 'load_str("thing.yml")'
+mihomo yq --security-disable-file-ops --null-input 'load_str("thing.yml")'
 ```
 
 Expected standard error (exit status 1)
@@ -480,7 +480,7 @@ Error: file operations have been disabled
 
 **Disable `load_base64`**
 ```bash
-yq --security-disable-file-ops --null-input 'load_base64("base64.txt")'
+mihomo yq --security-disable-file-ops --null-input 'load_base64("base64.txt")'
 ```
 
 Expected standard error (exit status 1)
@@ -501,7 +501,7 @@ failed command raises an error.
 The second argument is optional. Pass a scalar for one argument or an array
 of non-null scalars for several arguments. No shell is started automatically.
 An enabled program can access files and environment variables independently
-of the restrictions on yq operators.
+of the restrictions on mihomo yq operators.
 
 **Run a trusted executable on a Unix host**
 
@@ -509,13 +509,13 @@ These examples require the named executables on the host’s `PATH`. They print
 `hello` and `hello world` respectively.
 
 ```bash
-yq -n --security-enable-system-operator 'system("echo"; "hello")'
-yq -n --security-enable-system-operator 'system("echo"; ["hello", "world"])'
+mihomo yq -n --security-enable-system-operator 'system("echo"; "hello")'
+mihomo yq -n --security-enable-system-operator 'system("echo"; ["hello", "world"])'
 ```
 
 **Try running a command with the default permissions**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country = system("echo"; "test")' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country = system("echo"; "test")' -
 ```
 
 Expected standard error (exit status 1)
@@ -534,7 +534,7 @@ update a single document while keeping the others, use
 
 **Read the document index**
 ```bash
-yq '.a | document_index' - <<'YAML'
+mihomo yq '.a | document_index' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -549,7 +549,7 @@ YAML
 
 **Read the index with `di`**
 ```bash
-yq '.a | di' - <<'YAML'
+mihomo yq '.a | di' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -564,7 +564,7 @@ YAML
 
 **Filter by document index**
 ```bash
-yq 'select(document_index == 1)' - <<'YAML'
+mihomo yq 'select(document_index == 1)' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -577,7 +577,7 @@ a: frog
 
 **Filter with `di`**
 ```bash
-yq 'select(di == 1)' - <<'YAML'
+mihomo yq 'select(di == 1)' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -590,7 +590,7 @@ a: frog
 
 **Include the document index with each match**
 ```bash
-yq '.a | ({"match": ., "doc": document_index})' - <<'YAML'
+mihomo yq '.a | ({"match": ., "doc": document_index})' - <<'YAML'
 a: cat
 ---
 a: frog
@@ -622,7 +622,7 @@ a: cat
 ```
 
 ```bash
-yq 'filename' sample.yml
+mihomo yq 'filename' sample.yml
 ```
 
 ```yaml
@@ -638,7 +638,7 @@ a: cat
 ```
 
 ```bash
-yq 'file_index' sample.yml
+mihomo yq 'file_index' sample.yml
 ```
 
 ```yaml
@@ -660,7 +660,7 @@ a: cat
 ```
 
 ```bash
-yq eval-all 'file_index' sample.yml another.yml
+mihomo yq eval-all 'file_index' sample.yml another.yml
 ```
 
 ```yaml
@@ -677,7 +677,7 @@ a: cat
 ```
 
 ```bash
-yq 'fi' sample.yml
+mihomo yq 'fi' sample.yml
 ```
 
 ```yaml

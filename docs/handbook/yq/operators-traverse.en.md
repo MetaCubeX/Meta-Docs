@@ -11,7 +11,7 @@ precedence.
 
 **Read a nested map**
 ```bash
-yq '.a' - <<'YAML'
+mihomo yq '.a' - <<'YAML'
 a:
   b: apple
 YAML
@@ -23,7 +23,7 @@ b: apple
 
 **Iterate over children**
 ```bash
-yq '.[]' - <<'YAML'
+mihomo yq '.[]' - <<'YAML'
 - b: apple
 - c: banana
 YAML
@@ -36,14 +36,14 @@ c: banana
 
 **Use optional iteration**
 ```bash
-printf '%s\n' 'cat' | yq '.[]?' -
+printf '%s\n' 'cat' | mihomo yq '.[]?' -
 ```
 
 No output.
 
 **Read a key with punctuation**
 ```bash
-printf '%s\n' '"{}": frog' | yq '.["{}"]' -
+printf '%s\n' '"{}": frog' | mihomo yq '.["{}"]' -
 ```
 
 ```yaml
@@ -52,7 +52,7 @@ frog
 
 **Read nested keys with punctuation**
 ```bash
-yq '.a["key.withdots"]["another.key"]' - <<'YAML'
+mihomo yq '.a["key.withdots"]["another.key"]' - <<'YAML'
 a:
   "key.withdots":
     "another.key": apple
@@ -65,7 +65,7 @@ apple
 
 **Read a key with spaces**
 ```bash
-printf '%s\n' '"red rabbit": frog' | yq '.["red rabbit"]' -
+printf '%s\n' '"red rabbit": frog' | mihomo yq '.["red rabbit"]' -
 ```
 
 ```yaml
@@ -74,7 +74,7 @@ frog
 
 **Compute a key**
 ```bash
-yq '.[.b]' - <<'YAML'
+mihomo yq '.[.b]' - <<'YAML'
 b: apple
 apple: crispy yum
 banana: soft yum
@@ -87,7 +87,7 @@ crispy yum
 
 **Read a missing path**
 ```bash
-printf '%s\n' 'c: banana' | yq '.a.b' -
+printf '%s\n' 'c: banana' | mihomo yq '.a.b' -
 ```
 
 ```yaml
@@ -96,7 +96,7 @@ null
 
 **Use an optional identifier**
 ```bash
-yq '.a?' - <<'YAML'
+mihomo yq '.a?' - <<'YAML'
 - 1
 - 2
 - 3
@@ -107,7 +107,7 @@ No output.
 
 **Match keys with wildcards**
 ```bash
-yq '.a."*a*"' - <<'YAML'
+mihomo yq '.a."*a*"' - <<'YAML'
 a:
   cat: apple
   mad: things
@@ -121,7 +121,7 @@ things
 
 **Read the alias itself**
 ```bash
-yq '.b' - <<'YAML'
+mihomo yq '.b' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -134,7 +134,7 @@ YAML
 
 **Iterate through an alias**
 ```bash
-yq '.b[]' - <<'YAML'
+mihomo yq '.b[]' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -147,7 +147,7 @@ frog
 
 **Read a field through an alias**
 ```bash
-yq '.b.c' - <<'YAML'
+mihomo yq '.b.c' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -160,7 +160,7 @@ frog
 
 **Index an array**
 ```bash
-yq '.[0]' - <<'YAML'
+mihomo yq '.[0]' - <<'YAML'
 - 1
 - 2
 - 3
@@ -173,7 +173,7 @@ YAML
 
 **Index nested arrays**
 ```bash
-printf '%s\n' '[[], [cat]]' | yq '.[1][0]' -
+printf '%s\n' '[[], [cat]]' | mihomo yq '.[1][0]' -
 ```
 
 ```yaml
@@ -182,7 +182,7 @@ cat
 
 **Read a numeric map key**
 ```bash
-printf '%s\n' '2: cat' | yq '.[2]' -
+printf '%s\n' '2: cat' | mihomo yq '.[2]' -
 ```
 
 ```yaml
@@ -191,7 +191,7 @@ cat
 
 **Read a missing numeric key**
 ```bash
-printf '%s\n' 'a: b' | yq '.[0]' -
+printf '%s\n' 'a: b' | mihomo yq '.[0]' -
 ```
 
 ```yaml
@@ -200,7 +200,7 @@ null
 
 **Read an inherited field**
 ```bash
-yq '.foobar.a' - <<'YAML'
+mihomo yq '.foobar.a' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -228,7 +228,7 @@ foo_a
 
 **Read a local override**
 ```bash
-yq '.foobar.thing' - <<'YAML'
+mihomo yq '.foobar.thing' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -256,7 +256,7 @@ foobar_thing
 
 **Read multiple indices**
 ```bash
-yq '.a[0, 2]' - <<'YAML'
+mihomo yq '.a[0, 2]' - <<'YAML'
 a:
   - a
   - b
@@ -271,7 +271,7 @@ c
 
 **Read an override in legacy mode**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobar.c' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobar.c' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -299,7 +299,7 @@ foo_c
 
 **Read a merge list in legacy mode**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobarList.thing' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobarList.thing' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -327,7 +327,7 @@ bar_thing
 
 **Iterate over a merged map in legacy mode**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobar[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobar[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -357,7 +357,7 @@ foobar_thing
 
 **Iterate over a merge list in legacy mode**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.foobarList[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.foobarList[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -388,7 +388,7 @@ foobarList_c
 
 **Read an override with corrected precedence**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobar.c' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobar.c' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -416,7 +416,7 @@ foobar_c
 
 **Read a merge list with corrected precedence**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobarList.thing' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobarList.thing' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -444,7 +444,7 @@ foo_thing
 
 **Iterate over a merged map with corrected precedence**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobar[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobar[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -474,7 +474,7 @@ foobar_c
 
 **Iterate over a merge list with corrected precedence**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.foobarList[]' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.foobarList[]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -513,7 +513,7 @@ expand merge keys. Use `explode(.)` first if you need to visit the inherited val
 
 **Visit nested values**
 ```bash
-printf '%s\n' 'a: frog' | yq '..' -
+printf '%s\n' 'a: frog' | mihomo yq '..' -
 ```
 
 ```yaml
@@ -523,7 +523,7 @@ frog
 
 **Find nodes by key**
 ```bash
-yq '[.. | select(has("name"))]' - <<'YAML'
+mihomo yq '[.. | select(has("name"))]' - <<'YAML'
 a:
   name: frog
   b:
@@ -543,7 +543,7 @@ YAML
 
 **Find nodes by value**
 ```bash
-yq '.. | select(. == "frog")' - <<'YAML'
+mihomo yq '.. | select(. == "frog")' - <<'YAML'
 a:
   nameA: frog
   b:
@@ -559,7 +559,7 @@ frog
 
 **Visit both keys and values**
 ```bash
-printf '%s\n' 'a: frog' | yq '...' -
+printf '%s\n' 'a: frog' | mihomo yq '...' -
 ```
 
 ```yaml
@@ -570,7 +570,7 @@ frog
 
 **Visit aliases without expanding them**
 ```bash
-yq '[..]' - <<'YAML'
+mihomo yq '[..]' - <<'YAML'
 a: &cat
   c: frog
 b: *cat
@@ -589,7 +589,7 @@ YAML
 
 **Walk a map containing merge keys**
 ```bash
-yq '.foobar | [..]' - <<'YAML'
+mihomo yq '.foobar | [..]' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -630,7 +630,7 @@ nodes while walking with `...`.
 
 **List map keys**
 ```bash
-yq 'keys' - <<'YAML'
+mihomo yq 'keys' - <<'YAML'
 dog: woof
 cat: meow
 YAML
@@ -643,7 +643,7 @@ YAML
 
 **List array indices**
 ```bash
-yq 'keys' - <<'YAML'
+mihomo yq 'keys' - <<'YAML'
 - apple
 - banana
 YAML
@@ -656,7 +656,7 @@ YAML
 
 **Read an array index**
 ```bash
-yq '.[1] | key' - <<'YAML'
+mihomo yq '.[1] | key' - <<'YAML'
 - 1
 - 2
 - 3
@@ -669,7 +669,7 @@ YAML
 
 **Read a map key**
 ```bash
-printf '%s\n' 'a: thing' | yq '.a | key' -
+printf '%s\n' 'a: thing' | mihomo yq '.a | key' -
 ```
 
 ```yaml
@@ -678,14 +678,14 @@ a
 
 **Look for a key at the root**
 ```bash
-printf '%s\n' '{}' | yq 'key' -
+printf '%s\n' '{}' | mihomo yq 'key' -
 ```
 
 No output.
 
 **Rename a map key**
 ```bash
-yq '(.a.x | key) = "meow"' - <<'YAML'
+mihomo yq '(.a.x | key) = "meow"' - <<'YAML'
 a:
   x: 3
   y: 4
@@ -700,7 +700,7 @@ a:
 
 **Read a key’s comment**
 ```bash
-yq '.a.x | key | headComment' - <<'YAML'
+mihomo yq '.a.x | key | headComment' - <<'YAML'
 a:
   # comment on key
   x: 3
@@ -714,7 +714,7 @@ comment on key
 
 **Identify key nodes**
 ```bash
-yq '[... | { "p": path | join("."), "isKey": is_key, "tag": tag }]' - <<'YAML'
+mihomo yq '[... | { "p": path | join("."), "isKey": is_key, "tag": tag }]' - <<'YAML'
 a:
   b:
     - cat
@@ -759,7 +759,7 @@ Keep paths as arrays if a key can contain a dot.
 
 **Read a map path**
 ```bash
-yq '.a.b | path' - <<'YAML'
+mihomo yq '.a.b | path' - <<'YAML'
 a:
   b: cat
 YAML
@@ -772,7 +772,7 @@ YAML
 
 **Read the last key**
 ```bash
-yq '.a.b | path | .[-1]' - <<'YAML'
+mihomo yq '.a.b | path | .[-1]' - <<'YAML'
 a:
   b: cat
 YAML
@@ -784,7 +784,7 @@ b
 
 **Read an array path**
 ```bash
-yq '.a.[] | select(. == "dog") | path' - <<'YAML'
+mihomo yq '.a.[] | select(. == "dog") | path' - <<'YAML'
 a:
   - cat
   - dog
@@ -798,7 +798,7 @@ YAML
 
 **Read the last index**
 ```bash
-yq '.a.[] | select(. == "dog") | path | .[-1]' - <<'YAML'
+mihomo yq '.a.[] | select(. == "dog") | path | .[-1]' - <<'YAML'
 a:
   - cat
   - dog
@@ -811,7 +811,7 @@ YAML
 
 **Return paths with values**
 ```bash
-yq '.a[] | select(. == "*og") | [{"path":path, "value":.}]' - <<'YAML'
+mihomo yq '.a[] | select(. == "*og") | [{"path":path, "value":.}]' - <<'YAML'
 a:
   - cat
   - dog
@@ -832,7 +832,7 @@ YAML
 
 **Set a path**
 ```bash
-yq 'setpath(["a", "b"]; "things")' - <<'YAML'
+mihomo yq 'setpath(["a", "b"]; "things")' - <<'YAML'
 a:
   b: cat
 YAML
@@ -845,7 +845,7 @@ a:
 
 **Build a map from a path**
 ```bash
-yq --null-input 'setpath(["a", "b"]; "things")'
+mihomo yq --null-input 'setpath(["a", "b"]; "things")'
 ```
 
 ```yaml
@@ -855,7 +855,7 @@ a:
 
 **Keep only selected paths**
 ```bash
-yq '(.parentB.child2, .parentC.child1) as $i
+mihomo yq '(.parentB.child2, .parentC.child1) as $i
   ireduce({}; setpath($i | path; $i))' - <<'YAML'
 
 parentA: bob
@@ -877,7 +877,7 @@ parentC:
 
 **Set an array element**
 ```bash
-yq 'setpath(["a", 0]; "things")' - <<'YAML'
+mihomo yq 'setpath(["a", 0]; "things")' - <<'YAML'
 a:
   - cat
   - frog
@@ -892,7 +892,7 @@ a:
 
 **Create an array from a path**
 ```bash
-yq --null-input 'setpath(["a", 0]; "things")'
+mihomo yq --null-input 'setpath(["a", 0]; "things")'
 ```
 
 ```yaml
@@ -902,7 +902,7 @@ a:
 
 **Delete map paths**
 ```bash
-yq 'delpaths([["a", "c"], ["a", "d"]])' - <<'YAML'
+mihomo yq 'delpaths([["a", "c"], ["a", "d"]])' - <<'YAML'
 a:
   b: cat
   c: dog
@@ -917,7 +917,7 @@ a:
 
 **Delete an array path**
 ```bash
-yq 'delpaths([["a", 0]])' - <<'YAML'
+mihomo yq 'delpaths([["a", 0]])' - <<'YAML'
 a:
   - cat
   - frog
@@ -931,7 +931,7 @@ a:
 
 **Pass an invalid list of paths**
 ```bash
-yq 'delpaths(["a", 0])' - <<'YAML'
+mihomo yq 'delpaths(["a", 0])' - <<'YAML'
 a:
   - cat
   - frog
@@ -954,7 +954,7 @@ the root. A parent lookup at the root has no results.
 
 **Move up one level**
 ```bash
-yq '.a.nested | parent' - <<'YAML'
+mihomo yq '.a.nested | parent' - <<'YAML'
 a:
   nested: cat
 YAML
@@ -966,7 +966,7 @@ nested: cat
 
 **Find parents of matching nodes**
 ```bash
-yq '.. | select(. == "banana") | parent' - <<'YAML'
+mihomo yq '.. | select(. == "banana") | parent' - <<'YAML'
 a:
   fruit: apple
   name: bob
@@ -983,7 +983,7 @@ name: sam
 
 **Read a sibling through the parent**
 ```bash
-yq '.. | select(. == "banana") | parent.name' - <<'YAML'
+mihomo yq '.. | select(. == "banana") | parent.name' - <<'YAML'
 a:
   fruit: apple
   name: bob
@@ -999,7 +999,7 @@ sam
 
 **List ancestors**
 ```bash
-yq '.a.b.c | parents' - <<'YAML'
+mihomo yq '.a.b.c | parents' - <<'YAML'
 a:
   b:
     c: cat
@@ -1017,7 +1017,7 @@ YAML
 
 **Select the root by negative index**
 ```bash
-yq '.a.b.c | parent(-1)' - <<'YAML'
+mihomo yq '.a.b.c | parent(-1)' - <<'YAML'
 a:
   b:
     c: cat
@@ -1032,7 +1032,7 @@ a:
 
 **Select the root directly**
 ```bash
-yq '.a.b.c | root' - <<'YAML'
+mihomo yq '.a.b.c | root' - <<'YAML'
 a:
   b:
     c: cat
@@ -1047,7 +1047,7 @@ a:
 
 **Move up two levels**
 ```bash
-yq '.a.b.c | parent(2)' - <<'YAML'
+mihomo yq '.a.b.c | parent(2)' - <<'YAML'
 a:
   b:
     c: cat
@@ -1061,7 +1061,7 @@ b:
 
 **Move up three levels**
 ```bash
-yq '.a.b.c | parent(3)' - <<'YAML'
+mihomo yq '.a.b.c | parent(3)' - <<'YAML'
 a:
   b:
     c: cat
@@ -1076,7 +1076,7 @@ a:
 
 **Index ancestors from the root**
 ```bash
-yq '.a.b.c | parent(-2)' - <<'YAML'
+mihomo yq '.a.b.c | parent(-2)' - <<'YAML'
 a:
   b:
     c: cat
@@ -1090,7 +1090,7 @@ b:
 
 **Request a parent at the root**
 ```bash
-printf '%s\n' '{}' | yq 'parent' -
+printf '%s\n' '{}' | mihomo yq 'parent' -
 ```
 
 No output.
@@ -1105,7 +1105,7 @@ points.
 
 **Slice an array**
 ```bash
-yq '.[1:3]' - <<'YAML'
+mihomo yq '.[1:3]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -1120,7 +1120,7 @@ YAML
 
 **Omit the start**
 ```bash
-yq '.[:2]' - <<'YAML'
+mihomo yq '.[:2]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -1135,7 +1135,7 @@ YAML
 
 **Omit the end**
 ```bash
-yq '.[2:]' - <<'YAML'
+mihomo yq '.[2:]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -1150,7 +1150,7 @@ YAML
 
 **Count back from the end**
 ```bash
-yq '.[1:-1]' - <<'YAML'
+mihomo yq '.[1:-1]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -1165,7 +1165,7 @@ YAML
 
 **Insert into the middle of an array**
 ```bash
-yq '(.[] | select(. == "dog") | key + 1) as $pos | .[0:($pos)] + ["rabbit"] + .[$pos:]' - <<'YAML'
+mihomo yq '(.[] | select(. == "dog") | key + 1) as $pos | .[0:($pos)] + ["rabbit"] + .[$pos:]' - <<'YAML'
 - cat
 - dog
 - frog
@@ -1183,7 +1183,7 @@ YAML
 
 **Slice a string**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[0:5]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[0:5]' -
 ```
 
 ```yaml
@@ -1192,7 +1192,7 @@ Austr
 
 **Take the end of a string**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[5:]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[5:]' -
 ```
 
 ```yaml
@@ -1201,7 +1201,7 @@ alia
 
 **Take the start of a string**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[:5]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[:5]' -
 ```
 
 ```yaml
@@ -1210,7 +1210,7 @@ Austr
 
 **Count back from the end of a string**
 ```bash
-printf '%s\n' 'country: Australia' | yq '.country[-5:]' -
+printf '%s\n' 'country: Australia' | mihomo yq '.country[-5:]' -
 ```
 
 ```yaml
@@ -1219,7 +1219,7 @@ ralia
 
 **Slice Unicode text**
 ```bash
-printf '%s\n' 'greeting: héllo' | yq '.greeting[1:3]' -
+printf '%s\n' 'greeting: héllo' | mihomo yq '.greeting[1:3]' -
 ```
 
 ```yaml
@@ -1236,7 +1236,7 @@ characters.
 
 **Measure a string**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a | length' -
+printf '%s\n' 'a: cat' | mihomo yq '.a | length' -
 ```
 
 ```yaml
@@ -1245,7 +1245,7 @@ printf '%s\n' 'a: cat' | yq '.a | length' -
 
 **Measure null**
 ```bash
-printf '%s\n' 'a: null' | yq '.a | length' -
+printf '%s\n' 'a: null' | mihomo yq '.a | length' -
 ```
 
 ```yaml
@@ -1254,7 +1254,7 @@ printf '%s\n' 'a: null' | yq '.a | length' -
 
 **Count map entries**
 ```bash
-yq 'length' - <<'YAML'
+mihomo yq 'length' - <<'YAML'
 a: cat
 c: dog
 YAML
@@ -1266,7 +1266,7 @@ YAML
 
 **Count array elements**
 ```bash
-yq 'length' - <<'YAML'
+mihomo yq 'length' - <<'YAML'
 - 2
 - 4
 - 6
@@ -1287,7 +1287,7 @@ YAML tag does not change that structure. Use [tag](operators-advanced.md#tag) fo
 
 **Inspect the structure of each node**
 ```bash
-yq '.. | kind' - <<'YAML'
+mihomo yq '.. | kind' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -1311,7 +1311,7 @@ scalar
 
 **Inspect nodes with custom tags**
 ```bash
-yq '.. | kind' - <<'YAML'
+mihomo yq '.. | kind' - <<'YAML'
 a: !!thing cat
 b: !!foo {}
 c: !!bar []
@@ -1327,7 +1327,7 @@ seq
 
 **Comment only on scalars**
 ```bash
-yq '(.. | select(kind == "scalar")) line_comment = "this is a scalar"' - <<'YAML'
+mihomo yq '(.. | select(kind == "scalar")) line_comment = "this is a scalar"' - <<'YAML'
 a:
   b: 5
   c: 3.2
@@ -1357,7 +1357,7 @@ constructed node without a recorded line reports zero.
 
 **Find a value’s line**
 ```bash
-yq '.b | line' - <<'YAML'
+mihomo yq '.b | line' - <<'YAML'
 a: cat
 b:
   c: cat
@@ -1370,7 +1370,7 @@ YAML
 
 **Find a key’s line**
 ```bash
-yq '.b | key | line' - <<'YAML'
+mihomo yq '.b | key | line' - <<'YAML'
 a: cat
 b:
   c: cat
@@ -1383,7 +1383,7 @@ YAML
 
 **Read the first line**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a | line' -
+printf '%s\n' 'a: cat' | mihomo yq '.a | line' -
 ```
 
 ```yaml
@@ -1392,7 +1392,7 @@ printf '%s\n' 'a: cat' | yq '.a | line' -
 
 **Inspect a generated node**
 ```bash
-yq --null-input '{"a": "new entry"} | line'
+mihomo yq --null-input '{"a": "new entry"} | line'
 ```
 
 ```yaml
@@ -1408,7 +1408,7 @@ A missing position is reported as zero.
 
 **Find a value’s column**
 ```bash
-yq '.b | column' - <<'YAML'
+mihomo yq '.b | column' - <<'YAML'
 a: cat
 b: bob
 YAML
@@ -1420,7 +1420,7 @@ YAML
 
 **Find a key’s column**
 ```bash
-yq '.b | key | column' - <<'YAML'
+mihomo yq '.b | key | column' - <<'YAML'
 a: cat
 b: bob
 YAML
@@ -1432,7 +1432,7 @@ YAML
 
 **Read the first column**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a | key | column' -
+printf '%s\n' 'a: cat' | mihomo yq '.a | key | column' -
 ```
 
 ```yaml
@@ -1441,7 +1441,7 @@ printf '%s\n' 'a: cat' | yq '.a | key | column' -
 
 **Inspect a generated node**
 ```bash
-yq --null-input '{"a": "new entry"} | column'
+mihomo yq --null-input '{"a": "new entry"} | column'
 ```
 
 ```yaml

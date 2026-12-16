@@ -1,10 +1,10 @@
 # yq for mihomo
 
-使用 `yq` 在命令行读取、过滤、编辑和合并结构化数据。本指南面向 mihomo 集成的 yq。
+使用 `mihomo yq` 在命令行读取、过滤、编辑和合并结构化数据。本指南面向 mihomo 集成的 mihomo yq。
 
 ## 基本用法 {: #basic-usage }
 
-若想调用 mihomo 集成的 yq，请使用 `mihomo yq`。下例把表达式作为第一个参数传给 `mihomo yq`；末尾的 `-` 表示从标准输入读取。
+若想调用 mihomo 集成的 mihomo yq，请使用 `mihomo yq`。下例把表达式作为第一个参数传给 `mihomo yq`；末尾的 `-` 表示从标准输入读取。
 
 读取配置时，把字段名作为表达式。下例读取 `port` 的值：
 

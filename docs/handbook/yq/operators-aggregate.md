@@ -5,7 +5,7 @@
 
 **打乱数组**
 ```bash
-yq 'shuffle' - <<'YAML'
+mihomo yq 'shuffle' - <<'YAML'
 - 1
 - 2
 - 3
@@ -23,7 +23,7 @@ YAML
 ```
 **打乱嵌套数组**
 ```bash
-yq '.cool |= shuffle' - <<'YAML'
+mihomo yq '.cool |= shuffle' - <<'YAML'
 cool:
   - 1
   - 2
@@ -47,7 +47,7 @@ cool:
 
 **移除重复标量**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - 2
 - 1
 - 3
@@ -61,7 +61,7 @@ YAML
 ```
 **比较 null 的不同写法**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - ~
 - null
 - ~
@@ -74,7 +74,7 @@ YAML
 ```
 **按标签分组 null**
 ```bash
-yq 'unique_by(tag)' - <<'YAML'
+mihomo yq 'unique_by(tag)' - <<'YAML'
 - ~
 - null
 - ~
@@ -86,7 +86,7 @@ YAML
 ```
 **移除重复映射**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - name: harry
   pet: cat
 - name: billy
@@ -103,7 +103,7 @@ YAML
 ```
 **为每个字段值保留第一个映射**
 ```bash
-yq 'unique_by(.name)' - <<'YAML'
+mihomo yq 'unique_by(.name)' - <<'YAML'
 - name: harry
   pet: cat
 - name: billy
@@ -120,7 +120,7 @@ YAML
 ```
 **移除重复数组**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - - cat
   - dog
 - - cat
@@ -141,7 +141,7 @@ YAML
 
 **查找最小整数**
 ```bash
-yq 'min' - <<'YAML'
+mihomo yq 'min' - <<'YAML'
 - 99
 - 16
 - 12
@@ -154,7 +154,7 @@ YAML
 ```
 **查找最小字符串**
 ```bash
-yq 'min' - <<'YAML'
+mihomo yq 'min' - <<'YAML'
 - foo
 - bar
 - baz
@@ -165,7 +165,7 @@ bar
 ```
 **求空数组的最小值**
 ```bash
-printf '%s\n' '[]' | yq 'min' -
+printf '%s\n' '[]' | mihomo yq 'min' -
 ```
 无输出。
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
@@ -174,7 +174,7 @@ printf '%s\n' '[]' | yq 'min' -
 
 **查找最大整数**
 ```bash
-yq 'max' - <<'YAML'
+mihomo yq 'max' - <<'YAML'
 - 99
 - 16
 - 12
@@ -187,7 +187,7 @@ YAML
 ```
 **查找最大字符串**
 ```bash
-yq 'max' - <<'YAML'
+mihomo yq 'max' - <<'YAML'
 - foo
 - bar
 - baz
@@ -198,7 +198,7 @@ foo
 ```
 **求空数组的最大值**
 ```bash
-printf '%s\n' '[]' | yq 'max' -
+printf '%s\n' '[]' | mihomo yq 'max' -
 ```
 无输出。
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
@@ -207,7 +207,7 @@ printf '%s\n' '[]' | yq 'max' -
 
 **连接两个数组**
 ```bash
-yq '.a + .b' - <<'YAML'
+mihomo yq '.a + .b' - <<'YAML'
 a:
   - 1
   - 2
@@ -224,7 +224,7 @@ YAML
 ```
 **扩展已有数组**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: [1,2]
 b:
   - 3
@@ -239,7 +239,7 @@ b:
 ```
 **向数组添加 null**
 ```bash
-yq '.a + null' - <<'YAML'
+mihomo yq '.a + null' - <<'YAML'
 a:
   - 1
   - 2
@@ -251,7 +251,7 @@ YAML
 ```
 **追加一个元素**
 ```bash
-yq '.a += "cat"' - <<'YAML'
+mihomo yq '.a += "cat"' - <<'YAML'
 a: ['dog']
 YAML
 ```
@@ -260,7 +260,7 @@ a: ['dog', 'cat']
 ```
 **前置一个元素**
 ```bash
-yq '.a = ["cat"] + .a' - <<'YAML'
+mihomo yq '.a = ["cat"] + .a' - <<'YAML'
 a:
   - dog
 YAML
@@ -272,7 +272,7 @@ a:
 ```
 **追加映射**
 ```bash
-yq '.a + {"cat": "meow"}' - <<'YAML'
+mihomo yq '.a + {"cat": "meow"}' - <<'YAML'
 a:
   - dog: woof
 YAML
@@ -283,7 +283,7 @@ YAML
 ```
 **追加到多个嵌套数组**
 ```bash
-yq '.a[].b += ["mouse"]' - <<'YAML'
+mihomo yq '.a[].b += ["mouse"]' - <<'YAML'
 a:
   a1:
     b:
@@ -310,7 +310,7 @@ a:
 ```
 **连接字符串**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: cat
 b: meow
 YAML
@@ -321,7 +321,7 @@ b: meow
 ```
 **加浮点数**
 ```bash
-yq '.a = .a + .b' - <<'YAML'
+mihomo yq '.a = .a + .b' - <<'YAML'
 a: 3
 b: 4.9
 YAML
@@ -332,7 +332,7 @@ b: 4.9
 ```
 **整数相加**
 ```bash
-yq '.a = .a + .b' - <<'YAML'
+mihomo yq '.a = .a + .b' - <<'YAML'
 a: 3
 b: 4
 YAML
@@ -343,7 +343,7 @@ b: 4
 ```
 **递增每个值**
 ```bash
-yq '.[] += 1' - <<'YAML'
+mihomo yq '.[] += 1' - <<'YAML'
 a: 3
 b: 5
 YAML
@@ -354,14 +354,14 @@ b: 6
 ```
 **加上时长**
 ```bash
-printf '%s\n' 'a: 2021-01-01T00:00:00Z' | yq '.a += "3h10m"' -
+printf '%s\n' 'a: 2021-01-01T00:00:00Z' | mihomo yq '.a += "3h10m"' -
 ```
 ```yaml
 a: 2021-01-01T03:10:00Z
 ```
 **按自定义时间格式加上时长**
 ```bash
-yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a += "3h1m")' - <<'YAML'
+mihomo yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a += "3h1m")' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
 YAML
 ```
@@ -370,14 +370,14 @@ a: Saturday, 15-Dec-01 at 6:00AM GMT
 ```
 **向 null 加值**
 ```bash
-yq --null-input 'null + "cat"'
+mihomo yq --null-input 'null + "cat"'
 ```
 ```yaml
 cat
 ```
 **按一层深度合并映射**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a:
   thing:
     name: Astuff
@@ -405,7 +405,7 @@ b:
 ```
 **连接带标签的字符串**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: !horse cat
 b: !goat _meow
 YAML
@@ -416,7 +416,7 @@ b: !goat _meow
 ```
 **带标签的数字相加**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: !horse 1.2
 b: !goat 2.3
 YAML
@@ -431,14 +431,14 @@ b: !goat 2.3
 
 **数组相减**
 ```bash
-yq --null-input '[1,2] - [2,3]'
+mihomo yq --null-input '[1,2] - [2,3]'
 ```
 ```yaml
 - 1
 ```
 **移除嵌套数组**
 ```bash
-yq --null-input '[[1], 1, 2] - [[1], 3]'
+mihomo yq --null-input '[[1], 1, 2] - [[1], 3]'
 ```
 ```yaml
 - 1
@@ -446,7 +446,7 @@ yq --null-input '[[1], 1, 2] - [[1], 3]'
 ```
 **移除嵌套映射**
 ```bash
-yq '. - [{"c": "d", "a": "b"}]' - <<'YAML'
+mihomo yq '. - [{"c": "d", "a": "b"}]' - <<'YAML'
 - a: b
   c: d
 - a: b
@@ -457,7 +457,7 @@ YAML
 ```
 **浮点数相减**
 ```bash
-yq '.a = .a - .b' - <<'YAML'
+mihomo yq '.a = .a - .b' - <<'YAML'
 a: 3
 b: 4.5
 YAML
@@ -468,7 +468,7 @@ b: 4.5
 ```
 **整数相减**
 ```bash
-yq '.a = .a - .b' - <<'YAML'
+mihomo yq '.a = .a - .b' - <<'YAML'
 a: 3
 b: 4
 YAML
@@ -479,7 +479,7 @@ b: 4
 ```
 **数字递减**
 ```bash
-yq '.[] -= 1' - <<'YAML'
+mihomo yq '.[] -= 1' - <<'YAML'
 a: 3
 b: 5
 YAML
@@ -490,14 +490,14 @@ b: 4
 ```
 **减去时长**
 ```bash
-printf '%s\n' 'a: 2021-01-01T03:10:00Z' | yq '.a -= "3h10m"' -
+printf '%s\n' 'a: 2021-01-01T03:10:00Z' | mihomo yq '.a -= "3h10m"' -
 ```
 ```yaml
 a: 2021-01-01T00:00:00Z
 ```
 **按自定义格式减去时长**
 ```bash
-yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a -= "3h1m")' - <<'YAML'
+mihomo yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a -= "3h1m")' - <<'YAML'
 a: Saturday, 15-Dec-01 at 6:00AM GMT
 YAML
 ```
@@ -506,7 +506,7 @@ a: Saturday, 15-Dec-01 at 2:59AM GMT
 ```
 **带标签的数字相减**
 ```bash
-yq '.a -= .b' - <<'YAML'
+mihomo yq '.a -= .b' - <<'YAML'
 a: !horse 2
 b: !goat 1
 YAML
@@ -528,11 +528,11 @@ b: !goat 1
 | `n` | 只添加左侧没有的字段。 |
 | `c` | 用传入的标签替换自定义标签。 |
 
-对于两个文件，也可以使用 `yq '. *= load("local.yml")' base.yml`。对于同一项可能出现在不同位置的数组，见[按共享键合并数组](#merge-arrays-by-a-shared-key)。
+对于两个文件，也可以使用 `mihomo yq '. *= load("local.yml")' base.yml`。对于同一项可能出现在不同位置的数组，见[按共享键合并数组](#merge-arrays-by-a-shared-key)。
 
 **整数相乘**
 ```bash
-yq '.a *= .b' - <<'YAML'
+mihomo yq '.a *= .b' - <<'YAML'
 a: 3
 b: 4
 YAML
@@ -543,35 +543,35 @@ b: 4
 ```
 **重复字符串字段**
 ```bash
-printf '%s\n' 'b: banana' | yq '.b * 4' -
+printf '%s\n' 'b: banana' | mihomo yq '.b * 4' -
 ```
 ```yaml
 bananabananabananabanana
 ```
 **乘数在前重复字符串**
 ```bash
-printf '%s\n' 'b: banana' | yq '4 * .b' -
+printf '%s\n' 'b: banana' | mihomo yq '4 * .b' -
 ```
 ```yaml
 bananabananabananabanana
 ```
 **按字段值重复字面字符串**
 ```bash
-printf '%s\n' 'n: 4' | yq '"banana" * .n' -
+printf '%s\n' 'n: 4' | mihomo yq '"banana" * .n' -
 ```
 ```yaml
 bananabananabananabanana
 ```
 **用字段作为乘数**
 ```bash
-printf '%s\n' 'n: 4' | yq '.n * "banana"' -
+printf '%s\n' 'n: 4' | mihomo yq '.n * "banana"' -
 ```
 ```yaml
 bananabananabananabanana
 ```
 **只返回合并后的映射**
 ```bash
-yq '.a * .b' - <<'YAML'
+mihomo yq '.a * .b' - <<'YAML'
 a:
   field: me
   fieldA: cat
@@ -589,7 +589,7 @@ fieldB: dog
 ```
 **保留父映射**
 ```bash
-yq '. * {"a":.b}' - <<'YAML'
+mihomo yq '. * {"a":.b}' - <<'YAML'
 a:
   field: me
   fieldA: cat
@@ -612,7 +612,7 @@ b:
 ```
 **保留左侧映射的样式**
 ```bash
-yq '. * {"a":.b}' - <<'YAML'
+mihomo yq '. * {"a":.b}' - <<'YAML'
 a: {things: great}
 b:
   also: "me"
@@ -625,7 +625,7 @@ b:
 ```
 **替换数组**
 ```bash
-yq '. * {"a":.b}' - <<'YAML'
+mihomo yq '. * {"a":.b}' - <<'YAML'
 a:
   - 1
   - 2
@@ -648,7 +648,7 @@ b:
 ```
 **只更新已有字段**
 ```bash
-yq '.a *? .b' - <<'YAML'
+mihomo yq '.a *? .b' - <<'YAML'
 a:
   thing: one
   cat: frog
@@ -663,7 +663,7 @@ cat: frog
 ```
 **只添加新字段**
 ```bash
-yq '.a *n .b' - <<'YAML'
+mihomo yq '.a *n .b' - <<'YAML'
 a:
   thing: one
   cat: frog
@@ -679,7 +679,7 @@ missing: two
 ```
 **追加数组**
 ```bash
-yq '.a *+ .b' - <<'YAML'
+mihomo yq '.a *+ .b' - <<'YAML'
 a:
   array:
     - 1
@@ -706,7 +706,7 @@ value: banana
 ```
 **只在已有字段追加数组**
 ```bash
-yq '.a *?+ .b' - <<'YAML'
+mihomo yq '.a *?+ .b' - <<'YAML'
 a:
   thing:
     - 1
@@ -728,7 +728,7 @@ thing:
 ```
 **按位置合并数组**
 ```bash
-yq '.a *d .b' - <<'YAML'
+mihomo yq '.a *d .b' - <<'YAML'
 a:
   - name: fred
     age: 12
@@ -770,7 +770,7 @@ newArray:
     c: dingoC
 ```
 ```bash
-idPath=".a" originalPath=".myArray" otherPath=".newArray" yq ea '
+idPath=".a" originalPath=".myArray" otherPath=".newArray" mihomo yq ea '
   (
     (
       (eval(strenv(originalPath)) + eval(strenv(otherPath))) |
@@ -796,7 +796,7 @@ something: else
 ```
 **把值包装到新键下**
 ```bash
-yq '. * {"a": {"c": .a}}' - <<'YAML'
+mihomo yq '. * {"a": {"c": .a}}' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -809,7 +809,7 @@ b: dog
 **合并含别名的值**
 提取的片段可能包含锚点位于输入别处的别名。如果结果要单独使用，请在提取前对源应用 `explode(.)`。
 ```bash
-yq '.c * .b' - <<'YAML'
+mihomo yq '.c * .b' - <<'YAML'
 a: &cat
   c: frog
 b:
@@ -824,7 +824,7 @@ f: *cat
 ```
 **复制锚点名称**
 ```bash
-yq '.c * .a' - <<'YAML'
+mihomo yq '.c * .a' - <<'YAML'
 a:
   c: &cat frog
 b:
@@ -839,7 +839,7 @@ c: &cat frog
 ```
 **合并含合并键的映射**
 ```bash
-yq '.foobar * .foobarList' - <<'YAML'
+mihomo yq '.foobar * .foobarList' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -870,7 +870,7 @@ b: foobarList_b
 ```
 **带标签的数字相乘**
 ```bash
-yq '.a = .a * .b' - <<'YAML'
+mihomo yq '.a = .a * .b' - <<'YAML'
 a: !horse 2
 b: !goat 3
 YAML
@@ -881,7 +881,7 @@ b: !goat 3
 ```
 **合并带标签的映射**
 ```bash
-yq '.a = .a * .b' - <<'YAML'
+mihomo yq '.a = .a * .b' - <<'YAML'
 a: !horse
   cat: meow
 b: !goat
@@ -897,7 +897,7 @@ b: !goat
 ```
 **替换自定义标签**
 ```bash
-yq '.a *=c .b' - <<'YAML'
+mihomo yq '.a *=c .b' - <<'YAML'
 a: !horse
   cat: meow
 b: !goat
@@ -913,28 +913,28 @@ b: !goat
 ```
 **null 与映射合并**
 ```bash
-yq --null-input 'null * {"some": "thing"}'
+mihomo yq --null-input 'null * {"some": "thing"}'
 ```
 ```yaml
 some: thing
 ```
 **映射与 null 合并**
 ```bash
-yq --null-input '{"some": "thing"} * null'
+mihomo yq --null-input '{"some": "thing"} * null'
 ```
 ```yaml
 some: thing
 ```
 **null 与数组合并**
 ```bash
-yq --null-input 'null * ["some"]'
+mihomo yq --null-input 'null * ["some"]'
 ```
 ```yaml
 - some
 ```
 **数组与 null 合并**
 ```bash
-yq --null-input '["some"] * null'
+mihomo yq --null-input '["some"] * null'
 ```
 ```yaml
 - some
@@ -945,7 +945,7 @@ yq --null-input '["some"] * null'
 
 **切分字符串**
 ```bash
-yq '.c = .a / .b' - <<'YAML'
+mihomo yq '.c = .a / .b' - <<'YAML'
 a: cat_meow
 b: _
 YAML
@@ -959,7 +959,7 @@ c:
 ```
 **数字相除**
 ```bash
-yq '.a = .a / .b' - <<'YAML'
+mihomo yq '.a = .a / .b' - <<'YAML'
 a: 12
 b: 2.5
 YAML
@@ -970,7 +970,7 @@ b: 2.5
 ```
 **除以零**
 ```bash
-yq '.a = .a / 0 | .b = .b / 0' - <<'YAML'
+mihomo yq '.a = .a / 0 | .b = .b / 0' - <<'YAML'
 a: 1
 b: -1
 YAML
@@ -985,7 +985,7 @@ b: -Inf
 
 **计算整数余数**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 13
 b: 2
 YAML
@@ -996,7 +996,7 @@ b: 2
 ```
 **计算浮点余数**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 12
 b: 2.5
 YAML
@@ -1007,7 +1007,7 @@ b: 2.5
 ```
 **整数使用零除数**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 1
 b: 0
 YAML
@@ -1018,7 +1018,7 @@ Error: cannot modulo by 0
 ```
 **浮点运算使用零除数**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 1.1
 b: 0
 YAML
@@ -1033,7 +1033,7 @@ b: 0
 
 **解析数字字符串**
 ```bash
-yq '.[] | to_number' - <<'YAML'
+mihomo yq '.[] | to_number' - <<'YAML'
 - "3"
 - "3.1"
 - "-1e3"
@@ -1046,7 +1046,7 @@ YAML
 ```
 **保留已有数字**
 ```bash
-yq '.[] | to_number' - <<'YAML'
+mihomo yq '.[] | to_number' - <<'YAML'
 - 3
 - 3.1
 - -1e3
@@ -1059,7 +1059,7 @@ YAML
 ```
 **尝试转换 null**
 ```bash
-yq --null-input '.a.b | to_number'
+mihomo yq --null-input '.a.b | to_number'
 ```
 预期标准错误（退出状态 1）
 ```text

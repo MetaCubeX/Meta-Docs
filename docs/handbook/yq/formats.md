@@ -10,17 +10,17 @@
 | `uri` | 是 | 是 | URL 查询组件。 |
 | `shell`, `s`, `sh` | 否 | 是 | Shell 变量赋值。 |
 
-两种格式均为 `auto` 时，yq 依据第一个输入可识别的扩展名，同时确定读写格式。标准输入和未知扩展名默认为 YAML。一条命令中的所有文件共用一个解码器。若显式指定 `-p` 而输出仍为自动，mihomo 集成的 yq 出于兼容性写出 YAML，并可能在标准错误输出警告。建议同时设置这两个参数，使转换结果可预期，处理 `.ndjson` 和 `.jsonl` 文件时尤其如此。
+两种格式均为 `auto` 时，mihomo yq 依据第一个输入可识别的扩展名，同时确定读写格式。标准输入和未知扩展名默认为 YAML。一条命令中的所有文件共用一个解码器。若显式指定 `-p` 而输出仍为自动，mihomo 集成的 mihomo yq 出于兼容性写出 YAML，并可能在标准错误输出警告。建议同时设置这两个参数，使转换结果可预期，处理 `.ndjson` 和 `.jsonl` 文件时尤其如此。
 ```bash
-yq -p=yaml -o=json '.' fruit.yml
-yq -p=json -o=yaml -P '.' data.json
-yq -p=json -o=json -I=0 '.' events.ndjson
+mihomo yq -p=yaml -o=json '.' fruit.yml
+mihomo yq -p=json -o=yaml -P '.' data.json
+mihomo yq -p=json -o=json -I=0 '.' events.ndjson
 ```
 当编码后的数据位于某个字段内时，请使用[编码与解码](operators-string.md#encode-and-decode)操作符。
 ### 输出格式 {: #output-formatting }
-输出到终端时会自动着色。对支持颜色的分页器用 `-C`，对纯文本用 `-M`。YAML 往返会保留许多注释、引号、锚点和样式。文档被重写时，排版与注释位置可能变动。mihomo 集成的 yq 使用 Go YAML v3 库。请使用形如 `&remember_name` 的锚点名，因为锚点名中的点可能导致解析错误。
+输出到终端时会自动着色。对支持颜色的分页器用 `-C`，对纯文本用 `-M`。YAML 往返会保留许多注释、引号、锚点和样式。文档被重写时，排版与注释位置可能变动。mihomo 集成的 mihomo yq 使用 Go YAML v3 库。请使用形如 `&remember_name` 的锚点名，因为锚点名中的点可能导致解析错误。
 ```bash
-printf '%s\n' '{fruit: [apple, pear]}' | yq -P -I=4 '.' -
+printf '%s\n' '{fruit: [apple, pear]}' | mihomo yq -P -I=4 '.' -
 ```
 ```yaml
 fruit:
@@ -29,7 +29,7 @@ fruit:
 ```
 同一缩进参数也适用于 JSON。
 ```bash
-printf '%s\n' '{fruit: [apple, pear]}' | yq -o=json -I=4 '.' -
+printf '%s\n' '{fruit: [apple, pear]}' | mihomo yq -o=json -I=4 '.' -
 ```
 ```json
 {
@@ -41,7 +41,7 @@ printf '%s\n' '{fruit: [apple, pear]}' | yq -o=json -I=4 '.' -
 ```
 用 `-c` 输出紧凑序列，用 `-r=false` 保留标量的样式和注释。
 ```bash
-printf '%s\n' '{fruit: [apple, pear]}' | yq -P -c '.' -
+printf '%s\n' '{fruit: [apple, pear]}' | mihomo yq -P -c '.' -
 ```
 ```yaml
 fruit:
@@ -49,7 +49,7 @@ fruit:
 - pear
 ```
 ```bash
-printf '%s\n' 'fruit: "apple" # ripe' | yq -r=false '.fruit' -
+printf '%s\n' 'fruit: "apple" # ripe' | mihomo yq -r=false '.fruit' -
 ```
 ```yaml
 "apple" # ripe
@@ -68,7 +68,7 @@ Pick the red ones.
 ```
 `extract` 只打印处理后的 YAML 头部。`process` 还会写出结束分隔符和正文。
 ```bash
-yq -f=extract '.draft = false' page.md
+mihomo yq -f=extract '.draft = false' page.md
 ```
 ```yaml
 ---
@@ -76,7 +76,7 @@ title: Orchard
 draft: false
 ```
 ```bash
-yq -f=process '.draft = false' page.md
+mihomo yq -f=process '.draft = false' page.md
 ```
 ```markdown
 ---
@@ -89,22 +89,22 @@ Pick the red ones.
 ```
 只有第一个输入会作为前置元数据处理。要修改多个文件，请为每个文件单独运行一次命令。加 `-i` 前请先预览结果。
 ```bash
-find . -name '*.md' -exec yq -f=process '.updated_at = now' {} \;
+find . -name '*.md' -exec mihomo yq -f=process '.updated_at = now' {} \;
 ```
 ### JSON 与 JSON Lines {: #json-and-json-lines }
 对标准 JSON 用 `-p=json`，包括连续的值和 JSON Lines（NDJSON）。解码器使用 Go 的 `encoding/json`。多余的逗号可能导致解析错误。每个顶层值都是一个文档，有自己的 `di`。
-用 `-o=json -I=0` 每行输出一个紧凑值。若下游需要单个 JSON 数组，可用 `[expression]` 收集结果，或用 `yq ea -o=json '[.]'` 跨文档收集。写出 JSON 时注释会消失、别名会展开。若要从 JSON 得到块样式 YAML，请加上 `-P -o=yaml`。
+用 `-o=json -I=0` 每行输出一个紧凑值。若下游需要单个 JSON 数组，可用 `[expression]` 收集结果，或用 `mihomo yq ea -o=json '[.]'` 跨文档收集。写出 JSON 时注释会消失、别名会展开。若要从 JSON 得到块样式 YAML，请加上 `-P -o=yaml`。
 
 **读取 JSON 对象**
 ```bash
-printf '%s\n' '{"cat": "meow"}' | yq -p=json -o=yaml -
+printf '%s\n' '{"cat": "meow"}' | mihomo yq -p=json -o=yaml -
 ```
 ```yaml
 cat: meow
 ```
 **读取嵌套 JSON**
 ```bash
-printf '%s\n' '{"a":"Easy! as one two three","b":{"c":2,"d":[3,4]}}' | yq -p=json -o=yaml -
+printf '%s\n' '{"a":"Easy! as one two three","b":{"c":2,"d":[3,4]}}' | mihomo yq -p=json -o=yaml -
 ```
 ```yaml
 a: Easy! as one two three
@@ -116,7 +116,7 @@ b:
 ```
 **写出 JSON**
 ```bash
-printf '%s\n' 'cat: meow' | yq -o=json '.' -
+printf '%s\n' 'cat: meow' | mihomo yq -o=json '.' -
 ```
 ```json
 {
@@ -125,14 +125,14 @@ printf '%s\n' 'cat: meow' | yq -o=json '.' -
 ```
 **写出紧凑 JSON**
 ```bash
-printf '%s\n' 'cat: meow # this is a comment, and it will be dropped.' | yq -o=json -I=0 '.' -
+printf '%s\n' 'cat: meow # this is a comment, and it will be dropped.' | mihomo yq -o=json -I=0 '.' -
 ```
 ```json
 {"cat":"meow"}
 ```
 **丢弃 YAML 注释**
 ```bash
-printf '%s\n' 'cat: meow # this is a comment, and it will be dropped.' | yq -o=json '.' -
+printf '%s\n' 'cat: meow # this is a comment, and it will be dropped.' | mihomo yq -o=json '.' -
 ```
 ```json
 {
@@ -141,7 +141,7 @@ printf '%s\n' 'cat: meow # this is a comment, and it will be dropped.' | yq -o=j
 ```
 **展开别名**
 ```bash
-yq -o=json '.' - <<'YAML'
+mihomo yq -o=json '.' - <<'YAML'
 cat: &ref meow
 anotherCat: *ref
 YAML
@@ -154,7 +154,7 @@ YAML
 ```
 **写出多个结果**
 ```bash
-printf '%s\n' 'things: [{stuff: cool}, {whatever: cat}]' | yq -o=json -I=0 '.things[]' -
+printf '%s\n' 'things: [{stuff: cool}, {whatever: cat}]' | mihomo yq -o=json -I=0 '.things[]' -
 ```
 ```text
 {"stuff":"cool"}
@@ -162,14 +162,14 @@ printf '%s\n' 'things: [{stuff: cool}, {whatever: cat}]' | yq -o=json -I=0 '.thi
 ```
 **保留浮点数末尾的零**
 ```bash
-printf '%s\n' 'percentiles: [50.0, 95.0, 99.0, 99.9]' | yq -o=json -I=0 '.' -
+printf '%s\n' 'percentiles: [50.0, 95.0, 99.0, 99.9]' | mihomo yq -o=json -I=0 '.' -
 ```
 ```json
 {"percentiles":[50.0,95.0,99.0,99.9]}
 ```
 **往返转换 JSON Lines**
 ```bash
-yq -p=json -o=json -I=0 - <<'JSON'
+mihomo yq -p=json -o=json -I=0 - <<'JSON'
 {"this": "is a multidoc json file"}
 {"each": ["line is a valid json document"]}
 {"a number": 4}
@@ -183,7 +183,7 @@ JSON
 ```
 **读取连续的多行 JSON 值**
 ```bash
-yq -p=json -o=json -I=2 - <<'JSON'
+mihomo yq -p=json -o=json -I=2 - <<'JSON'
 {
 	"this": "is a multidoc json file"
 }
@@ -217,7 +217,7 @@ JSON
 ```
 **按索引更新文档**
 ```bash
-yq -p=json -o=json -I=0 '(select(di == 1) | .each ) += "cool"' - <<'JSON'
+mihomo yq -p=json -o=json -I=0 '(select(di == 1) | .each ) += "cool"' - <<'JSON'
 {"this": "is a multidoc json file"}
 {"each": ["line is a valid json document"]}
 {"a number": 4}
@@ -231,7 +231,7 @@ JSON
 ```
 **更新含特定字段的文档**
 ```bash
-yq -p=json -o=json -I=0 '(select(has("each")) | .each ) += "cool"' - <<'JSON'
+mihomo yq -p=json -o=json -I=0 '(select(has("each")) | .each ) += "cool"' - <<'JSON'
 {"this": "is a multidoc json file"}
 {"each": ["line is a valid json document"]}
 {"a number": 4}
@@ -245,7 +245,7 @@ JSON
 ```
 **把 JSON Lines 转换为 YAML 文档**
 ```bash
-yq -p=json -o=yaml - <<'JSON'
+mihomo yq -p=json -o=yaml - <<'JSON'
 {"this": "is a multidoc json file"}
 {"each": ["line is a valid json document"]}
 {"a number": 4}
@@ -265,21 +265,21 @@ a number: 4
 
 **解码文本**
 ```bash
-printf '%s\n' 'YSBzcGVjaWFsIHN0cmluZw==' | yq -p=base64 -oy '.' -
+printf '%s\n' 'YSBzcGVjaWFsIHN0cmluZw==' | mihomo yq -p=base64 -oy '.' -
 ```
 ```yaml
 a special string
 ```
 **解码 UTF-8 文本**
 ```bash
-printf '%s\n' 'V29ya3Mgd2l0aCBVVEYtMTYg8J+Yig==' | yq -p=base64 -oy '.' -
+printf '%s\n' 'V29ya3Mgd2l0aCBVVEYtMTYg8J+Yig==' | mihomo yq -p=base64 -oy '.' -
 ```
 ```yaml
 Works with UTF-16 😊
 ```
 **去除首尾空白**
 ```bash
-yq -p=base64 -oy '.' - <<'TEXT'
+mihomo yq -p=base64 -oy '.' - <<'TEXT'
 
  YSBzcGVjaWFsIHN0cmluZw==
 
@@ -290,14 +290,14 @@ a special string
 ```
 **编码文本**
 ```bash
-printf '%s\n' '"a special string"' | yq -o=base64 '.' -
+printf '%s\n' '"a special string"' | mihomo yq -o=base64 '.' -
 ```
 ```text
 YSBzcGVjaWFsIHN0cmluZw==
 ```
 **编码字段**
 ```bash
-printf '%s\n' 'coolData: "a special string"' | yq -o=base64 '.coolData' -
+printf '%s\n' 'coolData: "a special string"' | mihomo yq -o=base64 '.coolData' -
 ```
 ```text
 YSBzcGVjaWFsIHN0cmluZw==
@@ -307,28 +307,28 @@ Base64url 用 `-` 和 `_` 代替 `+` 和 `/`。编码器包含填充。URL 安�
 
 **解码文本**
 ```bash
-printf '%s\n' 'YSBzcGVjaWFsIHN0cmluZw==' | yq -p=base64url -oy '.' -
+printf '%s\n' 'YSBzcGVjaWFsIHN0cmluZw==' | mihomo yq -p=base64url -oy '.' -
 ```
 ```yaml
 a special string
 ```
 **解码 UTF-8 文本**
 ```bash
-printf '%s\n' 'V29ya3Mgd2l0aCBVVEYtMTYg8J-Yig==' | yq -p=base64url -oy '.' -
+printf '%s\n' 'V29ya3Mgd2l0aCBVVEYtMTYg8J-Yig==' | mihomo yq -p=base64url -oy '.' -
 ```
 ```yaml
 Works with UTF-16 😊
 ```
 **解码 URL 安全字符**
 ```bash
-printf '%s\n' 'Pj4tPz8_' | yq -p=base64url -oy '.' -
+printf '%s\n' 'Pj4tPz8_' | mihomo yq -p=base64url -oy '.' -
 ```
 ```yaml
 >>-???
 ```
 **去除首尾空白**
 ```bash
-yq -p=base64url -oy '.' - <<'TEXT'
+mihomo yq -p=base64url -oy '.' - <<'TEXT'
 
  YSBzcGVjaWFsIHN0cmluZw==
 
@@ -339,14 +339,14 @@ a special string
 ```
 **编码文本**
 ```bash
-printf '%s\n' '"a special string"' | yq -o=base64url '.' -
+printf '%s\n' '"a special string"' | mihomo yq -o=base64url '.' -
 ```
 ```text
 YSBzcGVjaWFsIHN0cmluZw==
 ```
 **编码字段**
 ```bash
-printf '%s\n' 'coolData: "a special string"' | yq -o=base64url '.coolData' -
+printf '%s\n' 'coolData: "a special string"' | mihomo yq -o=base64url '.coolData' -
 ```
 ```text
 YSBzcGVjaWFsIHN0cmluZw==
@@ -354,13 +354,13 @@ YSBzcGVjaWFsIHN0cmluZw==
 ### URI 编码 {: #uri-encoding }
 URI 格式会转义单个查询组件。空格变成 `+`，字面加号变成 `%2B`。请把它应用于 URL 的各个值。
 ```bash
-yq -n -o=uri '"a b+c&d"'
+mihomo yq -n -o=uri '"a b+c&d"'
 ```
 ```text
 a+b%2Bc%26d
 ```
 ```bash
-printf '%s' 'a+b%2Bc%26d' | yq -p=uri -o=yaml '.' -
+printf '%s' 'a+b%2Bc%26d' | mihomo yq -p=uri -o=yaml '.' -
 ```
 ```text
 a b+c&d
@@ -371,7 +371,7 @@ a b+c&d
 
 **把路径扁平化为变量名**
 ```bash
-yq -o=shell - <<'YAML'
+mihomo yq -o=shell - <<'YAML'
 # comment
 name: Mike Wazowski
 eyes:
@@ -391,7 +391,7 @@ friends_1='Celia Mae'
 ```
 **规范化特殊键字符**
 ```bash
-yq -o=shell - <<'YAML'
+mihomo yq -o=shell - <<'YAML'
 ascii_=_symbols: replaced with _
 "ascii_	_controls": dropped (this example uses \t)
 nonascii_א_characters: dropped
@@ -407,7 +407,7 @@ effort_expended_to_preserve_accented_latin_letters='moderate (via unicode NFKD)'
 ```
 **处理空值和空集合**
 ```bash
-yq -o=shell - <<'YAML'
+mihomo yq -o=shell - <<'YAML'
 empty:
   value:
   array: []
@@ -419,7 +419,7 @@ empty_value=
 ```
 **转义撇号**
 ```bash
-yq -o=shell - <<'YAML'
+mihomo yq -o=shell - <<'YAML'
 name: Miles O'Brien
 YAML
 ```
@@ -428,7 +428,7 @@ name='Miles O'"'"'Brien'
 ```
 **用 `-r` 保持 shell 元字符带引号**
 ```bash
-yq -o=shell -r - <<'YAML'
+mihomo yq -o=shell -r - <<'YAML'
 app: myservice
 cmd: "one; two"
 sub: "$(date)"
@@ -441,7 +441,7 @@ sub='$(date)'
 ```
 **选择路径分隔符**
 ```bash
-yq -o=shell --shell-key-separator="__" - <<'YAML'
+mihomo yq -o=shell --shell-key-separator="__" - <<'YAML'
 my_app:
   db_config:
     host: localhost

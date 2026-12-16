@@ -2,31 +2,31 @@
 ### Проверка входных данных в сценарии {: #validate-input-in-a-script }
 Одна строка является корректным YAML. Когда приложение ожидает отображение или последовательность, явно проверьте структуру. Для одного документа `-e` делает код возврата пригодным для использования в операторе `if`.
 ```bash
-yq -e 'kind == "map" or kind == "seq"' fruit.yml > /dev/null
+mihomo yq -e 'kind == "map" or kind == "seq"' fruit.yml > /dev/null
 ```
 Для потока достаточно одного истинного результата, чтобы проверка `-e` прошла. Чтобы требовать выполнения условия для каждого документа, соберите документы и примените `all_c`. Если пустая коллекция тоже должна считаться ошибкой, дополнительно проверьте длину.
 ```bash
-yq ea -e '[.] | (length > 0 and all_c(kind == "map" or kind == "seq"))' files/*.yml > /dev/null
+mihomo yq ea -e '[.] | (length > 0 and all_c(kind == "map" or kind == "seq"))' files/*.yml > /dev/null
 ```
 Используйте [has](operators-select.md#has), чтобы отличить отсутствующий ключ от ключа, явно установленного в null. Используйте [error](operators-select.md#error), чтобы сообщить о неудачной проверке с конкретным сообщением.
 ### Чтение результатов в Bash {: #read-results-into-bash }
 Для простых строк Bash 4.4 и новее может выполнять разбиение по NUL. Это также сохраняет встроенные переводы строк и пробелы.
 ```bash
-mapfile -d '' -t names < <(yq -0 '.root.items[].name' fruit.yml)
+mapfile -d '' -t names < <(mihomo yq -0 '.root.items[].name' fruit.yml)
 printf '%s\n' "${names[1]}"
 ```
 Для отображений выводите по одному компактному объекту JSON на строку. `read -r` сохраняет обратные слеши.
 ```bash
 while IFS= read -r item; do
-  printf '%s\n' "$item" | yq -p=json -o=yaml '.name' -
-done < <(yq -o=json -I=0 '.root.items[]' fruit.yml)
+  printf '%s\n' "$item" | mihomo yq -p=json -o=yaml '.name' -
+done < <(mihomo yq -o=json -I=0 '.root.items[]' fruit.yml)
 ```
 ### Сохранение кавычек и переводов строк в конце {: #preserve-quotes-and-trailing-newlines }
-Передавайте строковые значения через окружение, чтобы отделить кавычки shell от синтаксиса yq. Подстановка команд Bash удаляет конечные переводы строк. `printf -v` сохраняет их при создании многострочной переменной.
+Передавайте строковые значения через окружение, чтобы отделить кавычки shell от синтаксиса mihomo yq. Подстановка команд Bash удаляет конечные переводы строк. `printf -v` сохраняет их при создании многострочной переменной.
 ```bash
-VAL='.a | "quoted"' yq -n '.literal = strenv(VAL)'
+VAL='.a | "quoted"' mihomo yq -n '.literal = strenv(VAL)'
 printf -v message 'apple\npear\n'
-MSG="$message" yq -n '.text = strenv(MSG)'
+MSG="$message" mihomo yq -n '.text = strenv(MSG)'
 ```
 Последняя команда выводит литеральный блок с переводом строки в конце.
 ```yaml
@@ -37,27 +37,27 @@ text: |
 В Windows PowerShell передача вложенных кавычек собственным командам зависит от версии PowerShell. Переменная окружения или `--from-file` позволяет избежать этой проблемы.
 ```powershell
 $env:FRUIT_NAME = 'A "quoted" name'
-yq -n '.name = strenv(FRUIT_NAME)'
+mihomo yq -n '.name = strenv(FRUIT_NAME)'
 ```
 ### Объединять файлы или редактировать их по отдельности {: #combine-files-or-edit-them-separately }
-Используйте `yq '.' config/*.yml` для потока YAML и `yq ea '[.]' config/*.yml` для массива. Чтобы редактировать каждый файл независимо, запустите по одному экземпляру на файл. Например, после проверки преобразования обновите файлы в рабочей копии.
+Используйте `mihomo yq '.' config/*.yml` для потока YAML и `mihomo yq ea '[.]' config/*.yml` для массива. Чтобы редактировать каждый файл независимо, запустите по одному экземпляру на файл. Например, после проверки преобразования обновите файлы в рабочей копии.
 ```bash
-find ./config -type f -name '*.yml' -exec yq -i '.enabled = true' {} \;
+find ./config -type f -name '*.yml' -exec mihomo yq -i '.enabled = true' {} \;
 ```
 В Unix подстановка процессов Bash может передать несколько потоков в виде имён файлов. Если путь берётся из содержимого другого документа, используйте [load](operators-system.md#load).
 ```bash
-yq '.name' <(printf 'name: apple\n') <(printf 'name: pear\n')
+mihomo yq '.name' <(printf 'name: apple\n') <(printf 'name: pear\n')
 ```
 ### Отслеживание и сравнение изменений {: #trace-and-compare-changes }
 Чтобы увидеть, откуда пришло объединённое значение, аннотируйте каждое значение именем файла и номером строки перед объединением двух однодокументных входных источников. Это заменит существующие строчные комментарии в показываемом результате.
 ```bash
-yq ea '(.. line_comment |= filename + ":" + line) |
+mihomo yq ea '(.. line_comment |= filename + ":" + line) |
   select(fi == 0) * select(fi == 1)' base.yml local.yml
 ```
 Для текстового сравнения, игнорирующего комментарии, порядок отображений и стиль оформления, сначала нормализуйте оба входа. Для YAML с якорями перед сортировкой рассмотрите `explode(.)`, поскольку сортировка может переместить псевдоним перед его определением.
 ```bash
-diff -u <(yq -MP '... comments = "" | sort_keys(..)' base.yml) \
-        <(yq -MP '... comments = "" | sort_keys(..)' local.yml)
+diff -u <(mihomo yq -MP '... comments = "" | sort_keys(..)' base.yml) \
+        <(mihomo yq -MP '... comments = "" | sort_keys(..)' local.yml)
 ```
 ### Диагностика неожиданных результатов {: #diagnose-unexpected-results }
 
@@ -73,4 +73,4 @@ diff -u <(yq -MP '... comments = "" | sort_keys(..)' base.yml) \
 | Файл работает, но те же данные в конвейере — нет | Укажите `-p` и `-o`. Стандартный ввод не имеет расширения имени файла. |
 | Шаблон разворачивается неожиданно | Используйте `--string-interpolation=false` для литерального `\(…)` в выражениях. |
 
-Для более подробной информации выполните `yq --debug-node-info '.root.items[0]' fruit.yml` или добавьте `-v`, чтобы отслеживать вычисление в стандартном потоке ошибок.
+Для более подробной информации выполните `mihomo yq --debug-node-info '.root.items[0]' fruit.yml` или добавьте `-v`, чтобы отслеживать вычисление в стандартном потоке ошибок.

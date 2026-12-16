@@ -7,7 +7,7 @@
 ### Найти соответствующие элементы {: #find-matching-items }
 Выполните итерацию с помощью `.[]`. Условие внутри `select` видит по одному отображению за раз. Каждое совпадение проходит дальше со всеми своими полями.
 ```bash
-yq '.[] | select(.name == "Foo")' - <<'YAML'
+mihomo yq '.[] | select(.name == "Foo")' - <<'YAML'
 - name: Foo
   numBuckets: 0
 - name: Bar
@@ -21,7 +21,7 @@ numBuckets: 0
 ### Обновить соответствующие элементы {: #update-matching-items }
 Круглые скобки удерживают всю выборку слева от `|=`. Внутри обновления `.` — это старое значение счётчика. Результат по-прежнему содержит несовпавший элемент.
 ```bash
-yq '(.[] | select(.name == "Foo") | .numBuckets) |= . + 1' - <<'YAML'
+mihomo yq '(.[] | select(.name == "Foo") | .numBuckets) |= . + 1' - <<'YAML'
 - name: Foo
   numBuckets: 0
 - name: Bar
@@ -37,7 +37,7 @@ YAML
 ### Обрезать дерево {: #prune-a-tree }
 Обойдите дерево, выберите родителей, содержащих любой из нужных ключей, затем соберите непустые дочерние элементы. Каждый дочерний элемент сохраняет исходный путь. Начиная с пустого отображения, `ireduce` и `setpath` восстанавливают только эти пути. Проверка на null сохраняет значения false.
 ```bash
-yq '(
+mihomo yq '(
   .. | select(has("child1") or has("child2")) |
   (.child1, .child2) | select(. != null)
 ) as $child ireduce ({}; setpath($child | path; $child))' - <<'YAML'
@@ -60,7 +60,7 @@ parentC:
 ### Работать внутри каждого элемента {: #work-inside-each-item }
 Используйте `with`, чтобы сделать контекстом каждый элемент массива. Теперь `.name` и `.type` указывают на поля этого элемента. Добавьте другие обновления в блоке с помощью конвейера.
 ```bash
-yq 'with(.myArray[]; .name = .name + " - " + .type)' - <<'YAML'
+mihomo yq 'with(.myArray[]; .name = .name + " - " + .type)' - <<'YAML'
 myArray:
   - name: Foo
     type: cat
@@ -78,7 +78,7 @@ myArray:
 ### Сортировать по полю {: #sort-by-a-field }
 Сортируйте относительно текущего значения массива, чтобы внешнее отображение сохранилось. Передайте `sort_by(.numBuckets)` через конвейер в `reverse` для порядка по убыванию.
 ```bash
-yq '.myArray |= sort_by(.numBuckets)' - <<'YAML'
+mihomo yq '.myArray |= sort_by(.numBuckets)' - <<'YAML'
 myArray:
   - name: Foo
     numBuckets: 1
@@ -96,7 +96,7 @@ myArray:
 ### Построить список без дубликатов {: #build-a-distinct-list }
 Соберите имена из совпадающих записей, разверните смесь списков и скалярных имён, отсортируйте, затем отбросьте дубликаты.
 ```bash
-yq '[.[] | select(.type == "foo") | .names] | flatten | sort | unique' - <<'YAML'
+mihomo yq '[.[] | select(.type == "foo") | .names] | flatten | sort | unique' - <<'YAML'
 - type: foo
   names:
     - Fred
@@ -118,7 +118,7 @@ YAML
 ### Форматировать массивы shell {: #format-shell-arrays }
 Для известных идентификаторов shell и непустых строковых значений примените `@sh` к каждой строке перед объединением элементов массива пробелами. Результат показывает синтаксис присваивания Bash. Ключи копируются дословно, поэтому проверьте их перед использованием вывода в сценарии.
 ```bash
-yq '.[] | (
+mihomo yq '.[] | (
   (select(kind == "scalar") | key + "=" + (. | @sh)),
   (select(kind == "seq") | key + "=(" + (map(@sh) | join(" ")) + ")")
 )' - <<'YAML'
@@ -138,7 +138,7 @@ fruit=(apple banana peach)
 ### Форматировать вложенные данные {: #format-nested-data }
 Объедините каждый путь символом подчёркивания. Пропускайте скалярные дочерние элементы массивов, поскольку их родитель уже выводит полное присваивание массива. Этот рецепт предполагает безопасные для shell имена ключей и массивы непустых строк. Для универсального представления в виде плоского списка используйте [переменные shell](formats.md#shell-variables).
 ```bash
-yq '.. | (
+mihomo yq '.. | (
   (select(kind == "scalar" and (parent | kind) != "seq") |
     (path | join("_")) + "=" + (. | @sh)),
   (select(kind == "seq") |

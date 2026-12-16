@@ -5,21 +5,21 @@
 
 **Построение пустого массива**
 ```bash
-yq --null-input '[]'
+mihomo yq --null-input '[]'
 ```
 ```yaml
 []
 ```
 **Сбор одного значения**
 ```bash
-yq --null-input '["cat"]'
+mihomo yq --null-input '["cat"]'
 ```
 ```yaml
 - cat
 ```
 **Сбор нескольких результатов**
 ```bash
-yq '[.a, .b]' - <<'YAML'
+mihomo yq '[.a, .b]' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -34,14 +34,14 @@ YAML
 
 **Создание пустого отображения**
 ```bash
-yq --null-input '{}'
+mihomo yq --null-input '{}'
 ```
 ```yaml
 {}
 ```
 **Обёртывание существующего отображения**
 ```bash
-printf '%s\n' 'name: Mike' | yq '{"wrap": .}' -
+printf '%s\n' 'name: Mike' | mihomo yq '{"wrap": .}' -
 ```
 ```yaml
 wrap:
@@ -50,7 +50,7 @@ wrap:
 **Использование вычисляемого ключа с несколькими значениями**
 Несколько значений могут дать один и тот же ключ более одного раза. Когда результат должен содержать уникальные ключи, используйте одно значение-массив, например `{.name: [.pets[]]}`.
 ```bash
-yq '{.name: .pets.[]}' - <<'YAML'
+mihomo yq '{.name: .pets.[]}' - <<'YAML'
 name: Mike
 pets:
   - cat
@@ -63,7 +63,7 @@ Mike: dog
 ```
 **Построение отображений в нескольких документах**
 ```bash
-yq '{.name: .pets.[]}' - <<'YAML'
+mihomo yq '{.name: .pets.[]}' - <<'YAML'
 name: Mike
 pets:
   - cat
@@ -84,14 +84,14 @@ Rosey: sheep
 ```
 **Создание отображения без входа**
 ```bash
-yq --null-input '{"wrap": "frog"}'
+mihomo yq --null-input '{"wrap": "frog"}'
 ```
 ```yaml
 wrap: frog
 ```
 **Создание нескольких вложенных отображений**
 ```bash
-yq --null-input '(.a.b = "foo") | (.d.e = "bar")'
+mihomo yq --null-input '(.a.b = "foo") | (.d.e = "bar")'
 ```
 ```yaml
 a:
@@ -105,7 +105,7 @@ d:
 
 **Создание вложенного документа**
 ```bash
-yq --null-input '.a.b = "cat" | .x = "frog"'
+mihomo yq --null-input '.a.b = "cat" | .x = "frog"'
 ```
 ```yaml
 a:
@@ -114,7 +114,7 @@ x: frog
 ```
 **Замена узла его потомком**
 ```bash
-yq '.a |= .b' - <<'YAML'
+mihomo yq '.a |= .b' - <<'YAML'
 a:
   b:
     g: foof
@@ -126,7 +126,7 @@ a:
 ```
 **Удвоение каждого элемента массива**
 ```bash
-yq '.[] |= . * 2' - <<'YAML'
+mihomo yq '.[] |= . * 2' - <<'YAML'
 - 1
 - 2
 - 3
@@ -147,7 +147,7 @@ a: apples
 b: bob
 ```
 ```bash
-yq eval-all 'select(fileIndex==0).a = select(fileIndex==1) | select(fileIndex==0)' sample.yml another.yml
+mihomo yq eval-all 'select(fileIndex==0).a = select(fileIndex==1) | select(fileIndex==0)' sample.yml another.yml
 ```
 ```yaml
 a:
@@ -155,7 +155,7 @@ a:
 ```
 **Копирование значения соседнего узла**
 ```bash
-yq '.a = .b' - <<'YAML'
+mihomo yq '.a = .b' - <<'YAML'
 a:
   b: child
 b: sibling
@@ -167,7 +167,7 @@ b: sibling
 ```
 **Обновление нескольких путей**
 ```bash
-yq '(.a, .c) = "potato"' - <<'YAML'
+mihomo yq '(.a, .c) = "potato"' - <<'YAML'
 a: fieldA
 b: fieldB
 c: fieldC
@@ -180,7 +180,7 @@ c: potato
 ```
 **Присваивание строки**
 ```bash
-yq '.a.b = "frog"' - <<'YAML'
+mihomo yq '.a.b = "frog"' - <<'YAML'
 a:
   b: apple
 YAML
@@ -191,7 +191,7 @@ a:
 ```
 **Использование относительного присваивания**
 ```bash
-yq '.a.b |= "frog"' - <<'YAML'
+mihomo yq '.a.b |= "frog"' - <<'YAML'
 a:
   b: apple
 YAML
@@ -202,7 +202,7 @@ a:
 ```
 **Обновление вложенной выборки**
 ```bash
-yq '(.a[] | select(. == "apple")) = "frog"' - <<'YAML'
+mihomo yq '(.a[] | select(. == "apple")) = "frog"' - <<'YAML'
 a:
   b: apple
   c: cactus
@@ -215,7 +215,7 @@ a:
 ```
 **Замена выбранных элементов массива**
 ```bash
-yq '(.[] | select(. == "*andy")) = "bogs"' - <<'YAML'
+mihomo yq '(.[] | select(. == "*andy")) = "bogs"' - <<'YAML'
 - candy
 - apple
 - sandy
@@ -228,7 +228,7 @@ YAML
 ```
 **Создание отсутствующего отображения**
 ```bash
-printf '%s\n' '{}' | yq '.a.b |= "bogs"' -
+printf '%s\n' '{}' | mihomo yq '.a.b |= "bogs"' -
 ```
 ```yaml
 a:
@@ -236,14 +236,14 @@ a:
 ```
 **Сохранение якоря при замене значения**
 ```bash
-printf '%s\n' 'a: &cool cat' | yq '.a = "dog"' -
+printf '%s\n' 'a: &cool cat' | mihomo yq '.a = "dog"' -
 ```
 ```yaml
 a: &cool dog
 ```
 **Создание отсутствующих отображений и массивов**
 ```bash
-printf '%s\n' '{}' | yq '.a.b.[0] |= "bogs"' -
+printf '%s\n' '{}' | mihomo yq '.a.b.[0] |= "bogs"' -
 ```
 ```yaml
 a:
@@ -252,7 +252,7 @@ a:
 ```
 **Сохранение пользовательского тега цели**
 ```bash
-yq '.a = .b' - <<'YAML'
+mihomo yq '.a = .b' - <<'YAML'
 a: !cat meow
 b: !dog woof
 YAML
@@ -263,7 +263,7 @@ b: !dog woof
 ```
 **Замена пользовательского тега цели**
 ```bash
-yq '.a =c .b' - <<'YAML'
+mihomo yq '.a =c .b' - <<'YAML'
 a: !cat meow
 b: !dog woof
 YAML
@@ -278,7 +278,7 @@ b: !dog woof
 
 **Обновление значения и его стиля**
 ```bash
-yq 'with(.a.deeply.nested; . = "newValue" | . style="single")' - <<'YAML'
+mihomo yq 'with(.a.deeply.nested; . = "newValue" | . style="single")' - <<'YAML'
 a:
   deeply:
     nested: value
@@ -291,7 +291,7 @@ a:
 ```
 **Изменение нескольких вложенных свойств**
 ```bash
-yq 'with(.a.deeply; .nested = "newValue" | .other= "newThing")' - <<'YAML'
+mihomo yq 'with(.a.deeply; .nested = "newValue" | .other= "newThing")' - <<'YAML'
 a:
   deeply:
     nested: value
@@ -306,7 +306,7 @@ a:
 ```
 **Обновление элементов массива относительно каждого из них**
 ```bash
-yq 'with(.myArray[]; .b = .a + " yum")' - <<'YAML'
+mihomo yq 'with(.myArray[]; .b = .a + " yum")' - <<'YAML'
 myArray:
   - a: apple
   - a: banana
@@ -325,7 +325,7 @@ myArray:
 
 **Удаление записи отображения**
 ```bash
-yq 'del(.b)' - <<'YAML'
+mihomo yq 'del(.b)' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -335,7 +335,7 @@ a: cat
 ```
 **Удаление вложенного поля**
 ```bash
-yq 'del(.a.a1)' - <<'YAML'
+mihomo yq 'del(.a.a1)' - <<'YAML'
 a:
   a1: fred
   a2: frood
@@ -347,7 +347,7 @@ a:
 ```
 **Удаление элемента массива**
 ```bash
-yq 'del(.[1])' - <<'YAML'
+mihomo yq 'del(.[1])' - <<'YAML'
 - 1
 - 2
 - 3
@@ -359,7 +359,7 @@ YAML
 ```
 **Удаление вложенного элемента массива**
 ```bash
-yq 'del(.[0].a)' - <<'YAML'
+mihomo yq 'del(.[0].a)' - <<'YAML'
 - a: cat
   b: dog
 YAML
@@ -369,7 +369,7 @@ YAML
 ```
 **Сохранение несовпавших записей**
 ```bash
-yq 'del(.c)' - <<'YAML'
+mihomo yq 'del(.c)' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -380,7 +380,7 @@ b: dog
 ```
 **Удаление совпадающих записей**
 ```bash
-yq 'del( .[] | select(. == "*at") )' - <<'YAML'
+mihomo yq 'del( .[] | select(. == "*at") )' - <<'YAML'
 a: cat
 b: dog
 c: bat
@@ -391,7 +391,7 @@ b: dog
 ```
 **Рекурсивное удаление совпадающих ключей**
 ```bash
-yq 'del(.. | select(has("name")).name)' - <<'YAML'
+mihomo yq 'del(.. | select(has("name")).name)' - <<'YAML'
 a:
   name: frog
   b:
@@ -410,7 +410,7 @@ a:
 
 **Выбор ключей отображения**
 ```bash
-yq '.myMap |= pick(["hamster", "cat", "goat"])' - <<'YAML'
+mihomo yq '.myMap |= pick(["hamster", "cat", "goat"])' - <<'YAML'
 myMap:
   cat: meow
   dog: bark
@@ -425,7 +425,7 @@ myMap:
 ```
 **Размещение одного ключа первым и сохранение остальных**
 ```bash
-yq '.myMap |= pick( (["thing"] + keys) | unique)' - <<'YAML'
+mihomo yq '.myMap |= pick( (["thing"] + keys) | unique)' - <<'YAML'
 myMap:
   cat: meow
   dog: bark
@@ -442,7 +442,7 @@ myMap:
 ```
 **Выбор индексов массива**
 ```bash
-yq 'pick([2, 0, 734, -5])' - <<'YAML'
+mihomo yq 'pick([2, 0, 734, -5])' - <<'YAML'
 - cat
 - leopard
 - lion
@@ -458,7 +458,7 @@ YAML
 
 **Пропуск ключей отображения**
 ```bash
-yq '.myMap |= omit(["hamster", "cat", "goat"])' - <<'YAML'
+mihomo yq '.myMap |= omit(["hamster", "cat", "goat"])' - <<'YAML'
 myMap:
   cat: meow
   dog: bark
@@ -473,7 +473,7 @@ myMap:
 ```
 **Пропуск индексов массива**
 ```bash
-yq 'omit([2, 0, 734, -5])' - <<'YAML'
+mihomo yq 'omit([2, 0, 734, -5])' - <<'YAML'
 - cat
 - leopard
 - lion
@@ -488,7 +488,7 @@ YAML
 
 **Список записей отображения**
 ```bash
-yq 'to_entries' - <<'YAML'
+mihomo yq 'to_entries' - <<'YAML'
 a: 1
 b: 2
 YAML
@@ -501,7 +501,7 @@ YAML
 ```
 **Список записей массива с индексами**
 ```bash
-yq 'to_entries' - <<'YAML'
+mihomo yq 'to_entries' - <<'YAML'
 - a
 - b
 YAML
@@ -514,13 +514,13 @@ YAML
 ```
 **Список записей null**
 ```bash
-printf '%s\n' 'null' | yq 'to_entries' -
+printf '%s\n' 'null' | mihomo yq 'to_entries' -
 ```
 Нет вывода.
 
 **Восстановление отображения из записей**
 ```bash
-yq 'to_entries | from_entries' - <<'YAML'
+mihomo yq 'to_entries | from_entries' - <<'YAML'
 a: 1
 b: 2
 YAML
@@ -531,7 +531,7 @@ b: 2
 ```
 **Построение отображения с числовыми ключами**
 ```bash
-yq 'to_entries | from_entries' - <<'YAML'
+mihomo yq 'to_entries | from_entries' - <<'YAML'
 - a
 - b
 YAML
@@ -542,7 +542,7 @@ YAML
 ```
 **Переименование ключей**
 ```bash
-yq 'with_entries(.key |= "KEY_" + .)' - <<'YAML'
+mihomo yq 'with_entries(.key |= "KEY_" + .)' - <<'YAML'
 a: 1
 b: 2
 YAML
@@ -553,7 +553,7 @@ KEY_b: 2
 ```
 **Рекурсивное переименование ключей**
 ```bash
-yq '(.. | select(tag=="!!map")) |= with_entries(.key |= "KEY_" + .)' - <<'YAML'
+mihomo yq '(.. | select(tag=="!!map")) |= with_entries(.key |= "KEY_" + .)' - <<'YAML'
 a: 1
 b:
   b_a: nested
@@ -568,7 +568,7 @@ KEY_b:
 ```
 **Сортировка ключей отображения по убыванию**
 ```bash
-yq 'to_entries | sort_by(.key) | reverse | from_entries' - <<'YAML'
+mihomo yq 'to_entries | sort_by(.key) | reverse | from_entries' - <<'YAML'
 a: 1
 c: 3
 b: 2
@@ -581,7 +581,7 @@ a: 1
 ```
 **Фильтрация записей по значению**
 ```bash
-yq 'with_entries(select(.value | has("b")))' - <<'YAML'
+mihomo yq 'with_entries(select(.value | has("b")))' - <<'YAML'
 a:
   b: bird
 c:
@@ -598,7 +598,7 @@ a:
 
 **Сохранение исходных индексов ненулевых элементов**
 ```bash
-yq '.cool |= array_to_map' - <<'YAML'
+mihomo yq '.cool |= array_to_map' - <<'YAML'
 cool:
   - null
   - null
@@ -615,7 +615,7 @@ cool:
 
 **Преобразование каждого элемента массива**
 ```bash
-yq 'map(. + 1)' - <<'YAML'
+mihomo yq 'map(. + 1)' - <<'YAML'
 - 1
 - 2
 - 3
@@ -628,7 +628,7 @@ YAML
 ```
 **Преобразование каждого значения отображения**
 ```bash
-yq 'map_values(. + 1)' - <<'YAML'
+mihomo yq 'map_values(. + 1)' - <<'YAML'
 a: 1
 b: 2
 c: 3
@@ -641,7 +641,7 @@ c: 4
 ```
 **Удаление записей при преобразовании**
 ```bash
-yq 'map_values(select(. != null))' - <<'YAML'
+mihomo yq 'map_values(select(. != null))' - <<'YAML'
 a: 1
 b: null
 c: 3
@@ -657,7 +657,7 @@ c: 3
 
 **Суммирование чисел**
 ```bash
-yq '.[] as $item ireduce (0; . + $item)' - <<'YAML'
+mihomo yq '.[] as $item ireduce (0; . + $item)' - <<'YAML'
 - 10
 - 2
 - 5
@@ -678,7 +678,7 @@ a: cat
 b: dog
 ```
 ```bash
-yq eval-all '. as $item ireduce ({}; . * $item )' sample.yml another.yml
+mihomo yq eval-all '. as $item ireduce ({}; . * $item )' sample.yml another.yml
 ```
 ```yaml
 a: cat
@@ -686,7 +686,7 @@ b: dog
 ```
 **Индексирование массива по полю**
 ```bash
-yq '.[] as $item ireduce ({}; .[$item | .name] = ($item | .has) )' - <<'YAML'
+mihomo yq '.[] as $item ireduce ({}; .[$item | .name] = ($item | .has) )' - <<'YAML'
 - name: Cathy
   has: apples
 - name: Bob
@@ -703,7 +703,7 @@ Bob: bananas
 
 **Удаление всех вложенных уровней массива**
 ```bash
-yq 'flatten' - <<'YAML'
+mihomo yq 'flatten' - <<'YAML'
 - 1
 - - 2
 - - - 3
@@ -716,7 +716,7 @@ YAML
 ```
 **Удаление одного уровня**
 ```bash
-yq 'flatten(1)' - <<'YAML'
+mihomo yq 'flatten(1)' - <<'YAML'
 - 1
 - - 2
 - - - 3
@@ -729,14 +729,14 @@ YAML
 ```
 **Выравнивание пустого массива**
 ```bash
-printf '%s\n' '- []' | yq 'flatten' -
+printf '%s\n' '- []' | mihomo yq 'flatten' -
 ```
 ```yaml
 []
 ```
 **Сохранение отображений без изменений**
 ```bash
-yq 'flatten' - <<'YAML'
+mihomo yq 'flatten' - <<'YAML'
 - foo: bar
 - - foo: baz
 YAML
@@ -751,7 +751,7 @@ YAML
 
 **Группировка элементов по полю**
 ```bash
-yq 'group_by(.foo)' - <<'YAML'
+mihomo yq 'group_by(.foo)' - <<'YAML'
 - foo: 1
   bar: 10
 - foo: 3
@@ -770,7 +770,7 @@ YAML
 ```
 **Группировка элементов с отсутствующими или null-ключами**
 ```bash
-yq 'group_by(.foo)' - <<'YAML'
+mihomo yq 'group_by(.foo)' - <<'YAML'
 - cat: dog
 - foo: 1
   bar: 10
@@ -797,7 +797,7 @@ YAML
 
 **Транспонирование массивов**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - - foo
   - bar
   - baz
@@ -816,7 +816,7 @@ YAML
 ```
 **Транспонирование строк разной длины**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - - foo
   - bar
   - baz
@@ -838,7 +838,7 @@ YAML
 ```
 **Преобразование отображений в столбцы**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - foo: a
   bar: b
   baz: c
@@ -860,7 +860,7 @@ baz:
 ```
 **Обработка отсутствующих полей**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - foo: a
   bar: b
   baz: c
@@ -890,7 +890,7 @@ what:
 
 **Сортировка по строковому полю**
 ```bash
-yq 'sort_by(.a)' - <<'YAML'
+mihomo yq 'sort_by(.a)' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -903,7 +903,7 @@ YAML
 ```
 **Сортировка по нескольким полям**
 ```bash
-yq 'sort_by(.a, .b)' - <<'YAML'
+mihomo yq 'sort_by(.a, .b)' - <<'YAML'
 - a: dog
 - a: cat
   b: banana
@@ -920,7 +920,7 @@ YAML
 ```
 **Сортировка по убыванию**
 ```bash
-yq 'sort_by(.a) | reverse' - <<'YAML'
+mihomo yq 'sort_by(.a) | reverse' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -933,7 +933,7 @@ YAML
 ```
 **Сортировка вложенного массива**
 ```bash
-yq '.cool |= sort_by(.a)' - <<'YAML'
+mihomo yq '.cool |= sort_by(.a)' - <<'YAML'
 cool:
   - a: banana
   - a: cat
@@ -948,7 +948,7 @@ cool:
 ```
 **Сортировка отображений по первому ключу**
 ```bash
-yq '.cool |= sort_by(keys | .[0])' - <<'YAML'
+mihomo yq '.cool |= sort_by(keys | .[0])' - <<'YAML'
 cool:
   - b: banana
   - a: banana
@@ -963,7 +963,7 @@ cool:
 ```
 **Сортировка отображения по значению**
 ```bash
-yq 'sort' - <<'YAML'
+mihomo yq 'sort' - <<'YAML'
 y: b
 z: a
 x: c
@@ -976,7 +976,7 @@ x: c
 ```
 **Сортировка отображения по ключу**
 ```bash
-yq 'sort_by(key | downcase)' - <<'YAML'
+mihomo yq 'sort_by(key | downcase)' - <<'YAML'
 Y: b
 z: a
 x: c
@@ -989,7 +989,7 @@ z: a
 ```
 **Сохранение порядка равных ключей**
 ```bash
-yq 'sort_by(.a)' - <<'YAML'
+mihomo yq 'sort_by(.a)' - <<'YAML'
 - a: banana
   b: 1
 - a: banana
@@ -1012,7 +1012,7 @@ YAML
 ```
 **Сортировка по числу**
 ```bash
-yq 'sort_by(.a)' - <<'YAML'
+mihomo yq 'sort_by(.a)' - <<'YAML'
 - a: 10
 - a: 100
 - a: 1
@@ -1025,7 +1025,7 @@ YAML
 ```
 **Сортировка по настраиваемому полю даты**
 ```bash
-yq 'with_dtf("02-Jan-2006"; sort_by(.a))' - <<'YAML'
+mihomo yq 'with_dtf("02-Jan-2006"; sort_by(.a))' - <<'YAML'
 - a: 12-Jun-2011
 - a: 23-Dec-2010
 - a: 10-Aug-2011
@@ -1038,7 +1038,7 @@ YAML
 ```
 **Сортировка смешанных значений с null первыми**
 ```bash
-yq 'sort' - <<'YAML'
+mihomo yq 'sort' - <<'YAML'
 - 8
 - 3
 - null
@@ -1063,7 +1063,7 @@ YAML
 
 **Сортировка ключей одного отображения**
 ```bash
-yq 'sort_keys(.)' - <<'YAML'
+mihomo yq 'sort_keys(.)' - <<'YAML'
 c: frog
 a: blah
 b: bing
@@ -1076,7 +1076,7 @@ c: frog
 ```
 **Рекурсивная сортировка ключей**
 ```bash
-yq 'sort_keys(..)' - <<'YAML'
+mihomo yq 'sort_keys(..)' - <<'YAML'
 bParent:
   c: dog
   array:
@@ -1113,7 +1113,7 @@ bParent:
 
 **Обращение массива**
 ```bash
-yq 'reverse' - <<'YAML'
+mihomo yq 'reverse' - <<'YAML'
 - 1
 - 2
 - 3
@@ -1126,7 +1126,7 @@ YAML
 ```
 **Сортировка строкового поля по убыванию**
 ```bash
-yq 'sort_by(.a) | reverse' - <<'YAML'
+mihomo yq 'sort_by(.a) | reverse' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple

@@ -5,13 +5,13 @@
 
 **拆分空输入**
 ```bash
-yq --null-input 'split_doc'
+mihomo yq --null-input 'split_doc'
 ```
 无输出。
 
 **为每个数组项输出一个文档**
 ```bash
-yq '.[] | split_doc' - <<'YAML'
+mihomo yq '.[] | split_doc' - <<'YAML'
 - a: cat
 - b: dog
 YAML
@@ -24,14 +24,14 @@ b: dog
 [操作符索引](operator-index.md#operator-index) · [目录](index.md#contents)
 ### 锚点与别名 {: #anchors-and-aliases }
 读取或设置 YAML 锚点名称或别名，不带开头的 `&` 或 `*`。`explode(path)` 用别名的值替换别名，并移除选中路径下的锚点。在提取片段前使用 `explode(.)`，否则该片段会引用其外部的锚点。
-YAML 1.1 的合并键 `<<` 仍被广泛使用。mihomo 集成的 yq 保留普通的 `<<:` 以及显式标注的 `!!merge` 标签。有两种模式会影响遍历和展开。
+YAML 1.1 的合并键 `<<` 仍被广泛使用。mihomo 集成的 mihomo yq 保留普通的 `<<:` 以及显式标注的 `!!merge` 标签。有两种模式会影响遍历和展开。
 - `--yaml-fix-merge-anchor-to-spec=false` 选择默认的旧行为。后面的合并键可以覆盖局部字段。
 - `--yaml-fix-merge-anchor-to-spec=true` 让局部字段优先。对于合并映射的列表，前面的映射优先于后面的。此模式还处理内联合并映射。
 在[遍历与读取](operators-traverse.md#traverse-and-read)中比较同一输入在两种设置下的结果。
 
 **合并一个映射**
 ```bash
-yq '.[4] | explode(.)' - <<'YAML'
+mihomo yq '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
   x: 1
   y: 2
@@ -53,21 +53,21 @@ r: 10
 ```
 **读取锚点名称**
 ```bash
-printf '%s\n' 'a: &billyBob cat' | yq '.a | anchor' -
+printf '%s\n' 'a: &billyBob cat' | mihomo yq '.a | anchor' -
 ```
 ```yaml
 billyBob
 ```
 **设置锚点名称**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a anchor = "foobar"' -
+printf '%s\n' 'a: cat' | mihomo yq '.a anchor = "foobar"' -
 ```
 ```yaml
 a: &foobar cat
 ```
 **根据目标计算锚点名称**
 ```bash
-yq '.a anchor |= .b' - <<'YAML'
+mihomo yq '.a anchor |= .b' - <<'YAML'
 a:
   b: cat
 YAML
@@ -78,7 +78,7 @@ a: &cat
 ```
 **读取别名名称**
 ```bash
-yq '.a | alias' - <<'YAML'
+mihomo yq '.a | alias' - <<'YAML'
 b: &billyBob meow
 a: *billyBob
 YAML
@@ -88,7 +88,7 @@ billyBob
 ```
 **设置别名**
 ```bash
-yq '.a alias = "meow"' - <<'YAML'
+mihomo yq '.a alias = "meow"' - <<'YAML'
 b: &meow purr
 a: cat
 YAML
@@ -99,7 +99,7 @@ a: *meow
 ```
 **尝试使用空别名**
 ```bash
-yq '.a alias = ""' - <<'YAML'
+mihomo yq '.a alias = ""' - <<'YAML'
 b: &meow purr
 a: cat
 YAML
@@ -110,7 +110,7 @@ a: cat
 ```
 **根据目标计算别名**
 ```bash
-yq '.a alias |= .f' - <<'YAML'
+mihomo yq '.a alias |= .f' - <<'YAML'
 b: &meow purr
 a:
   f: meow
@@ -122,7 +122,7 @@ a: *meow
 ```
 **展开别名并移除锚点**
 ```bash
-yq 'explode(.f)' - <<'YAML'
+mihomo yq 'explode(.f)' - <<'YAML'
 f:
   a: &a cat
   b: *a
@@ -135,14 +135,14 @@ f:
 ```
 **展开无锚点的文档**
 ```bash
-printf '%s\n' 'a: mike' | yq 'explode(.a)' -
+printf '%s\n' 'a: mike' | mihomo yq 'explode(.a)' -
 ```
 ```yaml
 a: mike
 ```
 **展开用作键的别名**
 ```bash
-yq 'explode(.f)' - <<'YAML'
+mihomo yq 'explode(.f)' - <<'YAML'
 f:
   a: &a cat
   *a: b
@@ -155,7 +155,7 @@ f:
 ```
 **展开并更新一个字段**
 ```bash
-yq '.thingOne |= (explode(.) | sort_keys(.)) * {"value": false}' - <<'YAML'
+mihomo yq '.thingOne |= (explode(.) | sort_keys(.)) * {"value": false}' - <<'YAML'
 item_value: &item_value
   value: true
 thingOne:
@@ -178,7 +178,7 @@ thingTwo:
 ```
 **以旧模式展开合并键**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false 'explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false 'explode(.)' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -220,7 +220,7 @@ foobar:
 ```
 **以旧模式合并多个映射**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.[4] | explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
   x: 1
   y: 2
@@ -243,7 +243,7 @@ y: 2
 ```
 **以旧模式覆盖继承字段**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=false '.[4] | explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=false '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
   x: 1
   y: 2
@@ -268,7 +268,7 @@ y: 2
 ```
 **以修正后的优先级展开合并键**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true 'explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true 'explode(.)' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -310,7 +310,7 @@ foobar:
 ```
 **以修正后的优先级合并多个映射**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.[4] | explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
   x: 1
   y: 2
@@ -333,7 +333,7 @@ r: 10
 ```
 **以修正后的优先级覆盖继承字段**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true '.[4] | explode(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true '.[4] | explode(.)' - <<'YAML'
 - &CENTRE
   x: 1
   y: 2
@@ -358,7 +358,7 @@ x: 1
 ```
 **展开内联合并映射**
 ```bash
-yq --yaml-fix-merge-anchor-to-spec=true 'explode(.) | sort_keys(.)' - <<'YAML'
+mihomo yq --yaml-fix-merge-anchor-to-spec=true 'explode(.) | sort_keys(.)' - <<'YAML'
 a:
   b: &b 42
 <<:
@@ -376,14 +376,14 @@ c: 42
 
 **设置行注释**
 ```bash
-printf '%s\n' 'a: cat' | yq '.a line_comment="single"' -
+printf '%s\n' 'a: cat' | mihomo yq '.a line_comment="single"' -
 ```
 ```yaml
 a: cat # single
 ```
 **为映射或数组条目添加注释**
 ```bash
-yq '(.a | key) line_comment="single"' - <<'YAML'
+mihomo yq '(.a | key) line_comment="single"' - <<'YAML'
 a:
   b: things
 YAML
@@ -394,7 +394,7 @@ a: # single
 ```
 **根据每个目标计算注释**
 ```bash
-yq '.. line_comment |= .' - <<'YAML'
+mihomo yq '.. line_comment |= .' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -406,7 +406,7 @@ b: dog # dog
 **定位映射键上的注释**
 仅凭路径无法区分键和值。请结合三个注释字段检查 `isKey`。
 ```bash
-yq '[... | {"p": path | join("."), "isKey": is_key, "hc": headComment, "lc": lineComment, "fc": footComment}]' - <<'YAML'
+mihomo yq '[... | {"p": path | join("."), "isKey": is_key, "hc": headComment, "lc": lineComment, "fc": footComment}]' - <<'YAML'
 hello: # hello-world-comment
   message: world
 YAML
@@ -440,7 +440,7 @@ YAML
 ```
 **读取映射键的注释**
 ```bash
-yq '.hello | key | line_comment' - <<'YAML'
+mihomo yq '.hello | key | line_comment' - <<'YAML'
 hello: # hello-world-comment
   message: world
 YAML
@@ -451,7 +451,7 @@ hello-world-comment
 **定位数组元素上的注释**
 这里，头部注释属于序列的第一个项。
 ```bash
-yq '[... | {"p": path | join("."), "isKey": is_key, "hc": headComment, "lc": lineComment, "fc": footComment}]' - <<'YAML'
+mihomo yq '[... | {"p": path | join("."), "isKey": is_key, "hc": headComment, "lc": lineComment, "fc": footComment}]' - <<'YAML'
 name:
   # under-name-comment
   - first-array-child
@@ -481,7 +481,7 @@ YAML
 ```
 **读取数组元素的注释**
 ```bash
-yq '.name[0] | headComment' - <<'YAML'
+mihomo yq '.name[0] | headComment' - <<'YAML'
 name:
   # under-name-comment
   - first-array-child
@@ -492,7 +492,7 @@ under-name-comment
 ```
 **设置头部注释**
 ```bash
-printf '%s\n' 'a: cat' | yq '. head_comment="single"' -
+printf '%s\n' 'a: cat' | mihomo yq '. head_comment="single"' -
 ```
 ```yaml
 # single
@@ -500,7 +500,7 @@ a: cat
 ```
 **在映射条目上方添加注释**
 ```bash
-yq '(.a | key) head_comment="single"' - <<'YAML'
+mihomo yq '(.a | key) head_comment="single"' - <<'YAML'
 f: foo
 a:
   b: cat
@@ -514,7 +514,7 @@ a:
 ```
 **计算尾部注释**
 ```bash
-printf '%s\n' 'a: cat' | yq '. foot_comment=.a' -
+printf '%s\n' 'a: cat' | mihomo yq '. foot_comment=.a' -
 ```
 ```yaml
 a: cat
@@ -522,7 +522,7 @@ a: cat
 ```
 **移除一个注释**
 ```bash
-yq '.a line_comment=""' - <<'YAML'
+mihomo yq '.a line_comment=""' - <<'YAML'
 a: cat # comment
 b: dog # leave this
 YAML
@@ -533,7 +533,7 @@ b: dog # leave this
 ```
 **移除所有注释**
 ```bash
-yq '... comments=""' - <<'YAML'
+mihomo yq '... comments=""' - <<'YAML'
 # hi
 
 a: cat # comment
@@ -547,7 +547,7 @@ b:
 ```
 **读取行注释**
 ```bash
-yq '.a | line_comment' - <<'YAML'
+mihomo yq '.a | line_comment' - <<'YAML'
 # welcome!
 
 a: cat # meow
@@ -559,7 +559,7 @@ meow
 ```
 **读取头部注释**
 ```bash
-yq '. | head_comment' - <<'YAML'
+mihomo yq '. | head_comment' - <<'YAML'
 # welcome!
 
 a: cat # meow
@@ -572,7 +572,7 @@ welcome!
 ```
 **读取文档边界附近的头部注释**
 ```bash
-yq 'head_comment' - <<'YAML'
+mihomo yq 'head_comment' - <<'YAML'
 # welcome!
 ---
 # bob
@@ -587,7 +587,7 @@ bob
 ```
 **读取尾部注释**
 ```bash
-yq '. | foot_comment' - <<'YAML'
+mihomo yq '. | foot_comment' - <<'YAML'
 # welcome!
 
 a: cat # meow
@@ -606,7 +606,7 @@ no really
 
 **设置值及其样式**
 ```bash
-yq '.a.b = "new" | .a.b style="double"' - <<'YAML'
+mihomo yq '.a.b = "new" | .a.b style="double"' - <<'YAML'
 a:
   b: thing
   c: something
@@ -619,7 +619,7 @@ a:
 ```
 **用 `with` 更新值和样式**
 ```bash
-yq 'with(.a.b ; . = "new" | . style="double")' - <<'YAML'
+mihomo yq 'with(.a.b ; . = "new" | . style="double")' - <<'YAML'
 a:
   b: thing
   c: something
@@ -632,7 +632,7 @@ a:
 ```
 **显示显式标签**
 ```bash
-yq '.. style="tagged"' - <<'YAML'
+mihomo yq '.. style="tagged"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -660,7 +660,7 @@ g: !!map
 ```
 **用双引号包裹值**
 ```bash
-yq '.. style="double"' - <<'YAML'
+mihomo yq '.. style="double"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -687,7 +687,7 @@ g:
 ```
 **用双引号包裹键和值**
 ```bash
-yq '... style="double"' - <<'YAML'
+mihomo yq '... style="double"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -714,7 +714,7 @@ YAML
 ```
 **用单引号包裹值**
 ```bash
-yq '.. style="single"' - <<'YAML'
+mihomo yq '.. style="single"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -741,7 +741,7 @@ g:
 ```
 **使用字面块**
 ```bash
-yq '.. style="literal"' - <<'YAML'
+mihomo yq '.. style="literal"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -776,7 +776,7 @@ g:
 ```
 **使用折叠块**
 ```bash
-yq '.. style="folded"' - <<'YAML'
+mihomo yq '.. style="folded"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -811,7 +811,7 @@ g:
 ```
 **使用流式集合**
 ```bash
-yq '.. style="flow"' - <<'YAML'
+mihomo yq '.. style="flow"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -829,7 +829,7 @@ YAML
 ```
 **重置样式**
 ```bash
-yq '... style=""' - <<'YAML'
+mihomo yq '... style=""' - <<'YAML'
 {a: cat, "b": 5, 'c': 3.2, "e": true,  f: [1,2,3], "g": { something: "cool"} }
 YAML
 ```
@@ -847,7 +847,7 @@ g:
 ```
 **根据目标值计算样式**
 ```bash
-yq '.[] style |= .' - <<'YAML'
+mihomo yq '.[] style |= .' - <<'YAML'
 a: single
 b: double
 YAML
@@ -858,7 +858,7 @@ b: "double"
 ```
 **读取样式**
 ```bash
-yq '.. | style' - <<'YAML'
+mihomo yq '.. | style' - <<'YAML'
 {a: "cat", b: 'thing'}
 YAML
 ```
@@ -873,7 +873,7 @@ single
 
 **读取标签**
 ```bash
-yq '.. | tag' - <<'YAML'
+mihomo yq '.. | tag' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -891,7 +891,7 @@ YAML
 ```
 **使用 `type` 别名**
 ```bash
-yq '.. | type' - <<'YAML'
+mihomo yq '.. | type' - <<'YAML'
 a: cat
 b: 5
 c: 3.2
@@ -909,14 +909,14 @@ YAML
 ```
 **设置自定义标签**
 ```bash
-printf '%s\n' 'a: str' | yq '.a tag = "!!mikefarah"' -
+printf '%s\n' 'a: str' | mihomo yq '.a tag = "!!mikefarah"' -
 ```
 ```yaml
 a: !!mikefarah str
 ```
 **把数字重新标记为字符串**
 ```bash
-yq '(.. | select(tag == "!!int")) tag= "!!str"' - <<'YAML'
+mihomo yq '(.. | select(tag == "!!int")) tag= "!!str"' - <<'YAML'
 a: cat
 b: 5
 c: 3.2

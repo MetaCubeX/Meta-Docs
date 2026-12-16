@@ -7,7 +7,7 @@ unsuitable for cryptographic purposes.
 
 **Shuffle an array**
 ```bash
-yq 'shuffle' - <<'YAML'
+mihomo yq 'shuffle' - <<'YAML'
 - 1
 - 2
 - 3
@@ -28,7 +28,7 @@ One possible result
 
 **Shuffle a nested array**
 ```bash
-yq '.cool |= shuffle' - <<'YAML'
+mihomo yq '.cool |= shuffle' - <<'YAML'
 cool:
   - 1
   - 2
@@ -59,7 +59,7 @@ Keep the first occurrence of each distinct value in input order. Use
 
 **Remove duplicate scalars**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - 2
 - 1
 - 3
@@ -75,7 +75,7 @@ YAML
 
 **Compare different spellings of null**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - ~
 - null
 - ~
@@ -90,7 +90,7 @@ YAML
 
 **Group nulls by tag**
 ```bash
-yq 'unique_by(tag)' - <<'YAML'
+mihomo yq 'unique_by(tag)' - <<'YAML'
 - ~
 - null
 - ~
@@ -104,7 +104,7 @@ YAML
 
 **Remove duplicate maps**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - name: harry
   pet: cat
 - name: billy
@@ -123,7 +123,7 @@ YAML
 
 **Keep the first map for each field value**
 ```bash
-yq 'unique_by(.name)' - <<'YAML'
+mihomo yq 'unique_by(.name)' - <<'YAML'
 - name: harry
   pet: cat
 - name: billy
@@ -142,7 +142,7 @@ YAML
 
 **Remove duplicate arrays**
 ```bash
-yq 'unique' - <<'YAML'
+mihomo yq 'unique' - <<'YAML'
 - - cat
   - dog
 - - cat
@@ -167,7 +167,7 @@ Return the smallest value of an array. An empty array produces no result.
 
 **Find the smallest integer**
 ```bash
-yq 'min' - <<'YAML'
+mihomo yq 'min' - <<'YAML'
 - 99
 - 16
 - 12
@@ -182,7 +182,7 @@ YAML
 
 **Find the smallest string**
 ```bash
-yq 'min' - <<'YAML'
+mihomo yq 'min' - <<'YAML'
 - foo
 - bar
 - baz
@@ -195,7 +195,7 @@ bar
 
 **Find the minimum of an empty array**
 ```bash
-printf '%s\n' '[]' | yq 'min' -
+printf '%s\n' '[]' | mihomo yq 'min' -
 ```
 
 No output.
@@ -208,7 +208,7 @@ Return the largest value of an array. An empty array produces no result.
 
 **Find the largest integer**
 ```bash
-yq 'max' - <<'YAML'
+mihomo yq 'max' - <<'YAML'
 - 99
 - 16
 - 12
@@ -223,7 +223,7 @@ YAML
 
 **Find the largest string**
 ```bash
-yq 'max' - <<'YAML'
+mihomo yq 'max' - <<'YAML'
 - foo
 - bar
 - baz
@@ -236,7 +236,7 @@ foo
 
 **Find the maximum of an empty array**
 ```bash
-printf '%s\n' '[]' | yq 'max' -
+printf '%s\n' '[]' | mihomo yq 'max' -
 ```
 
 No output.
@@ -252,7 +252,7 @@ path.
 
 **Concatenate two arrays**
 ```bash
-yq '.a + .b' - <<'YAML'
+mihomo yq '.a + .b' - <<'YAML'
 a:
   - 1
   - 2
@@ -271,7 +271,7 @@ YAML
 
 **Extend an existing array**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: [1,2]
 b:
   - 3
@@ -288,7 +288,7 @@ b:
 
 **Add null to an array**
 ```bash
-yq '.a + null' - <<'YAML'
+mihomo yq '.a + null' - <<'YAML'
 a:
   - 1
   - 2
@@ -302,7 +302,7 @@ YAML
 
 **Append one element**
 ```bash
-yq '.a += "cat"' - <<'YAML'
+mihomo yq '.a += "cat"' - <<'YAML'
 a: ['dog']
 YAML
 ```
@@ -313,7 +313,7 @@ a: ['dog', 'cat']
 
 **Prepend one element**
 ```bash
-yq '.a = ["cat"] + .a' - <<'YAML'
+mihomo yq '.a = ["cat"] + .a' - <<'YAML'
 a:
   - dog
 YAML
@@ -327,7 +327,7 @@ a:
 
 **Append a map**
 ```bash
-yq '.a + {"cat": "meow"}' - <<'YAML'
+mihomo yq '.a + {"cat": "meow"}' - <<'YAML'
 a:
   - dog: woof
 YAML
@@ -340,7 +340,7 @@ YAML
 
 **Append to several nested arrays**
 ```bash
-yq '.a[].b += ["mouse"]' - <<'YAML'
+mihomo yq '.a[].b += ["mouse"]' - <<'YAML'
 a:
   a1:
     b:
@@ -369,7 +369,7 @@ a:
 
 **Concatenate strings**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: cat
 b: meow
 YAML
@@ -382,7 +382,7 @@ b: meow
 
 **Add a floating-point value**
 ```bash
-yq '.a = .a + .b' - <<'YAML'
+mihomo yq '.a = .a + .b' - <<'YAML'
 a: 3
 b: 4.9
 YAML
@@ -395,7 +395,7 @@ b: 4.9
 
 **Add integers**
 ```bash
-yq '.a = .a + .b' - <<'YAML'
+mihomo yq '.a = .a + .b' - <<'YAML'
 a: 3
 b: 4
 YAML
@@ -408,7 +408,7 @@ b: 4
 
 **Increment each value**
 ```bash
-yq '.[] += 1' - <<'YAML'
+mihomo yq '.[] += 1' - <<'YAML'
 a: 3
 b: 5
 YAML
@@ -421,7 +421,7 @@ b: 6
 
 **Add a duration**
 ```bash
-printf '%s\n' 'a: 2021-01-01T00:00:00Z' | yq '.a += "3h10m"' -
+printf '%s\n' 'a: 2021-01-01T00:00:00Z' | mihomo yq '.a += "3h10m"' -
 ```
 
 ```yaml
@@ -430,7 +430,7 @@ a: 2021-01-01T03:10:00Z
 
 **Add a duration with a custom time layout**
 ```bash
-yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a += "3h1m")' - <<'YAML'
+mihomo yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a += "3h1m")' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
 YAML
 ```
@@ -441,7 +441,7 @@ a: Saturday, 15-Dec-01 at 6:00AM GMT
 
 **Add a value to null**
 ```bash
-yq --null-input 'null + "cat"'
+mihomo yq --null-input 'null + "cat"'
 ```
 
 ```yaml
@@ -450,7 +450,7 @@ cat
 
 **Merge maps one level deep**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a:
   thing:
     name: Astuff
@@ -480,7 +480,7 @@ b:
 
 **Concatenate tagged strings**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: !horse cat
 b: !goat _meow
 YAML
@@ -493,7 +493,7 @@ b: !goat _meow
 
 **Add tagged numbers**
 ```bash
-yq '.a += .b' - <<'YAML'
+mihomo yq '.a += .b' - <<'YAML'
 a: !horse 1.2
 b: !goat 2.3
 YAML
@@ -513,7 +513,7 @@ the right. The comparison also handles nested arrays and maps.
 
 **Subtract arrays**
 ```bash
-yq --null-input '[1,2] - [2,3]'
+mihomo yq --null-input '[1,2] - [2,3]'
 ```
 
 ```yaml
@@ -522,7 +522,7 @@ yq --null-input '[1,2] - [2,3]'
 
 **Remove a nested array**
 ```bash
-yq --null-input '[[1], 1, 2] - [[1], 3]'
+mihomo yq --null-input '[[1], 1, 2] - [[1], 3]'
 ```
 
 ```yaml
@@ -532,7 +532,7 @@ yq --null-input '[[1], 1, 2] - [[1], 3]'
 
 **Remove a nested map**
 ```bash
-yq '. - [{"c": "d", "a": "b"}]' - <<'YAML'
+mihomo yq '. - [{"c": "d", "a": "b"}]' - <<'YAML'
 - a: b
   c: d
 - a: b
@@ -545,7 +545,7 @@ YAML
 
 **Subtract floating-point values**
 ```bash
-yq '.a = .a - .b' - <<'YAML'
+mihomo yq '.a = .a - .b' - <<'YAML'
 a: 3
 b: 4.5
 YAML
@@ -558,7 +558,7 @@ b: 4.5
 
 **Subtract integers**
 ```bash
-yq '.a = .a - .b' - <<'YAML'
+mihomo yq '.a = .a - .b' - <<'YAML'
 a: 3
 b: 4
 YAML
@@ -571,7 +571,7 @@ b: 4
 
 **Decrement numbers**
 ```bash
-yq '.[] -= 1' - <<'YAML'
+mihomo yq '.[] -= 1' - <<'YAML'
 a: 3
 b: 5
 YAML
@@ -584,7 +584,7 @@ b: 4
 
 **Subtract a duration**
 ```bash
-printf '%s\n' 'a: 2021-01-01T03:10:00Z' | yq '.a -= "3h10m"' -
+printf '%s\n' 'a: 2021-01-01T03:10:00Z' | mihomo yq '.a -= "3h10m"' -
 ```
 
 ```yaml
@@ -593,7 +593,7 @@ a: 2021-01-01T00:00:00Z
 
 **Subtract a duration with a custom layout**
 ```bash
-yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a -= "3h1m")' - <<'YAML'
+mihomo yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST", .a -= "3h1m")' - <<'YAML'
 a: Saturday, 15-Dec-01 at 6:00AM GMT
 YAML
 ```
@@ -604,7 +604,7 @@ a: Saturday, 15-Dec-01 at 2:59AM GMT
 
 **Subtract tagged numbers**
 ```bash
-yq '.a -= .b' - <<'YAML'
+mihomo yq '.a -= .b' - <<'YAML'
 a: !horse 2
 b: !goat 1
 YAML
@@ -634,13 +634,13 @@ at existing fields.
 | `n` | Only add fields absent from the left. |
 | `c` | Replace custom tags with the incoming tags. |
 
-For two files you can also use `yq '. *= load("local.yml")' base.yml`.
+For two files you can also use `mihomo yq '. *= load("local.yml")' base.yml`.
 For arrays where the same item can appear at different positions, see
 [merge arrays by a shared key](#merge-arrays-by-a-shared-key).
 
 **Multiply integers**
 ```bash
-yq '.a *= .b' - <<'YAML'
+mihomo yq '.a *= .b' - <<'YAML'
 a: 3
 b: 4
 YAML
@@ -653,7 +653,7 @@ b: 4
 
 **Repeat a string field**
 ```bash
-printf '%s\n' 'b: banana' | yq '.b * 4' -
+printf '%s\n' 'b: banana' | mihomo yq '.b * 4' -
 ```
 
 ```yaml
@@ -662,7 +662,7 @@ bananabananabananabanana
 
 **Repeat a string with the multiplier first**
 ```bash
-printf '%s\n' 'b: banana' | yq '4 * .b' -
+printf '%s\n' 'b: banana' | mihomo yq '4 * .b' -
 ```
 
 ```yaml
@@ -671,7 +671,7 @@ bananabananabananabanana
 
 **Repeat a literal string by a field value**
 ```bash
-printf '%s\n' 'n: 4' | yq '"banana" * .n' -
+printf '%s\n' 'n: 4' | mihomo yq '"banana" * .n' -
 ```
 
 ```yaml
@@ -680,7 +680,7 @@ bananabananabananabanana
 
 **Use a field as the multiplier**
 ```bash
-printf '%s\n' 'n: 4' | yq '.n * "banana"' -
+printf '%s\n' 'n: 4' | mihomo yq '.n * "banana"' -
 ```
 
 ```yaml
@@ -689,7 +689,7 @@ bananabananabananabanana
 
 **Return only the merged map**
 ```bash
-yq '.a * .b' - <<'YAML'
+mihomo yq '.a * .b' - <<'YAML'
 a:
   field: me
   fieldA: cat
@@ -709,7 +709,7 @@ fieldB: dog
 
 **Keep the parent map**
 ```bash
-yq '. * {"a":.b}' - <<'YAML'
+mihomo yq '. * {"a":.b}' - <<'YAML'
 a:
   field: me
   fieldA: cat
@@ -734,7 +734,7 @@ b:
 
 **Keep the style of the left map**
 ```bash
-yq '. * {"a":.b}' - <<'YAML'
+mihomo yq '. * {"a":.b}' - <<'YAML'
 a: {things: great}
 b:
   also: "me"
@@ -749,7 +749,7 @@ b:
 
 **Replace an array**
 ```bash
-yq '. * {"a":.b}' - <<'YAML'
+mihomo yq '. * {"a":.b}' - <<'YAML'
 a:
   - 1
   - 2
@@ -774,7 +774,7 @@ b:
 
 **Update existing fields only**
 ```bash
-yq '.a *? .b' - <<'YAML'
+mihomo yq '.a *? .b' - <<'YAML'
 a:
   thing: one
   cat: frog
@@ -791,7 +791,7 @@ cat: frog
 
 **Add new fields only**
 ```bash
-yq '.a *n .b' - <<'YAML'
+mihomo yq '.a *n .b' - <<'YAML'
 a:
   thing: one
   cat: frog
@@ -809,7 +809,7 @@ missing: two
 
 **Append arrays**
 ```bash
-yq '.a *+ .b' - <<'YAML'
+mihomo yq '.a *+ .b' - <<'YAML'
 a:
   array:
     - 1
@@ -838,7 +838,7 @@ value: banana
 
 **Append arrays at existing fields only**
 ```bash
-yq '.a *?+ .b' - <<'YAML'
+mihomo yq '.a *?+ .b' - <<'YAML'
 a:
   thing:
     - 1
@@ -862,7 +862,7 @@ thing:
 
 **Merge arrays by position**
 ```bash
-yq '.a *d .b' - <<'YAML'
+mihomo yq '.a *d .b' - <<'YAML'
 a:
   - name: fred
     age: 12
@@ -918,7 +918,7 @@ newArray:
 ```
 
 ```bash
-idPath=".a" originalPath=".myArray" otherPath=".newArray" yq ea '
+idPath=".a" originalPath=".myArray" otherPath=".newArray" mihomo yq ea '
   (
     (
       (eval(strenv(originalPath)) + eval(strenv(otherPath))) |
@@ -946,7 +946,7 @@ something: else
 
 **Wrap a value under a new key**
 ```bash
-yq '. * {"a": {"c": .a}}' - <<'YAML'
+mihomo yq '. * {"a": {"c": .a}}' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -963,7 +963,7 @@ b: dog
 An extracted fragment can contain an alias whose anchor is elsewhere in the input. Apply `explode(.)` to the source before extracting it if the result will be used alone.
 
 ```bash
-yq '.c * .b' - <<'YAML'
+mihomo yq '.c * .b' - <<'YAML'
 a: &cat
   c: frog
 b:
@@ -980,7 +980,7 @@ f: *cat
 
 **Copy an anchor name**
 ```bash
-yq '.c * .a' - <<'YAML'
+mihomo yq '.c * .a' - <<'YAML'
 a:
   c: &cat frog
 b:
@@ -997,7 +997,7 @@ c: &cat frog
 
 **Merge maps containing merge keys**
 ```bash
-yq '.foobar * .foobarList' - <<'YAML'
+mihomo yq '.foobar * .foobarList' - <<'YAML'
 foo: &foo
   a: foo_a
   thing: foo_thing
@@ -1030,7 +1030,7 @@ b: foobarList_b
 
 **Multiply tagged numbers**
 ```bash
-yq '.a = .a * .b' - <<'YAML'
+mihomo yq '.a = .a * .b' - <<'YAML'
 a: !horse 2
 b: !goat 3
 YAML
@@ -1043,7 +1043,7 @@ b: !goat 3
 
 **Merge tagged maps**
 ```bash
-yq '.a = .a * .b' - <<'YAML'
+mihomo yq '.a = .a * .b' - <<'YAML'
 a: !horse
   cat: meow
 b: !goat
@@ -1061,7 +1061,7 @@ b: !goat
 
 **Replace custom tags**
 ```bash
-yq '.a *=c .b' - <<'YAML'
+mihomo yq '.a *=c .b' - <<'YAML'
 a: !horse
   cat: meow
 b: !goat
@@ -1079,7 +1079,7 @@ b: !goat
 
 **Merge null with a map**
 ```bash
-yq --null-input 'null * {"some": "thing"}'
+mihomo yq --null-input 'null * {"some": "thing"}'
 ```
 
 ```yaml
@@ -1088,7 +1088,7 @@ some: thing
 
 **Merge a map with null**
 ```bash
-yq --null-input '{"some": "thing"} * null'
+mihomo yq --null-input '{"some": "thing"} * null'
 ```
 
 ```yaml
@@ -1097,7 +1097,7 @@ some: thing
 
 **Merge null with an array**
 ```bash
-yq --null-input 'null * ["some"]'
+mihomo yq --null-input 'null * ["some"]'
 ```
 
 ```yaml
@@ -1106,7 +1106,7 @@ yq --null-input 'null * ["some"]'
 
 **Merge an array with null**
 ```bash
-yq --null-input '["some"] * null'
+mihomo yq --null-input '["some"] * null'
 ```
 
 ```yaml
@@ -1122,7 +1122,7 @@ an infinity. Check the divisor before emitting a result for JSON.
 
 **Split a string**
 ```bash
-yq '.c = .a / .b' - <<'YAML'
+mihomo yq '.c = .a / .b' - <<'YAML'
 a: cat_meow
 b: _
 YAML
@@ -1138,7 +1138,7 @@ c:
 
 **Divide numbers**
 ```bash
-yq '.a = .a / .b' - <<'YAML'
+mihomo yq '.a = .a / .b' - <<'YAML'
 a: 12
 b: 2.5
 YAML
@@ -1151,7 +1151,7 @@ b: 2.5
 
 **Divide by zero**
 ```bash
-yq '.a = .a / 0 | .b = .b / 0' - <<'YAML'
+mihomo yq '.a = .a / 0 | .b = .b / 0' - <<'YAML'
 a: 1
 b: -1
 YAML
@@ -1171,7 +1171,7 @@ an error. Floating-point remainder by zero can yield `NaN`.
 
 **Compute an integer remainder**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 13
 b: 2
 YAML
@@ -1184,7 +1184,7 @@ b: 2
 
 **Compute a floating-point remainder**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 12
 b: 2.5
 YAML
@@ -1197,7 +1197,7 @@ b: 2.5
 
 **Use a zero divisor with integers**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 1
 b: 0
 YAML
@@ -1211,7 +1211,7 @@ Error: cannot modulo by 0
 
 **Use a zero divisor with floating-point arithmetic**
 ```bash
-yq '.a = .a % .b' - <<'YAML'
+mihomo yq '.a = .a % .b' - <<'YAML'
 a: 1.1
 b: 0
 YAML
@@ -1231,7 +1231,7 @@ cannot be converted, such as null, raises an error with its path.
 
 **Parse numeric strings**
 ```bash
-yq '.[] | to_number' - <<'YAML'
+mihomo yq '.[] | to_number' - <<'YAML'
 - "3"
 - "3.1"
 - "-1e3"
@@ -1246,7 +1246,7 @@ YAML
 
 **Keep existing numbers**
 ```bash
-yq '.[] | to_number' - <<'YAML'
+mihomo yq '.[] | to_number' - <<'YAML'
 - 3
 - 3.1
 - -1e3
@@ -1261,7 +1261,7 @@ YAML
 
 **Try to convert null**
 ```bash
-yq --null-input '.a.b | to_number'
+mihomo yq --null-input '.a.b | to_number'
 ```
 
 Expected standard error (exit status 1)

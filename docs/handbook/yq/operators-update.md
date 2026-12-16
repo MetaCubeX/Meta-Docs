@@ -5,21 +5,21 @@
 
 **构造空数组**
 ```bash
-yq --null-input '[]'
+mihomo yq --null-input '[]'
 ```
 ```yaml
 []
 ```
 **收集一个值**
 ```bash
-yq --null-input '["cat"]'
+mihomo yq --null-input '["cat"]'
 ```
 ```yaml
 - cat
 ```
 **收集多个结果**
 ```bash
-yq '[.a, .b]' - <<'YAML'
+mihomo yq '[.a, .b]' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -34,14 +34,14 @@ YAML
 
 **创建空映射**
 ```bash
-yq --null-input '{}'
+mihomo yq --null-input '{}'
 ```
 ```yaml
 {}
 ```
 **包装已有映射**
 ```bash
-printf '%s\n' 'name: Mike' | yq '{"wrap": .}' -
+printf '%s\n' 'name: Mike' | mihomo yq '{"wrap": .}' -
 ```
 ```yaml
 wrap:
@@ -50,7 +50,7 @@ wrap:
 **使用带多个值的计算键**
 多个值可能让同一个键出现不止一次。当结果必须键唯一时，请用单个数组值，如 `{.name: [.pets[]]}`。
 ```bash
-yq '{.name: .pets.[]}' - <<'YAML'
+mihomo yq '{.name: .pets.[]}' - <<'YAML'
 name: Mike
 pets:
   - cat
@@ -63,7 +63,7 @@ Mike: dog
 ```
 **跨文档构造映射**
 ```bash
-yq '{.name: .pets.[]}' - <<'YAML'
+mihomo yq '{.name: .pets.[]}' - <<'YAML'
 name: Mike
 pets:
   - cat
@@ -84,14 +84,14 @@ Rosey: sheep
 ```
 **无输入创建映射**
 ```bash
-yq --null-input '{"wrap": "frog"}'
+mihomo yq --null-input '{"wrap": "frog"}'
 ```
 ```yaml
 wrap: frog
 ```
 **创建多个嵌套映射**
 ```bash
-yq --null-input '(.a.b = "foo") | (.d.e = "bar")'
+mihomo yq --null-input '(.a.b = "foo") | (.d.e = "bar")'
 ```
 ```yaml
 a:
@@ -105,7 +105,7 @@ d:
 
 **创建嵌套文档**
 ```bash
-yq --null-input '.a.b = "cat" | .x = "frog"'
+mihomo yq --null-input '.a.b = "cat" | .x = "frog"'
 ```
 ```yaml
 a:
@@ -114,7 +114,7 @@ x: frog
 ```
 **用子节点替换节点**
 ```bash
-yq '.a |= .b' - <<'YAML'
+mihomo yq '.a |= .b' - <<'YAML'
 a:
   b:
     g: foof
@@ -126,7 +126,7 @@ a:
 ```
 **将每个数组元素翻倍**
 ```bash
-yq '.[] |= . * 2' - <<'YAML'
+mihomo yq '.[] |= . * 2' - <<'YAML'
 - 1
 - 2
 - 3
@@ -147,7 +147,7 @@ a: apples
 b: bob
 ```
 ```bash
-yq eval-all 'select(fileIndex==0).a = select(fileIndex==1) | select(fileIndex==0)' sample.yml another.yml
+mihomo yq eval-all 'select(fileIndex==0).a = select(fileIndex==1) | select(fileIndex==0)' sample.yml another.yml
 ```
 ```yaml
 a:
@@ -155,7 +155,7 @@ a:
 ```
 **复制兄弟节点的值**
 ```bash
-yq '.a = .b' - <<'YAML'
+mihomo yq '.a = .b' - <<'YAML'
 a:
   b: child
 b: sibling
@@ -167,7 +167,7 @@ b: sibling
 ```
 **更新多个路径**
 ```bash
-yq '(.a, .c) = "potato"' - <<'YAML'
+mihomo yq '(.a, .c) = "potato"' - <<'YAML'
 a: fieldA
 b: fieldB
 c: fieldC
@@ -180,7 +180,7 @@ c: potato
 ```
 **赋值字符串**
 ```bash
-yq '.a.b = "frog"' - <<'YAML'
+mihomo yq '.a.b = "frog"' - <<'YAML'
 a:
   b: apple
 YAML
@@ -191,7 +191,7 @@ a:
 ```
 **使用相对赋值**
 ```bash
-yq '.a.b |= "frog"' - <<'YAML'
+mihomo yq '.a.b |= "frog"' - <<'YAML'
 a:
   b: apple
 YAML
@@ -202,7 +202,7 @@ a:
 ```
 **更新嵌套选择**
 ```bash
-yq '(.a[] | select(. == "apple")) = "frog"' - <<'YAML'
+mihomo yq '(.a[] | select(. == "apple")) = "frog"' - <<'YAML'
 a:
   b: apple
   c: cactus
@@ -215,7 +215,7 @@ a:
 ```
 **替换选中的数组元素**
 ```bash
-yq '(.[] | select(. == "*andy")) = "bogs"' - <<'YAML'
+mihomo yq '(.[] | select(. == "*andy")) = "bogs"' - <<'YAML'
 - candy
 - apple
 - sandy
@@ -228,7 +228,7 @@ YAML
 ```
 **创建缺失的映射**
 ```bash
-printf '%s\n' '{}' | yq '.a.b |= "bogs"' -
+printf '%s\n' '{}' | mihomo yq '.a.b |= "bogs"' -
 ```
 ```yaml
 a:
@@ -236,14 +236,14 @@ a:
 ```
 **替换值时保留锚点**
 ```bash
-printf '%s\n' 'a: &cool cat' | yq '.a = "dog"' -
+printf '%s\n' 'a: &cool cat' | mihomo yq '.a = "dog"' -
 ```
 ```yaml
 a: &cool dog
 ```
 **创建缺失的映射和数组**
 ```bash
-printf '%s\n' '{}' | yq '.a.b.[0] |= "bogs"' -
+printf '%s\n' '{}' | mihomo yq '.a.b.[0] |= "bogs"' -
 ```
 ```yaml
 a:
@@ -252,7 +252,7 @@ a:
 ```
 **保留目标的自定义标签**
 ```bash
-yq '.a = .b' - <<'YAML'
+mihomo yq '.a = .b' - <<'YAML'
 a: !cat meow
 b: !dog woof
 YAML
@@ -263,7 +263,7 @@ b: !dog woof
 ```
 **替换目标的自定义标签**
 ```bash
-yq '.a =c .b' - <<'YAML'
+mihomo yq '.a =c .b' - <<'YAML'
 a: !cat meow
 b: !dog woof
 YAML
@@ -278,7 +278,7 @@ b: !dog woof
 
 **更新值及其样式**
 ```bash
-yq 'with(.a.deeply.nested; . = "newValue" | . style="single")' - <<'YAML'
+mihomo yq 'with(.a.deeply.nested; . = "newValue" | . style="single")' - <<'YAML'
 a:
   deeply:
     nested: value
@@ -291,7 +291,7 @@ a:
 ```
 **编辑多个嵌套属性**
 ```bash
-yq 'with(.a.deeply; .nested = "newValue" | .other= "newThing")' - <<'YAML'
+mihomo yq 'with(.a.deeply; .nested = "newValue" | .other= "newThing")' - <<'YAML'
 a:
   deeply:
     nested: value
@@ -306,7 +306,7 @@ a:
 ```
 **相对每一项更新数组元素**
 ```bash
-yq 'with(.myArray[]; .b = .a + " yum")' - <<'YAML'
+mihomo yq 'with(.myArray[]; .b = .a + " yum")' - <<'YAML'
 myArray:
   - a: apple
   - a: banana
@@ -325,7 +325,7 @@ myArray:
 
 **删除映射条目**
 ```bash
-yq 'del(.b)' - <<'YAML'
+mihomo yq 'del(.b)' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -335,7 +335,7 @@ a: cat
 ```
 **删除嵌套字段**
 ```bash
-yq 'del(.a.a1)' - <<'YAML'
+mihomo yq 'del(.a.a1)' - <<'YAML'
 a:
   a1: fred
   a2: frood
@@ -347,7 +347,7 @@ a:
 ```
 **删除数组元素**
 ```bash
-yq 'del(.[1])' - <<'YAML'
+mihomo yq 'del(.[1])' - <<'YAML'
 - 1
 - 2
 - 3
@@ -359,7 +359,7 @@ YAML
 ```
 **删除嵌套数组元素**
 ```bash
-yq 'del(.[0].a)' - <<'YAML'
+mihomo yq 'del(.[0].a)' - <<'YAML'
 - a: cat
   b: dog
 YAML
@@ -369,7 +369,7 @@ YAML
 ```
 **保持未匹配的条目不变**
 ```bash
-yq 'del(.c)' - <<'YAML'
+mihomo yq 'del(.c)' - <<'YAML'
 a: cat
 b: dog
 YAML
@@ -380,7 +380,7 @@ b: dog
 ```
 **删除匹配的条目**
 ```bash
-yq 'del( .[] | select(. == "*at") )' - <<'YAML'
+mihomo yq 'del( .[] | select(. == "*at") )' - <<'YAML'
 a: cat
 b: dog
 c: bat
@@ -391,7 +391,7 @@ b: dog
 ```
 **递归删除匹配的键**
 ```bash
-yq 'del(.. | select(has("name")).name)' - <<'YAML'
+mihomo yq 'del(.. | select(has("name")).name)' - <<'YAML'
 a:
   name: frog
   b:
@@ -410,7 +410,7 @@ a:
 
 **选择映射键**
 ```bash
-yq '.myMap |= pick(["hamster", "cat", "goat"])' - <<'YAML'
+mihomo yq '.myMap |= pick(["hamster", "cat", "goat"])' - <<'YAML'
 myMap:
   cat: meow
   dog: bark
@@ -425,7 +425,7 @@ myMap:
 ```
 **把一个键放在首位并保留其余**
 ```bash
-yq '.myMap |= pick( (["thing"] + keys) | unique)' - <<'YAML'
+mihomo yq '.myMap |= pick( (["thing"] + keys) | unique)' - <<'YAML'
 myMap:
   cat: meow
   dog: bark
@@ -442,7 +442,7 @@ myMap:
 ```
 **选择数组索引**
 ```bash
-yq 'pick([2, 0, 734, -5])' - <<'YAML'
+mihomo yq 'pick([2, 0, 734, -5])' - <<'YAML'
 - cat
 - leopard
 - lion
@@ -458,7 +458,7 @@ YAML
 
 **省略映射键**
 ```bash
-yq '.myMap |= omit(["hamster", "cat", "goat"])' - <<'YAML'
+mihomo yq '.myMap |= omit(["hamster", "cat", "goat"])' - <<'YAML'
 myMap:
   cat: meow
   dog: bark
@@ -473,7 +473,7 @@ myMap:
 ```
 **省略数组索引**
 ```bash
-yq 'omit([2, 0, 734, -5])' - <<'YAML'
+mihomo yq 'omit([2, 0, 734, -5])' - <<'YAML'
 - cat
 - leopard
 - lion
@@ -488,7 +488,7 @@ YAML
 
 **列出映射的条目**
 ```bash
-yq 'to_entries' - <<'YAML'
+mihomo yq 'to_entries' - <<'YAML'
 a: 1
 b: 2
 YAML
@@ -501,7 +501,7 @@ YAML
 ```
 **列出带索引的数组条目**
 ```bash
-yq 'to_entries' - <<'YAML'
+mihomo yq 'to_entries' - <<'YAML'
 - a
 - b
 YAML
@@ -514,13 +514,13 @@ YAML
 ```
 **列出 null 的条目**
 ```bash
-printf '%s\n' 'null' | yq 'to_entries' -
+printf '%s\n' 'null' | mihomo yq 'to_entries' -
 ```
 无输出。
 
 **由条目重建映射**
 ```bash
-yq 'to_entries | from_entries' - <<'YAML'
+mihomo yq 'to_entries | from_entries' - <<'YAML'
 a: 1
 b: 2
 YAML
@@ -531,7 +531,7 @@ b: 2
 ```
 **构建带数字键的映射**
 ```bash
-yq 'to_entries | from_entries' - <<'YAML'
+mihomo yq 'to_entries | from_entries' - <<'YAML'
 - a
 - b
 YAML
@@ -542,7 +542,7 @@ YAML
 ```
 **重命名键**
 ```bash
-yq 'with_entries(.key |= "KEY_" + .)' - <<'YAML'
+mihomo yq 'with_entries(.key |= "KEY_" + .)' - <<'YAML'
 a: 1
 b: 2
 YAML
@@ -553,7 +553,7 @@ KEY_b: 2
 ```
 **递归重命名键**
 ```bash
-yq '(.. | select(tag=="!!map")) |= with_entries(.key |= "KEY_" + .)' - <<'YAML'
+mihomo yq '(.. | select(tag=="!!map")) |= with_entries(.key |= "KEY_" + .)' - <<'YAML'
 a: 1
 b:
   b_a: nested
@@ -568,7 +568,7 @@ KEY_b:
 ```
 **按降序排序映射键**
 ```bash
-yq 'to_entries | sort_by(.key) | reverse | from_entries' - <<'YAML'
+mihomo yq 'to_entries | sort_by(.key) | reverse | from_entries' - <<'YAML'
 a: 1
 c: 3
 b: 2
@@ -581,7 +581,7 @@ a: 1
 ```
 **按值过滤条目**
 ```bash
-yq 'with_entries(select(.value | has("b")))' - <<'YAML'
+mihomo yq 'with_entries(select(.value | has("b")))' - <<'YAML'
 a:
   b: bird
 c:
@@ -598,7 +598,7 @@ a:
 
 **保留非空项的原始索引**
 ```bash
-yq '.cool |= array_to_map' - <<'YAML'
+mihomo yq '.cool |= array_to_map' - <<'YAML'
 cool:
   - null
   - null
@@ -615,7 +615,7 @@ cool:
 
 **转换每个数组元素**
 ```bash
-yq 'map(. + 1)' - <<'YAML'
+mihomo yq 'map(. + 1)' - <<'YAML'
 - 1
 - 2
 - 3
@@ -628,7 +628,7 @@ YAML
 ```
 **转换每个映射值**
 ```bash
-yq 'map_values(. + 1)' - <<'YAML'
+mihomo yq 'map_values(. + 1)' - <<'YAML'
 a: 1
 b: 2
 c: 3
@@ -641,7 +641,7 @@ c: 4
 ```
 **映射时移除条目**
 ```bash
-yq 'map_values(select(. != null))' - <<'YAML'
+mihomo yq 'map_values(select(. != null))' - <<'YAML'
 a: 1
 b: null
 c: 3
@@ -657,7 +657,7 @@ c: 3
 
 **数字求和**
 ```bash
-yq '.[] as $item ireduce (0; . + $item)' - <<'YAML'
+mihomo yq '.[] as $item ireduce (0; . + $item)' - <<'YAML'
 - 10
 - 2
 - 5
@@ -678,7 +678,7 @@ a: cat
 b: dog
 ```
 ```bash
-yq eval-all '. as $item ireduce ({}; . * $item )' sample.yml another.yml
+mihomo yq eval-all '. as $item ireduce ({}; . * $item )' sample.yml another.yml
 ```
 ```yaml
 a: cat
@@ -686,7 +686,7 @@ b: dog
 ```
 **按字段索引数组**
 ```bash
-yq '.[] as $item ireduce ({}; .[$item | .name] = ($item | .has) )' - <<'YAML'
+mihomo yq '.[] as $item ireduce ({}; .[$item | .name] = ($item | .has) )' - <<'YAML'
 - name: Cathy
   has: apples
 - name: Bob
@@ -703,7 +703,7 @@ Bob: bananas
 
 **移除所有嵌套数组层**
 ```bash
-yq 'flatten' - <<'YAML'
+mihomo yq 'flatten' - <<'YAML'
 - 1
 - - 2
 - - - 3
@@ -716,7 +716,7 @@ YAML
 ```
 **移除一层**
 ```bash
-yq 'flatten(1)' - <<'YAML'
+mihomo yq 'flatten(1)' - <<'YAML'
 - 1
 - - 2
 - - - 3
@@ -729,14 +729,14 @@ YAML
 ```
 **展平空数组**
 ```bash
-printf '%s\n' '- []' | yq 'flatten' -
+printf '%s\n' '- []' | mihomo yq 'flatten' -
 ```
 ```yaml
 []
 ```
 **保持映射完整**
 ```bash
-yq 'flatten' - <<'YAML'
+mihomo yq 'flatten' - <<'YAML'
 - foo: bar
 - - foo: baz
 YAML
@@ -751,7 +751,7 @@ YAML
 
 **按字段分组**
 ```bash
-yq 'group_by(.foo)' - <<'YAML'
+mihomo yq 'group_by(.foo)' - <<'YAML'
 - foo: 1
   bar: 10
 - foo: 3
@@ -770,7 +770,7 @@ YAML
 ```
 **按缺失或 null 键分组**
 ```bash
-yq 'group_by(.foo)' - <<'YAML'
+mihomo yq 'group_by(.foo)' - <<'YAML'
 - cat: dog
 - foo: 1
   bar: 10
@@ -797,7 +797,7 @@ YAML
 
 **转置数组**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - - foo
   - bar
   - baz
@@ -816,7 +816,7 @@ YAML
 ```
 **转置不同长度的行**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - - foo
   - bar
   - baz
@@ -838,7 +838,7 @@ YAML
 ```
 **把映射变成列**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - foo: a
   bar: b
   baz: c
@@ -860,7 +860,7 @@ baz:
 ```
 **处理缺失字段**
 ```bash
-yq 'pivot' - <<'YAML'
+mihomo yq 'pivot' - <<'YAML'
 - foo: a
   bar: b
   baz: c
@@ -890,7 +890,7 @@ what:
 
 **按字符串字段排序**
 ```bash
-yq 'sort_by(.a)' - <<'YAML'
+mihomo yq 'sort_by(.a)' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -903,7 +903,7 @@ YAML
 ```
 **按多个字段排序**
 ```bash
-yq 'sort_by(.a, .b)' - <<'YAML'
+mihomo yq 'sort_by(.a, .b)' - <<'YAML'
 - a: dog
 - a: cat
   b: banana
@@ -920,7 +920,7 @@ YAML
 ```
 **按降序排序**
 ```bash
-yq 'sort_by(.a) | reverse' - <<'YAML'
+mihomo yq 'sort_by(.a) | reverse' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple
@@ -933,7 +933,7 @@ YAML
 ```
 **排序嵌套数组**
 ```bash
-yq '.cool |= sort_by(.a)' - <<'YAML'
+mihomo yq '.cool |= sort_by(.a)' - <<'YAML'
 cool:
   - a: banana
   - a: cat
@@ -948,7 +948,7 @@ cool:
 ```
 **按第一个键排序映射**
 ```bash
-yq '.cool |= sort_by(keys | .[0])' - <<'YAML'
+mihomo yq '.cool |= sort_by(keys | .[0])' - <<'YAML'
 cool:
   - b: banana
   - a: banana
@@ -963,7 +963,7 @@ cool:
 ```
 **按值排序映射**
 ```bash
-yq 'sort' - <<'YAML'
+mihomo yq 'sort' - <<'YAML'
 y: b
 z: a
 x: c
@@ -976,7 +976,7 @@ x: c
 ```
 **按键排序映射**
 ```bash
-yq 'sort_by(key | downcase)' - <<'YAML'
+mihomo yq 'sort_by(key | downcase)' - <<'YAML'
 Y: b
 z: a
 x: c
@@ -989,7 +989,7 @@ z: a
 ```
 **保持相等键的顺序**
 ```bash
-yq 'sort_by(.a)' - <<'YAML'
+mihomo yq 'sort_by(.a)' - <<'YAML'
 - a: banana
   b: 1
 - a: banana
@@ -1012,7 +1012,7 @@ YAML
 ```
 **按数字排序**
 ```bash
-yq 'sort_by(.a)' - <<'YAML'
+mihomo yq 'sort_by(.a)' - <<'YAML'
 - a: 10
 - a: 100
 - a: 1
@@ -1025,7 +1025,7 @@ YAML
 ```
 **按自定义日期字段排序**
 ```bash
-yq 'with_dtf("02-Jan-2006"; sort_by(.a))' - <<'YAML'
+mihomo yq 'with_dtf("02-Jan-2006"; sort_by(.a))' - <<'YAML'
 - a: 12-Jun-2011
 - a: 23-Dec-2010
 - a: 10-Aug-2011
@@ -1038,7 +1038,7 @@ YAML
 ```
 **排序混合值并将 null 置前**
 ```bash
-yq 'sort' - <<'YAML'
+mihomo yq 'sort' - <<'YAML'
 - 8
 - 3
 - null
@@ -1063,7 +1063,7 @@ YAML
 
 **排序单个映射的键**
 ```bash
-yq 'sort_keys(.)' - <<'YAML'
+mihomo yq 'sort_keys(.)' - <<'YAML'
 c: frog
 a: blah
 b: bing
@@ -1076,7 +1076,7 @@ c: frog
 ```
 **递归排序键**
 ```bash
-yq 'sort_keys(..)' - <<'YAML'
+mihomo yq 'sort_keys(..)' - <<'YAML'
 bParent:
   c: dog
   array:
@@ -1113,7 +1113,7 @@ bParent:
 
 **反转数组**
 ```bash
-yq 'reverse' - <<'YAML'
+mihomo yq 'reverse' - <<'YAML'
 - 1
 - 2
 - 3
@@ -1126,7 +1126,7 @@ YAML
 ```
 **按字符串字段降序排序**
 ```bash
-yq 'sort_by(.a) | reverse' - <<'YAML'
+mihomo yq 'sort_by(.a) | reverse' - <<'YAML'
 - a: banana
 - a: cat
 - a: apple

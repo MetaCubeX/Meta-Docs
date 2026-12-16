@@ -6,14 +6,14 @@
 
 **重新格式化 RFC 3339 时间戳**
 ```bash
-printf '%s\n' 'a: 2001-12-15T02:59:43.1Z' | yq '.a |= format_datetime("Monday, 02-Jan-06 at 3:04PM")' -
+printf '%s\n' 'a: 2001-12-15T02:59:43.1Z' | mihomo yq '.a |= format_datetime("Monday, 02-Jan-06 at 3:04PM")' -
 ```
 ```yaml
 a: Saturday, 15-Dec-01 at 2:59AM
 ```
 **解析自定义布局**
 ```bash
-yq '.a |= with_dtf("Monday, 02-Jan-06 at 3:04PM"; format_datetime("2006-01-02"))' - <<'YAML'
+mihomo yq '.a |= with_dtf("Monday, 02-Jan-06 at 3:04PM"; format_datetime("2006-01-02"))' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM
 YAML
 ```
@@ -22,14 +22,14 @@ a: 2001-12-15
 ```
 **查找星期几**
 ```bash
-printf '%s\n' 'a: 2001-12-15' | yq '.a | format_datetime("Monday")' -
+printf '%s\n' 'a: 2001-12-15' | mihomo yq '.a | format_datetime("Monday")' -
 ```
 ```yaml
 Saturday
 ```
 **记录当前时间**
 ```bash
-printf '%s\n' 'a: cool' | yq '.updated = now' -
+printf '%s\n' 'a: cool' | mihomo yq '.updated = now' -
 ```
 一种可能的结果
 ```yaml
@@ -38,14 +38,14 @@ updated: 2021-05-19T01:02:03Z
 ```
 **把 Unix 秒转换为 UTC**
 ```bash
-yq --null-input '1675301929 | from_unix | tz("UTC")'
+mihomo yq --null-input '1675301929 | from_unix | tz("UTC")'
 ```
 ```yaml
 2023-02-02T01:38:49Z
 ```
 **把当前时间转换为 Unix 秒**
 ```bash
-yq --null-input 'now | to_unix'
+mihomo yq --null-input 'now | to_unix'
 ```
 一种可能的结果
 ```yaml
@@ -53,7 +53,7 @@ yq --null-input 'now | to_unix'
 ```
 **在另一时区显示当前时间**
 ```bash
-printf '%s\n' 'a: cool' | yq '.updated = (now | tz("Australia/Sydney"))' -
+printf '%s\n' 'a: cool' | mihomo yq '.updated = (now | tz("Australia/Sydney"))' -
 ```
 一种可能的结果
 ```yaml
@@ -62,7 +62,7 @@ updated: 2021-05-19T11:02:03+10:00
 ```
 **用自定义布局更改时区**
 ```bash
-yq '.a |= with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; tz("Australia/Sydney"))' - <<'YAML'
+mihomo yq '.a |= with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; tz("Australia/Sydney"))' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
 YAML
 ```
@@ -71,7 +71,7 @@ a: Saturday, 15-Dec-01 at 1:59PM AEDT
 ```
 **加两小时并更改时区**
 ```bash
-yq '.a |= with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; . + "2h" | tz("Australia/Sydney"))' - <<'YAML'
+mihomo yq '.a |= with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; . + "2h" | tz("Australia/Sydney"))' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
 YAML
 ```
@@ -80,21 +80,21 @@ a: Saturday, 15-Dec-01 at 3:59PM AEDT
 ```
 **加上时长**
 ```bash
-printf '%s\n' 'a: 2021-01-01T00:00:00Z' | yq '.a += "3h10m"' -
+printf '%s\n' 'a: 2021-01-01T00:00:00Z' | mihomo yq '.a += "3h10m"' -
 ```
 ```yaml
 a: 2021-01-01T03:10:00Z
 ```
 **减去时长**
 ```bash
-printf '%s\n' 'a: 2021-01-01T03:10:00Z' | yq '.a -= "3h10m"' -
+printf '%s\n' 'a: 2021-01-01T03:10:00Z' | mihomo yq '.a -= "3h10m"' -
 ```
 ```yaml
 a: 2021-01-01T00:00:00Z
 ```
 **用自定义布局加上时长**
 ```bash
-yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; .a += "3h1m")' - <<'YAML'
+mihomo yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; .a += "3h1m")' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
 YAML
 ```
@@ -103,7 +103,7 @@ a: Saturday, 15-Dec-01 at 6:00AM GMT
 ```
 **结合算术与时区转换**
 ```bash
-yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; .a = (.a + "3h1m" | tz("Australia/Perth")))' - <<'YAML'
+mihomo yq 'with_dtf("Monday, 02-Jan-06 at 3:04PM MST"; .a = (.a + "3h1m" | tz("Australia/Perth")))' - <<'YAML'
 a: Saturday, 15-Dec-01 at 2:59AM GMT
 YAML
 ```
@@ -127,7 +127,7 @@ a: Saturday, 15-Dec-01 at 2:00PM AWST
 
 **把值插入文本**
 ```bash
-yq '.message = "I like \(.value) and \(.another)"' - <<'YAML'
+mihomo yq '.message = "I like \(.value) and \(.another)"' - <<'YAML'
 value: things
 another: stuff
 YAML
@@ -139,7 +139,7 @@ message: I like things and stuff
 ```
 **插入映射**
 ```bash
-yq '.message = "I like \(.value)"' - <<'YAML'
+mihomo yq '.message = "I like \(.value)"' - <<'YAML'
 value:
   an: apple
 YAML
@@ -151,21 +151,21 @@ message: 'I like an: apple'
 ```
 **转换为大写**
 ```bash
-printf '%s\n' 'água' | yq 'upcase' -
+printf '%s\n' 'água' | mihomo yq 'upcase' -
 ```
 ```yaml
 ÁGUA
 ```
 **转换为小写**
 ```bash
-printf '%s\n' 'ÁgUA' | yq 'downcase' -
+printf '%s\n' 'ÁgUA' | mihomo yq 'downcase' -
 ```
 ```yaml
 água
 ```
 **连接字符串**
 ```bash
-yq 'join("; ")' - <<'YAML'
+mihomo yq 'join("; ")' - <<'YAML'
 - cat
 - meow
 - 1
@@ -178,7 +178,7 @@ cat; meow; 1; ; true
 ```
 **去除空白**
 ```bash
-yq '.[] | trim' - <<'YAML'
+mihomo yq '.[] | trim' - <<'YAML'
 - ' cat'
 - 'dog '
 - ' cow cow '
@@ -193,7 +193,7 @@ horse
 ```
 **检查第一个匹配**
 ```bash
-printf '%s\n' 'foo bar foo' | yq 'match("foo")' -
+printf '%s\n' 'foo bar foo' | mihomo yq 'match("foo")' -
 ```
 ```yaml
 string: foo
@@ -203,7 +203,7 @@ captures: []
 ```
 **忽略大小写**
 ```bash
-printf '%s\n' 'foo bar FOO' | yq '[match("(?i)foo"; "g")]' -
+printf '%s\n' 'foo bar FOO' | mihomo yq '[match("(?i)foo"; "g")]' -
 ```
 ```yaml
 - string: foo
@@ -217,7 +217,7 @@ printf '%s\n' 'foo bar FOO' | yq '[match("(?i)foo"; "g")]' -
 ```
 **收集捕获组**
 ```bash
-printf '%s\n' 'abc abc' | yq '[match("(ab)(c)"; "g")]' -
+printf '%s\n' 'abc abc' | mihomo yq '[match("(ab)(c)"; "g")]' -
 ```
 ```yaml
 - string: abc
@@ -243,7 +243,7 @@ printf '%s\n' 'abc abc' | yq '[match("(ab)(c)"; "g")]' -
 ```
 **匹配命名组**
 ```bash
-printf '%s\n' 'foo bar foo foo  foo' | yq '[match("foo (?P<bar123>bar)? foo"; "g")]' -
+printf '%s\n' 'foo bar foo foo  foo' | mihomo yq '[match("foo (?P<bar123>bar)? foo"; "g")]' -
 ```
 ```yaml
 - string: foo bar foo
@@ -265,7 +265,7 @@ printf '%s\n' 'foo bar foo foo  foo' | yq '[match("foo (?P<bar123>bar)? foo"; "g
 ```
 **把命名捕获收集到映射**
 ```bash
-printf '%s\n' 'xyzzy-14' | yq 'capture("(?P<a>[a-z]+)-(?P<n>[0-9]+)")' -
+printf '%s\n' 'xyzzy-14' | mihomo yq 'capture("(?P<a>[a-z]+)-(?P<n>[0-9]+)")' -
 ```
 ```yaml
 a: xyzzy
@@ -273,7 +273,7 @@ n: "14"
 ```
 **匹配一次**
 ```bash
-printf '%s\n' 'cat cat' | yq 'match("cat")' -
+printf '%s\n' 'cat cat' | mihomo yq 'match("cat")' -
 ```
 ```yaml
 string: cat
@@ -283,7 +283,7 @@ captures: []
 ```
 **匹配所有出现**
 ```bash
-printf '%s\n' 'cat cat' | yq '[match("cat"; "g")]' -
+printf '%s\n' 'cat cat' | mihomo yq '[match("cat"; "g")]' -
 ```
 ```yaml
 - string: cat
@@ -297,7 +297,7 @@ printf '%s\n' 'cat cat' | yq '[match("cat"; "g")]' -
 ```
 **检查前缀**
 ```bash
-yq '.[] | startswith("cat")' - <<'YAML'
+mihomo yq '.[] | startswith("cat")' - <<'YAML'
 - cat
 - dog
 - caterpillar
@@ -310,7 +310,7 @@ true
 ```
 **检查后缀**
 ```bash
-yq '.[] | select(.name | endswith("b"))' - <<'YAML'
+mihomo yq '.[] | select(.name | endswith("b"))' - <<'YAML'
 - name: bob
 - name: deb
 - name: alice
@@ -322,7 +322,7 @@ name: deb
 ```
 **测试正则表达式**
 ```bash
-yq '.[] | test("at")' - <<'YAML'
+mihomo yq '.[] | test("at")' - <<'YAML'
 - cat
 - dog
 YAML
@@ -333,14 +333,14 @@ false
 ```
 **替换文本**
 ```bash
-printf '%s\n' 'a: dogs are great' | yq '.a |= sub("dogs", "cats")' -
+printf '%s\n' 'a: dogs are great' | mihomo yq '.a |= sub("dogs", "cats")' -
 ```
 ```yaml
 a: cats are great
 ```
 **用捕获组替换**
 ```bash
-yq '.[] |= sub("(a)", "${1}r")' - <<'YAML'
+mihomo yq '.[] |= sub("(a)", "${1}r")' - <<'YAML'
 a: cat
 b: heat
 YAML
@@ -351,7 +351,7 @@ b: heart
 ```
 **转换带标签的字符串**
 ```bash
-yq '.[] |= sub("(a)", "${1}r")' - <<'YAML'
+mihomo yq '.[] |= sub("(a)", "${1}r")' - <<'YAML'
 a: !horse cat
 b: !goat heat
 YAML
@@ -362,7 +362,7 @@ b: !goat heart
 ```
 **切分字符串**
 ```bash
-printf '%s\n' 'cat; meow; 1; ; true' | yq 'split("; ")' -
+printf '%s\n' 'cat; meow; 1; ; true' | mihomo yq 'split("; ")' -
 ```
 ```yaml
 - cat
@@ -373,14 +373,14 @@ printf '%s\n' 'cat; meow; 1; ; true' | yq 'split("; ")' -
 ```
 **无匹配分隔符时切分**
 ```bash
-printf '%s\n' 'word' | yq 'split("; ")' -
+printf '%s\n' 'word' | mihomo yq 'split("; ")' -
 ```
 ```yaml
 - word
 ```
 **把值转换为字符串**
 ```bash
-yq '.[] |= to_string' - <<'YAML'
+mihomo yq '.[] |= to_string' - <<'YAML'
 - 1
 - true
 - null
@@ -417,7 +417,7 @@ YAML
 
 **把值编码为 JSON 字符串**
 ```bash
-yq '.b = (.a | to_json)' - <<'YAML'
+mihomo yq '.b = (.a | to_json)' - <<'YAML'
 a:
   cool: thing
 YAML
@@ -432,7 +432,7 @@ b: |
 ```
 **编码紧凑 JSON**
 ```bash
-yq '.b = (.a | to_json(0))' - <<'YAML'
+mihomo yq '.b = (.a | to_json(0))' - <<'YAML'
 a:
   cool: thing
 YAML
@@ -444,7 +444,7 @@ b: '{"cool":"thing"}'
 ```
 **使用紧凑 JSON 简写**
 ```bash
-yq '.b = (.a | @json)' - <<'YAML'
+mihomo yq '.b = (.a | @json)' - <<'YAML'
 a:
   cool: thing
 YAML
@@ -456,7 +456,7 @@ b: '{"cool":"thing"}'
 ```
 **解码 JSON 字符串**
 ```bash
-yq '.a | from_json | ... style=""' - <<'YAML'
+mihomo yq '.a | from_json | ... style=""' - <<'YAML'
 a: '{"cool":"thing"}'
 YAML
 ```
@@ -465,7 +465,7 @@ cool: thing
 ```
 **把值编码为 YAML 字符串**
 ```bash
-yq '.b = (.a | to_yaml)' - <<'YAML'
+mihomo yq '.b = (.a | to_yaml)' - <<'YAML'
 a:
   cool:
     bob: dylan
@@ -481,7 +481,7 @@ b: |
 ```
 **选择 YAML 缩进**
 ```bash
-yq '.b = (.a | to_yaml(8))' - <<'YAML'
+mihomo yq '.b = (.a | to_yaml(8))' - <<'YAML'
 a:
   cool:
     bob: dylan
@@ -497,7 +497,7 @@ b: |
 ```
 **解码 YAML 字符串**
 ```bash
-yq '.b = (.a | from_yaml)' - <<'YAML'
+mihomo yq '.b = (.a | from_yaml)' - <<'YAML'
 a: 'foo: bar'
 YAML
 ```
@@ -508,7 +508,7 @@ b:
 ```
 **编辑多行 YAML 字符串**
 ```bash
-yq '.a |= (from_yaml | .foo = "cat" | to_yaml)' - <<'YAML'
+mihomo yq '.a |= (from_yaml | .foo = "cat" | to_yaml)' - <<'YAML'
 a: |
   foo: bar
   baz: dog
@@ -522,7 +522,7 @@ a: |
 ```
 **编辑单行 YAML 字符串**
 ```bash
-yq '.a |= (from_yaml | .foo = "cat" | to_yaml)' - <<'YAML'
+mihomo yq '.a |= (from_yaml | .foo = "cat" | to_yaml)' - <<'YAML'
 a: 'foo: bar'
 YAML
 ```
@@ -531,35 +531,35 @@ a: 'foo: cat'
 ```
 **把文本编码为 Base64**
 ```bash
-printf '%s\n' 'coolData: a special string' | yq '.coolData | @base64' -
+printf '%s\n' 'coolData: a special string' | mihomo yq '.coolData | @base64' -
 ```
 ```yaml
 YSBzcGVjaWFsIHN0cmluZw==
 ```
 **把文档编码为 Base64**
 ```bash
-printf '%s\n' 'a: apple' | yq '@yaml | @base64' -
+printf '%s\n' 'a: apple' | mihomo yq '@yaml | @base64' -
 ```
 ```yaml
 YTogYXBwbGUK
 ```
 **转义 URI 组件**
 ```bash
-printf '%s\n' 'coolData: this has & special () characters *' | yq '.coolData | @uri' -
+printf '%s\n' 'coolData: this has & special () characters *' | mihomo yq '.coolData | @uri' -
 ```
 ```yaml
 this+has+%26+special+%28%29+characters+%2A
 ```
 **解码 URI 组件**
 ```bash
-printf '%s\n' 'this+has+%26+special+%28%29+characters+%2A' | yq '@urid' -
+printf '%s\n' 'this+has+%26+special+%28%29+characters+%2A' | mihomo yq '@urid' -
 ```
 ```yaml
 this has & special () characters *
 ```
 **转义 shell 字符串**
 ```bash
-yq '.coolData | @sh' - <<'YAML'
+mihomo yq '.coolData | @sh' - <<'YAML'
 coolData: strings with spaces and a 'quote'
 YAML
 ```
@@ -568,14 +568,14 @@ strings' with spaces and a '\'quote\'
 ```
 **解码 Base64 文本**
 ```bash
-printf '%s\n' 'coolData: V29ya3Mgd2l0aCBVVEYtMTYg8J+Yig==' | yq '.coolData | @base64d' -
+printf '%s\n' 'coolData: V29ya3Mgd2l0aCBVVEYtMTYg8J+Yig==' | mihomo yq '.coolData | @base64d' -
 ```
 ```yaml
 Works with UTF-16 😊
 ```
 **解码 Base64 编码的 YAML 文档**
 ```bash
-printf '%s\n' 'coolData: YTogYXBwbGUK' | yq '.coolData |= (@base64d | from_yaml)' -
+printf '%s\n' 'coolData: YTogYXBwbGUK' | mihomo yq '.coolData |= (@base64d | from_yaml)' -
 ```
 ```yaml
 coolData:
@@ -583,14 +583,14 @@ coolData:
 ```
 **把字符串编码为 Base64url**
 ```bash
-printf '%s\n' 'coolData: "Works with UTF-16 \U0001F60A"' | yq '.coolData | @base64url' -
+printf '%s\n' 'coolData: "Works with UTF-16 \U0001F60A"' | mihomo yq '.coolData | @base64url' -
 ```
 ```yaml
 V29ya3Mgd2l0aCBVVEYtMTYg8J-Yig==
 ```
 **解码 Base64url 字符串**
 ```bash
-printf '%s\n' 'coolData: V29ya3Mgd2l0aCBVVEYtMTYg8J-Yig==' | yq '.coolData | @base64urld' -
+printf '%s\n' 'coolData: V29ya3Mgd2l0aCBVVEYtMTYg8J-Yig==' | mihomo yq '.coolData | @base64urld' -
 ```
 ```yaml
 Works with UTF-16 😊
