@@ -5,7 +5,7 @@ This guide is for the yq integrated in mihomo.
 
 ## Basic usage {: #basic-usage }
 
-The official mihomo binary has a built-in `yq` subcommand — invoke it as `mihomo yq`, no separate yq installation needed. Pass the expression as the first argument to `mihomo yq`; the trailing `-` means standard input.
+To use the yq integrated into mihomo, invoke it as `mihomo yq`. Pass the expression as the first argument to `mihomo yq`; the trailing `-` means standard input.
 
 To read a setting, pass its key as the expression. The example below reads the value of `port`:
 
