@@ -5,10 +5,12 @@ This guide is for the yq integrated in mihomo.
 
 ## Basic usage {: #basic-usage }
 
-To read a setting, pass its key to yq as the expression. The example below reads the value of `port`; the trailing `-` means standard input.
+The official mihomo binary has a built-in `yq` subcommand — invoke it as `mihomo yq`, no separate yq installation needed. Pass the expression as the first argument to `mihomo yq`; the trailing `-` means standard input.
+
+To read a setting, pass its key as the expression. The example below reads the value of `port`:
 
 ```bash
-yq '.port' - <<'YAML'
+mihomo yq '.port' - <<'YAML'
 port: 7890
 mode: rule
 YAML
@@ -20,10 +22,10 @@ Output:
 7890
 ```
 
-To change a setting, assign a new value with `=`. The example below sets `port` to 7891 and writes the result to standard output. Add `-i` to update the file in place once the result is correct.
+To change a setting, assign a new value with `=`. The example below sets `port` to 7891 and writes the result to standard output:
 
 ```bash
-yq '.port = 7891' - <<'YAML'
+mihomo yq '.port = 7891' - <<'YAML'
 port: 7890
 mode: rule
 YAML
@@ -35,6 +37,14 @@ Output:
 port: 7891
 mode: rule
 ```
+
+To edit a config file directly, give the filename as the last argument with `-i` to write back in place:
+
+```bash
+mihomo yq -i '.port = 7891' config.yaml
+```
+
+Run `mihomo yq --help` to see all flags. See the contents below for more.
 
 ## Contents {: #contents }
 

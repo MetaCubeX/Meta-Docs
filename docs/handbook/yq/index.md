@@ -4,10 +4,12 @@
 
 ## 基本用法 {: #basic-usage }
 
-读取配置时，把字段名作为表达式传给 yq。下例读取 `port` 的值；末尾的 `-` 表示从标准输入读取。
+mihomo 官方二进制内置了 `yq` 子命令，直接用 `mihomo yq` 调用即可，无需另行安装 yq。下例把表达式作为第一个参数传给 `mihomo yq`；末尾的 `-` 表示从标准输入读取。
+
+读取配置时，把字段名作为表达式。下例读取 `port` 的值：
 
 ```bash
-yq '.port' - <<'YAML'
+mihomo yq '.port' - <<'YAML'
 port: 7890
 mode: rule
 YAML
@@ -19,10 +21,10 @@ YAML
 7890
 ```
 
-修改配置时，用 `=` 给字段赋新值。下例把 `port` 改为 7891，结果写到标准输出。确认无误后，可加 `-i` 直接更新文件。
+修改配置时，用 `=` 给字段赋新值。下例把 `port` 改为 7891，结果写到标准输出：
 
 ```bash
-yq '.port = 7891' - <<'YAML'
+mihomo yq '.port = 7891' - <<'YAML'
 port: 7890
 mode: rule
 YAML
@@ -34,6 +36,14 @@ YAML
 port: 7891
 mode: rule
 ```
+
+要直接修改配置文件，把文件名作为最后一个参数，并加 `-i` 原地写回：
+
+```bash
+mihomo yq -i '.port = 7891' config.yaml
+```
+
+可用 `mihomo yq --help` 查看全部参数。更多用法见下方目录。
 
 ## 目录 {: #contents }
 
