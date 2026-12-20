@@ -23,9 +23,9 @@ listeners:
     # client-auth-type: "" # 可选值：""、"request"、"require-any"、"verify-if-given"、"require-and-verify"
     # client-auth-cert: string # 证书 PEM 格式，或者 证书的路径
     # ech-key: ./ech.pem # 由 mihomo generate ech-keypair <明文域名> 生成
-    # congestion-controller: bbr # 仅适用于 QUIC
-    # cwnd: 32
-    # bbr-profile: standard
+    # congestion-controller: bbr # 仅适用于 QUIC，可选值：cubic、new_reno、bbr_meta_v1、bbr_meta_v2、bbr（bbr 等价于 bbr_meta_v2）
+    # cwnd: 32 # 初始拥塞窗口大小，单位为包，为 0 时使用默认值 32
+    # bbr-profile: standard # 仅对 bbr/bbr_meta_v2 生效，可选值：standard（默认）、conservative、aggressive
 ```
 
 [通用字段](./index.md)

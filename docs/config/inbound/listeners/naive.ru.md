@@ -23,9 +23,9 @@ listeners:
     # client-auth-type: "" # Возможные значения: "", "request", "require-any", "verify-if-given", "require-and-verify"
     # client-auth-cert: string # Сертификат в формате PEM или путь к сертификату
     # ech-key: ./ech.pem # Создаётся командой mihomo generate ech-keypair <открытый домен>
-    # congestion-controller: bbr # Только для QUIC
-    # cwnd: 32
-    # bbr-profile: standard
+    # congestion-controller: bbr # Только для QUIC; доступные значения: cubic, new_reno, bbr_meta_v1, bbr_meta_v2, bbr (bbr эквивалентен bbr_meta_v2)
+    # cwnd: 32 # Начальный размер окна перегрузки в пакетах; 0 означает значение по умолчанию 32
+    # bbr-profile: standard # Действует только для bbr/bbr_meta_v2; доступные значения: standard (по умолчанию), conservative, aggressive
 ```
 
 [Общие поля](./index.md)
