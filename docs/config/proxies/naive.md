@@ -8,25 +8,25 @@ proxies:
     port: 443
     username: username
     password: password
-    protocol: https
-    udp: true
-    udp-over-tcp: true
-    udp-over-tcp-version: 1
-    sni: proxy.example.com
-    ech-opts:
-      enable: true
-      config: "..."
-      query-server-name: ech.example.com
-    idle-timeout: 600
-    tunnel-timeout: 1800
-    ca: |
-      -----BEGIN CERTIFICATE-----
-      ...
-      -----END CERTIFICATE-----
-    insecure-concurrency: 2
-    extra-headers: "X-Example: value\r\nX-Other: value"
-    ip-version: dual
-    dialer-proxy: proxy-group
+    # protocol: https
+    # udp: true
+    # udp-over-tcp: true
+    # udp-over-tcp-version: 1
+    # sni: proxy.example.com
+    # ech-opts:
+    #   enable: true
+    #   config: "..."
+    #   query-server-name: ech.example.com
+    # idle-timeout: 600
+    # tunnel-timeout: 1800
+    # ca: |
+    #   -----BEGIN CERTIFICATE-----
+    #   ...
+    #   -----END CERTIFICATE-----
+    # insecure-concurrency: 2
+    # extra-headers: "X-Example: value\r\nX-Other: value"
+    # ip-version: dual
+    # dialer-proxy: proxy-group
 ```
 
 [通用字段](./index.md)
