@@ -19,8 +19,9 @@ listeners:
     network: ["tcp", "udp"]
     certificate: ./server.crt # Содержимое PEM или путь к файлу
     private-key: ./server.key # Содержимое PEM или путь к файлу
-    # client-auth-type: require-and-verify # mTLS, настраивается так же, как trusttunnel
-    # client-auth-cert: ./client-ca.crt
+    # Следующие два параметра настраивают mTLS; если для client-auth-type установлено значение "verify-if-given" или "require-and-verify", client-auth-cert не должен быть пустым
+    # client-auth-type: "" # Возможные значения: "", "request", "require-any", "verify-if-given", "require-and-verify"
+    # client-auth-cert: string # Сертификат в формате PEM или путь к сертификату
     # ech-key: ./ech.pem # Создаётся командой mihomo generate ech-keypair <открытый домен>
     # congestion-controller: bbr # Только для QUIC
     # cwnd: 32

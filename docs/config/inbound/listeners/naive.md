@@ -19,8 +19,9 @@ listeners:
     network: ["tcp", "udp"]
     certificate: ./server.crt # PEM 内容或文件路径
     private-key: ./server.key # PEM 内容或文件路径
-    # client-auth-type: require-and-verify # mTLS，配置方式同 trusttunnel
-    # client-auth-cert: ./client-ca.crt
+    # 下面两项为mTLS配置项，如果client-auth-type设置为 "verify-if-given" 或 "require-and-verify" 则client-auth-cert必须不为空
+    # client-auth-type: "" # 可选值：""、"request"、"require-any"、"verify-if-given"、"require-and-verify"
+    # client-auth-cert: string # 证书 PEM 格式，或者 证书的路径
     # ech-key: ./ech.pem # 由 mihomo generate ech-keypair <明文域名> 生成
     # congestion-controller: bbr # 仅适用于 QUIC
     # cwnd: 32
