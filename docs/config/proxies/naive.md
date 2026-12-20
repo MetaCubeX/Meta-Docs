@@ -31,6 +31,30 @@ proxies:
 
 [通用字段](./index.md)
 
+## name
+
+必须，代理名称，不可重复。
+
+## type
+
+必须，代理节点类型，此处为 `naive`。
+
+## server
+
+必须，代理节点服务器（域名/IP）。
+
+## port
+
+必须，代理节点端口。
+
+## username
+
+认证用户名。
+
+## password
+
+认证密码。
+
 ## protocol
 
 默认 `https`，也支持 `http` 和 `quic`。

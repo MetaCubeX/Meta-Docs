@@ -31,6 +31,30 @@ proxies:
 
 [Common fields](./index.md)
 
+## name
+
+Required, proxy name. Must be unique.
+
+## type
+
+Required, proxy node type; here it is `naive`.
+
+## server
+
+Required, proxy node server (domain/IP).
+
+## port
+
+Required, proxy node port.
+
+## username
+
+Authentication username.
+
+## password
+
+Authentication password.
+
 ## protocol
 
 Default `https`; `http` and `quic` are also supported.
