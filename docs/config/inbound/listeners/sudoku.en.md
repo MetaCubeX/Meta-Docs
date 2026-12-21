@@ -6,10 +6,10 @@ Sudoku has two versions, v1 and v2, sharing `type: sudoku` with no version field
 
 ```{.yaml linenums="1"}
 listeners:
-- name: sudoku-in-1
-  type: sudoku
+- name: sudoku-in-1 # Inbound name. It can be matched by an inbound rule.
+  type: sudoku # Inbound type.
   port: 8443 # Only a single port is supported
-  listen: 0.0.0.0
+  listen: 0.0.0.0 # Listening address.
   # routing-mark: 0 # Sets the routing-mark for the listening socket (Linux only)
   key: "<server_key>" # Public key from a Sudoku-generated ED25519 key pair, or any UUID used as a shared key
   aead-method: chacha20-poly1305 # chacha20-poly1305, aes-128-gcm, or none (not recommended; none provides no AEAD protection)
@@ -42,10 +42,10 @@ listeners:
 
 ```{.yaml linenums="1"}
 listeners:
-- name: sudoku-in-v2
-  type: sudoku
+- name: sudoku-in-v2 # Inbound name. It can be matched by an inbound rule.
+  type: sudoku # Inbound type.
   port: 8443 # Single port; v2 also listens for native UDP on the same port
-  listen: 0.0.0.0
+  listen: 0.0.0.0 # Listening address.
   key: "<server_private_key>" # server private key, PrivateKey from mihomo generate sudoku-v2-keypair
   users: # presence of this field selects v2
     - key: "<user_credential>" # user credential, Credential from mihomo generate sudoku-v2-user

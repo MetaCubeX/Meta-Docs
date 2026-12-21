@@ -6,10 +6,10 @@ Sudoku существует в двух версиях, v1 и v2, которые
 
 ```{.yaml linenums="1"}
 listeners:
-- name: sudoku-in-1
-  type: sudoku
+- name: sudoku-in-1 # Имя входящего соединения, может использоваться для сопоставления с правилами входящих соединений
+  type: sudoku # Тип входящего соединения
   port: 8443 # Поддерживается только один порт
-  listen: 0.0.0.0
+  listen: 0.0.0.0 # Адрес прослушивания
   # routing-mark: 0 # Устанавливает routing-mark для прослушивающего сокета (только в Linux)
   key: "<server_key>" # Открытый ключ из пары ED25519 или любой UUID в качестве ключа
   aead-method: chacha20-poly1305 # chacha20-poly1305, aes-128-gcm или none (не рекомендуется; none не обеспечивает защиту AEAD)
@@ -42,10 +42,10 @@ listeners:
 
 ```{.yaml linenums="1"}
 listeners:
-- name: sudoku-in-v2
-  type: sudoku
+- name: sudoku-in-v2 # Имя входящего соединения, может использоваться для сопоставления с правилами входящих соединений
+  type: sudoku # Тип входящего соединения
   port: 8443 # Один порт; v2 также слушает нативный UDP на этом же порту
-  listen: 0.0.0.0
+  listen: 0.0.0.0 # Адрес прослушивания
   key: "<server_private_key>" # приватный ключ сервера, PrivateKey из mihomo generate sudoku-v2-keypair
   users: # наличие поля включает v2
     - key: "<user_credential>" # учётные данные пользователя, Credential из mihomo generate sudoku-v2-user

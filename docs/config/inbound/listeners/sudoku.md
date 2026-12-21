@@ -6,10 +6,10 @@ Sudoku 有 v1 和 v2 两个版本，共用 `type: sudoku`，没有版本字段�
 
 ```{.yaml linenums="1"}
 listeners:
-- name: sudoku-in-1
-  type: sudoku
+- name: sudoku-in-1 # 入站名称，可用于匹配入站规则
+  type: sudoku # 入站类型
   port: 8443 # 仅支持单端口
-  listen: 0.0.0.0
+  listen: 0.0.0.0 # 监听地址
   # routing-mark: 0 # 为监听 socket 设置 routing-mark（仅支持 Linux）
   key: "<server_key>" # ED25519 密钥对的公钥，或使用任意 uuid 作为 key
   aead-method: chacha20-poly1305 # chacha20-poly1305、aes-128-gcm、none（不建议；none 不提供 AEAD 保护）
@@ -42,10 +42,10 @@ listeners:
 
 ```{.yaml linenums="1"}
 listeners:
-- name: sudoku-in-v2
-  type: sudoku
+- name: sudoku-in-v2 # 入站名称，可用于匹配入站规则
+  type: sudoku # 入站类型
   port: 8443 # 单端口；v2 还会在同一端口监听原生 UDP
-  listen: 0.0.0.0
+  listen: 0.0.0.0 # 监听地址
   key: "<server_private_key>" # 服务端私钥，mihomo generate sudoku-v2-keypair 输出的 PrivateKey
   users: # 填写即为 v2
     - key: "<user_credential>" # 用户凭据，mihomo generate sudoku-v2-user 输出的 Credential
