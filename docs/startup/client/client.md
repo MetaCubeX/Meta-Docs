@@ -25,6 +25,7 @@
 |[SlothClash](https://github.com/Nemu-x/SlothClash)|维护中 |
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|维护中 | 不开源 |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|维护中 |
+|[Proxy Workbench](https://github.com/DavidVoitenko/proxy-workbench)|维护中 | 自动寻找免费服务器和免费代理，逐个检测，一键连接 |
 
 ## MacOS
 
@@ -51,6 +52,7 @@
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|维护中 | 不开源 |
 |[Rabbit Hole](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)|维护中 | 不开源 |
 |[Swihomo](https://github.com/ruattd/swihomo)|维护中 |
+|[Proxy Workbench](https://github.com/DavidVoitenko/proxy-workbench)|维护中 | 自动寻找免费服务器和免费代理，逐个检测，一键连接 |
 
 ## Linux
 
@@ -74,6 +76,7 @@
 |[ClashMi](https://github.com/KaringX/clashmi)|维护中 | 前端开源，构建不可复现 |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|维护中 |
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|维护中 | 入站管理 |
+|[Proxy Workbench](https://github.com/DavidVoitenko/proxy-workbench)|维护中 | 自动寻找免费服务器和免费代理，逐个检测，一键连接 |
 
 ## Android
 
@@ -88,6 +91,7 @@
 |[ClashFest](https://github.com/Nemu-x/ClashFest)|维护中 |
 |[AsteriskMETA](https://github.com/Asterisk4Magisk/AsteriskMETA)|维护中 |
 |[SlClash](https://github.com/songzhengpei/Slclash)|维护中 |
+|[Proxy Workbench](https://github.com/DavidVoitenko/proxy-workbench)|维护中 | 自动寻找免费服务器和免费代理，逐个检测，一键连接 |
 
 ## iOS
 
