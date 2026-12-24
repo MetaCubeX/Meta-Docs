@@ -121,6 +121,21 @@ plugins:
             快捷配置: Quick configuration
 
             语法: grammar
+            yq: yq
+            简介: Overview
+            命令: Commands
+            格式: Formats
+            实用配方: Recipes
+            技巧与排错: Tips and troubleshooting
+            操作符索引: Operator index
+            操作符: Operators
+            遍历与读取: Traverse and read
+            选择与测试: Select and test
+            构造与更新: Construct and update
+            聚合计算: Aggregate and merge
+            字符串与编码: Strings and encoding
+            系统与变量: System and variables
+            文档与元数据: Documents and metadata
             全局配置: General configuration
             DNS配置: DNS configuration
             DNS类型: DNS type
@@ -174,6 +189,21 @@ plugins:
             快捷配置: Быстрая настройка
 
             语法: Синтаксис
+            yq: yq
+            简介: Обзор
+            命令: Команды
+            格式: Форматы
+            实用配方: Рецепты
+            技巧与排错: Советы и устранение неполадок
+            操作符索引: Указатель операторов
+            操作符: Операторы
+            遍历与读取: Обход и чтение
+            选择与测试: Выбор и проверка
+            构造与更新: Создание и обновление
+            聚合计算: Вычисления и слияние
+            字符串与编码: Строки и кодирование
+            系统与变量: Система и переменные
+            文档与元数据: Документы и метаданные
             全局配置: Общие настройки
             DNS配置: Настройка DNS
             DNS类型: Типы DNS
@@ -226,6 +256,21 @@ nav:
     - 语法: handbook/syntax.md
     - 快捷配置: example/conf.md
     # - dns工作原理: handbook/dns.md
+    - yq:
+      - 简介: handbook/yq/index.md
+      - 命令: handbook/yq/commands.md
+      - 格式: handbook/yq/formats.md
+      - 实用配方: handbook/yq/recipes.md
+      - 技巧与排错: handbook/yq/tips.md
+      - 操作符索引: handbook/yq/operator-index.md
+      - 操作符:
+        - 遍历与读取: handbook/yq/operators-traverse.md
+        - 选择与测试: handbook/yq/operators-select.md
+        - 构造与更新: handbook/yq/operators-update.md
+        - 聚合计算: handbook/yq/operators-aggregate.md
+        - 字符串与编码: handbook/yq/operators-string.md
+        - 系统与变量: handbook/yq/operators-system.md
+        - 文档与元数据: handbook/yq/operators-advanced.md
   - 配置:
     - config/index.md
     # - 完整示例: config/example.md
