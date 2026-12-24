@@ -25,6 +25,7 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[SlothClash](https://github.com/Nemu-x/SlothClash)|Maintained |
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|Maintained |Closed-source |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|Maintained |
+|[Proxy Workbench](https://github.com/DavidVoitenko/proxy-workbench)|Maintained | Finds free servers and free proxies, checks them and connects with one button |
 
 ## MacOS
 
@@ -50,6 +51,7 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[Everywhere](https://github.com/NodePassProject/Everywhere-macOS)|Maintained |
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|Maintained |Closed-source |
 |[Rabbit Hole](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)|Maintained | Closed-source |
+|[Proxy Workbench](https://github.com/DavidVoitenko/proxy-workbench)|Maintained | Finds free servers and free proxies, checks them and connects with one button |
 
 ## Linux
 
@@ -73,6 +75,7 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[ClashMi](https://github.com/KaringX/clashmi)|Maintained | Frontend is open-source;build is not reproducible |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|Maintained |
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|Maintained | Inbound management |
+|[Proxy Workbench](https://github.com/DavidVoitenko/proxy-workbench)|Maintained | Finds free servers and free proxies, checks them and connects with one button |
 
 ## Android
 
@@ -87,6 +90,7 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[ClashFest](https://github.com/Nemu-x/ClashFest)|Maintained |
 |[AsteriskMETA](https://github.com/Asterisk4Magisk/AsteriskMETA)|Maintained |
 |[SlClash](https://github.com/songzhengpei/Slclash)|Maintained |
+|[Proxy Workbench](https://github.com/DavidVoitenko/proxy-workbench)|Maintained | Finds free servers and free proxies, checks them and connects with one button |
 
 ## iOS
 
