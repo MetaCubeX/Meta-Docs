@@ -298,6 +298,7 @@ nav:
         - VLESS: config/inbound/listeners/vless.md
         - Trojan: config/inbound/listeners/trojan.md
         - AnyTLS: config/inbound/listeners/anytls.md
+        - Naive: config/inbound/listeners/naive.md
         - Mieru: config/inbound/listeners/mieru.md
         - Sudoku: config/inbound/listeners/sudoku.md
         - TUIC v4: config/inbound/listeners/tuic-v4.md
@@ -326,6 +327,7 @@ nav:
       - VLESS: config/proxies/vless.md
       - Trojan: config/proxies/trojan.md
       - AnyTLS: config/proxies/anytls.md
+      - Naive: config/proxies/naive.md
       - Mieru: config/proxies/mieru.md
       - Sudoku: config/proxies/sudoku.md
       - Hysteria: config/proxies/hysteria.md
