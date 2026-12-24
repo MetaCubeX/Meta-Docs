@@ -6,6 +6,7 @@ proxies:
     type: tailscale
     hostname: mihomo
     auth-key: tskey-auth-xxxx
+    # advertise-tags: [tag:mihomo]
     control-url: https://controlplane.tailscale.com
     state-dir: ./tailscale
     ephemeral: false
@@ -38,7 +39,11 @@ proxies:
 
 ## auth-key
 
-可选，Tailscale 或 Headscale 的登录密钥。不填写时，首次启动会在日志中输出交互式登录 URL。
+可选，Tailscale 或 Headscale 的登录密钥。不填写时，首次启动会在日志中输出交互式登录 URL。也可填写不会过期的 OAuth client secret，此时必须配置 `advertise-tags`。生成的 auth key 默认为 ephemeral，可追加参数：`tskey-client-xxxx?ephemeral=false&preauthorized=true`。
+
+## advertise-tags
+
+可选，注册时申请的 ACL tags。使用 OAuth client secret 作为 `auth-key` 时必须配置此字段。
 
 ## control-url
 
