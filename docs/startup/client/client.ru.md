@@ -73,6 +73,7 @@
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|поддерживается |
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|поддерживается | Управление входящими подключениями |
+|[MerlinGate](https://github.com/BiBGroot/MerlinGate)|поддерживается | Прозрачный прокси-шлюз для Asuswrt-Merlin и Debian с маршрутизацией по устройствам и автоматическим переходом на прямое подключение |
  
 ## Android
 
