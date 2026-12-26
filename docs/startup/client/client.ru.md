@@ -25,6 +25,7 @@
 |[SlothClash](https://github.com/Nemu-x/SlothClash)|поддерживается |
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|поддерживается |Закрытый исходный код |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|поддерживается |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## MacOS
 
@@ -50,6 +51,7 @@
 |[Everywhere](https://github.com/NodePassProject/Everywhere-macOS)|поддерживается |
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|поддерживается |Закрытый исходный код |
 |[Rabbit Hole](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)|поддерживается |Закрытый исходный код  |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## Linux
 
@@ -73,6 +75,7 @@
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|поддерживается |
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|поддерживается | Управление входящими подключениями |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
  
 ## Android
 
@@ -87,6 +90,7 @@
 |[ClashFest](https://github.com/Nemu-x/ClashFest)|поддерживается |
 |[AsteriskMETA](https://github.com/Asterisk4Magisk/AsteriskMETA)|поддерживается |
 |[SlClash](https://github.com/songzhengpei/Slclash)|поддерживается |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## iOS
 
@@ -98,6 +102,7 @@
 |[Everywhere](https://github.com/NodePassProject/Everywhere)|поддерживается |
 |[Nextin](https://apps.apple.com/app/id6754002454)|поддерживается | Закрытый исходный код |
 |[Rabbit Hole](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)|поддерживается |Закрытый исходный код  |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## Merlin (прошивка KoolCenter/paldier SWRT)
 
