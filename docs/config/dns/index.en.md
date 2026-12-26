@@ -56,7 +56,7 @@ dns:
 
 ## enable
 
-Whether to enable; if set to false, the system DNS resolution will be used.
+Whether to enable. When disabled, the core's own lookups (proxy node domains, GEOIP, etc.) fall back to the system DNS, but TUN `dns-hijack` still redirects client queries to port 53 into the internal DNS module. With no DNS service running, those queries return SERVFAIL and no `enhanced-mode` IP-to-domain mapping is built. To keep client resolution working, keep `enable: true` with `nameserver: [system]`, or explicitly disable `dns-hijack`.
 
 ## cache-algorithm
 
