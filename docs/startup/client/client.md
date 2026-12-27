@@ -92,6 +92,7 @@
 |[AsteriskMETA](https://github.com/Asterisk4Magisk/AsteriskMETA)|维护中 |
 |[SlClash](https://github.com/songzhengpei/Slclash)|维护中 |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|维护中 |
+|[Mihomet](https://github.com/mihomet/mihomet)|维护中 | 适用于 Android 8 及以上版本的开源客户端，提供订阅转换报告；普通 VPN 模式无需 root。 |
 
 ## iOS
 

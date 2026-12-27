@@ -91,6 +91,7 @@
 |[AsteriskMETA](https://github.com/Asterisk4Magisk/AsteriskMETA)|поддерживается |
 |[SlClash](https://github.com/songzhengpei/Slclash)|поддерживается |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
+|[Mihomet](https://github.com/mihomet/mihomet)|поддерживается | Клиент с открытым исходным кодом для Android 8+: отчёты о конвертации подписок, обычный режим VPN без root. |
 
 ## iOS
 
