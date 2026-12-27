@@ -6,6 +6,7 @@ proxies:
     type: tailscale
     hostname: mihomo
     auth-key: tskey-auth-xxxx
+    # advertise-tags: [tag:mihomo]
     control-url: https://controlplane.tailscale.com
     state-dir: ./tailscale
     ephemeral: false
@@ -38,7 +39,11 @@ proxies:
 
 ## auth-key
 
-Опционально, ключ входа Tailscale или Headscale. Если не указано, при первом запуске в логах будет выведен URL для интерактивного входа.
+Опционально, ключ входа Tailscale или Headscale. Если не указано, при первом запуске в логах будет выведен URL для интерактивного входа. Также можно указать неистекающий OAuth client secret, в этом случае необходимо настроить `advertise-tags`. Создаваемые ключи аутентификации по умолчанию являются ephemeral; можно добавить параметры: `tskey-client-xxxx?ephemeral=false&preauthorized=true`.
+
+## advertise-tags
+
+Опционально, ACL-теги, запрашиваемые при регистрации. Обязательно при использовании OAuth client secret в качестве `auth-key`.
 
 ## control-url
 

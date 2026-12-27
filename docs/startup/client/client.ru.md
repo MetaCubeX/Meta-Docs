@@ -13,7 +13,6 @@
 |[v2rayN](https://github.com/2dust/v2rayN)|поддерживается |
 |[clashtui](https://github.com/JohanChane/clashtui)|поддерживается |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|поддерживается |
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|поддерживается |
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[Diodos](https://github.com/Devi766/Diodos)|поддерживается |
@@ -26,6 +25,7 @@
 |[SlothClash](https://github.com/Nemu-x/SlothClash)|поддерживается |
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|поддерживается |Закрытый исходный код |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|поддерживается |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## MacOS
 
@@ -37,7 +37,6 @@
 |[clash-nyanpasu](https://github.com/keiko233/clash-nyanpasu)|поддерживается |
 |[clashtui](https://github.com/JohanChane/clashtui)|поддерживается |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|поддерживается |
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|поддерживается |
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[Koala Clash](https://github.com/coolcoala/koala-clash)|поддерживается |
@@ -52,6 +51,7 @@
 |[Everywhere](https://github.com/NodePassProject/Everywhere-macOS)|поддерживается |
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|поддерживается |Закрытый исходный код |
 |[Rabbit Hole](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)|поддерживается |Закрытый исходный код  |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## Linux
 
@@ -63,7 +63,6 @@
 |[clash-nyanpasu](https://github.com/keiko233/clash-nyanpasu)|поддерживается |
 |[clashtui](https://github.com/JohanChane/clashtui)|поддерживается |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|поддерживается |
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|поддерживается |
 |[mihoro](https://github.com/spencerwooo/mihoro)|поддерживается |
 |[Koala Clash](https://github.com/coolcoala/koala-clash)|поддерживается |
@@ -76,13 +75,13 @@
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|поддерживается |
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|поддерживается | Управление входящими подключениями |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 |[MerlinGate](https://github.com/BiBGroot/MerlinGate)|поддерживается | Прозрачный прокси-шлюз для Asuswrt-Merlin и Debian с маршрутизацией по устройствам и автоматическим переходом на прямое подключение |
  
 ## Android
 
 |Название проекта | Статус поддержки | Примечание |
 |:----|:----|:----|
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[Diodos](https://github.com/Devi766/Diodos-Android)|поддерживается | Закрытый исходный код |
 |[YumeBox](https://github.com/YumeLira/YumeBox)|поддерживается |
@@ -92,6 +91,7 @@
 |[ClashFest](https://github.com/Nemu-x/ClashFest)|поддерживается |
 |[AsteriskMETA](https://github.com/Asterisk4Magisk/AsteriskMETA)|поддерживается |
 |[SlClash](https://github.com/songzhengpei/Slclash)|поддерживается |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## iOS
 
@@ -103,6 +103,7 @@
 |[Everywhere](https://github.com/NodePassProject/Everywhere)|поддерживается |
 |[Nextin](https://apps.apple.com/app/id6754002454)|поддерживается | Закрытый исходный код |
 |[Rabbit Hole](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)|поддерживается |Закрытый исходный код  |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## Merlin (прошивка KoolCenter/paldier SWRT)
 
