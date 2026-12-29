@@ -6,6 +6,7 @@ proxies:
     type: tailscale
     hostname: mihomo
     auth-key: tskey-auth-xxxx
+    # advertise-tags: [tag:mihomo]
     control-url: https://controlplane.tailscale.com
     state-dir: ./tailscale
     ephemeral: false
@@ -38,7 +39,11 @@ Optional, Tailscale device name. If omitted, it is handled by `tsnet`.
 
 ## auth-key
 
-Optional, login key for Tailscale or Headscale. If omitted, an interactive login URL is printed in the logs on first startup.
+Optional, login key for Tailscale or Headscale. If omitted, an interactive login URL is printed in the logs on first startup. A non-expiring OAuth client secret can also be used, in which case `advertise-tags` must be configured. Generated auth keys are ephemeral by default; parameters can be appended: `tskey-client-xxxx?ephemeral=false&preauthorized=true`.
+
+## advertise-tags
+
+Optional, ACL tags requested at registration. Required when using an OAuth client secret as `auth-key`.
 
 ## control-url
 

@@ -13,20 +13,19 @@
 |[v2rayN](https://github.com/2dust/v2rayN)|поддерживается |
 |[clashtui](https://github.com/JohanChane/clashtui)|поддерживается |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|поддерживается |
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|поддерживается |
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[Diodos](https://github.com/Devi766/Diodos)|поддерживается |
 |[Koala Clash](https://github.com/coolcoala/koala-clash)|поддерживается |
 |[Stelliberty](https://github.com/Kindness-Kismet/Stelliberty)|поддерживается |
 |[FlClashX](https://github.com/pluralplay/FlClashX)|поддерживается |
-|[clash-xiaoy](https://github.com/aimy1/clash-xiaoy)|поддерживается |
 |[Bettbox](https://github.com/appshubcc/Bettbox)|поддерживается |
 |[GoclashZ](https://github.com/Zzz-IT/GoclashZ)|поддерживается |
 |[Zephyr](https://github.com/Juwan-Hwang/Zephyr)|поддерживается |
 |[SlothClash](https://github.com/Nemu-x/SlothClash)|поддерживается |
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|поддерживается |Закрытый исходный код |
-|[pure-clash]([https://github.com/prime-zt/pure-clash)|поддерживается |
+|[pure-clash](https://github.com/prime-zt/pure-clash)|поддерживается |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## MacOS
 
@@ -38,7 +37,6 @@
 |[clash-nyanpasu](https://github.com/keiko233/clash-nyanpasu)|поддерживается |
 |[clashtui](https://github.com/JohanChane/clashtui)|поддерживается |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|поддерживается |
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|поддерживается |
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[Koala Clash](https://github.com/coolcoala/koala-clash)|поддерживается |
@@ -53,6 +51,7 @@
 |[Everywhere](https://github.com/NodePassProject/Everywhere-macOS)|поддерживается |
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|поддерживается |Закрытый исходный код |
 |[Rabbit Hole](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)|поддерживается |Закрытый исходный код  |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## Linux
 
@@ -64,7 +63,6 @@
 |[clash-nyanpasu](https://github.com/keiko233/clash-nyanpasu)|поддерживается |
 |[clashtui](https://github.com/JohanChane/clashtui)|поддерживается |
 |[GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash)|поддерживается |
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[Pandora-Box](https://github.com/snakem982/Pandora-Box)|поддерживается |
 |[mihoro](https://github.com/spencerwooo/mihoro)|поддерживается |
 |[Koala Clash](https://github.com/coolcoala/koala-clash)|поддерживается |
@@ -75,37 +73,36 @@
 |[SlothClash](https://github.com/Nemu-x/SlothClash)|поддерживается |
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|поддерживается |Закрытый исходный код |
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
-|[pure-clash]([https://github.com/prime-zt/pure-clash)|поддерживается |
+|[pure-clash](https://github.com/prime-zt/pure-clash)|поддерживается |
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|поддерживается | Управление входящими подключениями |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
  
 ## Android
 
 |Название проекта | Статус поддержки | Примечание |
 |:----|:----|:----|
-|[FlClash](https://github.com/chen08209/FlClash)|поддерживается |
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
 |[Diodos](https://github.com/Devi766/Diodos-Android)|поддерживается | Закрытый исходный код |
 |[YumeBox](https://github.com/YumeLira/YumeBox)|поддерживается |
 |[Bettbox](https://github.com/appshubcc/Bettbox)|поддерживается |
 |[FlClashX](https://github.com/pluralplay/FlClashX)|поддерживается |
-|[clash-xiaoy](https://github.com/aimy1/clash-xiaoy)|поддерживается |
 |[MonadBox](https://github.com/MonadBoxLab/MonadBox)|поддерживается |
 |[ClashFest](https://github.com/Nemu-x/ClashFest)|поддерживается |
 |[AsteriskMETA](https://github.com/Asterisk4Magisk/AsteriskMETA)|поддерживается |
 |[SlClash](https://github.com/songzhengpei/Slclash)|поддерживается |
-|[MikuBox](https://github.com/HatsuneMikuUwU/MikuBoxForAndroid)|поддерживается |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## iOS
 
 |Название проекта | Статус поддержки | Примечание |
 |:----|:----|:----|
 |[ClashMi](https://github.com/KaringX/clashmi)|поддерживается | Фронтенд с открытым исходным кодом, сборка невоспроизводима |
-|[Clash Lite](https://apps.apple.com/app/id6761357475)|поддерживается | Закрытый исходный код |
 |[LinkClashX](https://apps.apple.com/app/id6757075299)|поддерживается | Закрытый исходный код |
 |[ConnectNow](https://apps.apple.com/app/id6749354119)|поддерживается | Закрытый исходный код |
 |[Everywhere](https://github.com/NodePassProject/Everywhere)|поддерживается |
 |[Nextin](https://apps.apple.com/app/id6754002454)|поддерживается | Закрытый исходный код |
 |[Rabbit Hole](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)|поддерживается |Закрытый исходный код  |
+|[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 
 ## Merlin (прошивка KoolCenter/paldier SWRT)
 
@@ -161,4 +158,4 @@
 
 |Название проекта | Статус поддержки | Примечание |
 |:----|:----|:----|
-|[mihomo-sub](https://github.com/pure-white-ice-cream/mihomo-sub)|поддерживается | Включает Mihomo, обновляет подписки по расписанию и преобразует их |
+|[clash-docker](https://github.com/pure-white-ice-cream/clash-docker)|поддерживается | Веб-панель управления, преобразование подписок и их обновление по расписанию |
