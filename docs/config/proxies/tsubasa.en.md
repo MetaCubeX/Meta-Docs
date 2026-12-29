@@ -13,7 +13,7 @@ proxies:
     type: tsubasa
     server: example.com
     port: 15300
-    password: "<请替换为两端一致的随机长密码>"
+    password: "<replace with a long random password shared by both ends>"
     udp: true
     paths: 1
     # also: ["2001:db8::1", "192.0.2.10:15301"]

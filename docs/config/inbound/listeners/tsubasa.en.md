@@ -13,18 +13,18 @@ listeners:
     type: tsubasa
     listen: 0.0.0.0
     port: 15300 # Multi-port example "15300-15307". All ports share sessions and can advertise up to 64 ports to clients
-    password: "<请替换为两端一致的随机长密码>"
+    password: "<replace with a long random password shared by both ends>"
     # users: # users and peers together allow up to 64 credentials, and can be used alongside the shared password; passwords must not duplicate
-    #   alice: "<请替换为 alice 的密码>"
-    #   bob: "<请替换为 bob 的密码>"
+    #   alice: "<replace with alice's password>"
+    #   bob: "<replace with bob's password>"
     # peers: # The same username can have multiple passwords. After rotation, use refuse within the entry to disable the old password individually
     #   - username: carol
-    #     password: "<请替换为 carol 的旧密码>"
-    #     refuse: "旧密码已停用"
+    #     password: "<replace with carol's old password>"
+    #     refuse: "old password disabled"
     #   - username: carol
-    #     password: "<请替换为 carol 的新密码>"
+    #     password: "<replace with carol's new password>"
     # refuse: # Deny all passwords of that username in users and peers; the reason must not be empty
-    #   bob: "账号已停用"
+    #   bob: "account disabled"
     mtu: 1452
     # idle: 2m # Idle timeout for ordinary sessions. Resumable sessions are kept for up to 24h
     # Dormant sessions share an estimated memory budget of 64 MiB. When the budget or session limit is exceeded, least recently active sessions are reclaimed first
