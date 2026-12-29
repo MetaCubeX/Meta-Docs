@@ -1,10 +1,11 @@
 # Tsubasa
 
-注意，Tsubasa 入站仅接收 Streams TCP 和 UDP，同一端口自动识别普通 UDP、obfs 和 QUIC 外观
+!!! warning
+    注意，Tsubasa 入站仅接收 Streams TCP 和 UDP，同一端口自动识别普通 UDP、obfs 和 QUIC 外观
 
-原版 `tsubasa-tun` 客户端仅传输 IP 包，`tsubasa-client` 仅转发 UDP 负载，均不支持 Streams，无法使用此入站
+    原版 `tsubasa-tun` 客户端仅传输 IP 包，`tsubasa-client` 仅转发 UDP 负载，均不支持 Streams，无法使用此入站
 
-`yamabiko` 客户端需在 `[streams]` 下设置 `tcp = true` 和 `udp = true`
+    `yamabiko` 客户端需在 `[streams]` 下设置 `tcp = true` 和 `udp = true`
 
 ```{.yaml linenums="1"}
 listeners:

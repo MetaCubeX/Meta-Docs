@@ -1,10 +1,11 @@
 # Tsubasa
 
-Note that the Tsubasa inbound only accepts Streams TCP and UDP; ordinary UDP, obfs, and the QUIC look are automatically recognized on the same port
+!!! warning
+    Note that the Tsubasa inbound only accepts Streams TCP and UDP; ordinary UDP, obfs, and the QUIC look are automatically recognized on the same port
 
-The original `tsubasa-tun` client only transports IP packets, and `tsubasa-client` only forwards UDP payloads; neither supports Streams and neither can use this inbound
+    The original `tsubasa-tun` client only transports IP packets, and `tsubasa-client` only forwards UDP payloads; neither supports Streams and neither can use this inbound
 
-`yamabiko` clients must set `tcp = true` and `udp = true` under `[streams]`
+    `yamabiko` clients must set `tcp = true` and `udp = true` under `[streams]`
 
 ```{.yaml linenums="1"}
 listeners:
