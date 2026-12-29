@@ -1,10 +1,11 @@
 # Tsubasa
 
-Note that the Tsubasa outbound only supports Streams TCP and UDP ( wire v2, based on the independent v313.34 implementation )
+!!! warning
+    Note that the Tsubasa outbound only supports Streams TCP and UDP ( wire v2, based on the independent v313.34 implementation )
 
-To connect to an original server, use `tsubasa-tun -mode server` and enable `-streams` (`streams = true` in the configuration file)
+    To connect to an original server, use `tsubasa-tun -mode server` and enable `-streams` (`streams = true` in the configuration file)
 
-The original `tsubasa-server` only supports fixed-destination UDP forwarding and does not support Streams, so it cannot be used with this outbound
+    The original `tsubasa-server` only supports fixed-destination UDP forwarding and does not support Streams, so it cannot be used with this outbound
 
 ```{.yaml linenums="1"}
 proxies:

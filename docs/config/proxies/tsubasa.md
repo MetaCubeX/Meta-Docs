@@ -1,10 +1,11 @@
 # Tsubasa
 
-注意，Tsubasa 出站仅支持 Streams TCP 和 UDP（ wire v2，参考 v313.34 独立实现 ）
+!!! warning
+    注意，Tsubasa 出站仅支持 Streams TCP 和 UDP（ wire v2，参考 v313.34 独立实现 ）
 
-对接原版服务端时，请使用 `tsubasa-tun -mode server` 并开启 `-streams`（配置文件中设置 `streams = true`）
+    对接原版服务端时，请使用 `tsubasa-tun -mode server` 并开启 `-streams`（配置文件中设置 `streams = true`）
 
-原版 `tsubasa-server` 仅支持固定目标的 UDP 转发，不支持 Streams，无法与此出站配合使用
+    原版 `tsubasa-server` 仅支持固定目标的 UDP 转发，不支持 Streams，无法与此出站配合使用
 
 ```{.yaml linenums="1"}
 proxies:
