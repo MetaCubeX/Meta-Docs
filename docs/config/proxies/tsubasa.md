@@ -13,6 +13,7 @@ proxies:
     type: tsubasa
     server: example.com
     port: 15300
+    # ports: 443,8443-8445
     password: "<请替换为两端一致的随机长密码>"
     udp: true
     paths: 1
@@ -52,7 +53,8 @@ proxies:
     # obfs-prefix: none
     # autotune: 5m
     # look: quic
-    # look-name: www.cloudflare.com
+    # look-name: www.cloudflare.com,www.example.org
+    # renew-flows: true
     # hello: browser
     # rests: true
     # dialer-proxy: proxy
@@ -74,7 +76,7 @@ proxies:
 
 ## port
 
-必须，代理节点端口。
+代理节点端口，设置 `ports` 后可省略。
 
 ## password
 
@@ -88,9 +90,13 @@ proxies:
 
 每个方向同时承载流量的路径上限，范围 `1` 到 `16`。握手和探测期间可能使用更多端口。
 
+## ports
+
+设置后可省略 `port`，仅使用这里列出的端口，最多 `8` 个，忽略服务端通告。备用服务器同样适用。
+
 ## also
 
-同一服务器的其他地址。省略端口时，首连使用配置的端口，随后使用服务端通告的端口。
+同一服务器的其他地址。省略端口时沿用服务器的端口选择，显式端口仅用于该转发地址。
 
 ## servers
 
@@ -158,7 +164,7 @@ proxies:
 
 ## stream-send-buffer
 
-每条流的发送缓冲区。
+显式设置时为每条 TCP 流的发送缓冲上限。默认由有待发送数据的流均分 8 MiB，每条流至少 32 KiB。
 
 ## max-rate
 
@@ -236,7 +242,11 @@ UDP 纠错，需两端开启。支持时优先使用滑动窗口纠错。
 
 ## look-name
 
-QUIC 外观握手优先使用的域名，默认从候选站点选择。
+QUIC 外观握手优先使用的域名，多个域名用逗号或空格分隔，默认从内置站点选择。
+
+## renew-flows
+
+QUIC 外观下，路径不再收到回应时优先更换外层 UDP 连接，保留会话和已有流。
 
 ## hello
 

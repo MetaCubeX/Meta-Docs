@@ -27,7 +27,7 @@ listeners:
     #   bob: "账号已停用"
     mtu: 1452
     # idle: 2m # 普通会话的空闲超时。可恢复的会话最多保留 24h
-    # 休眠会话共用 64 MiB 的估算内存预算。超出预算或会话数达到上限时，优先回收较久未活动的会话
+    # 休眠会话共用 64 MiB 的估算内存预算，超出预算时优先回收最久未活动的会话； 达到会话数上限时，从占用会话最多的凭据中优先回收未使用、闲置最久的会话
     # conn-window: 64M # 每个连接的总接收窗口，服务端默认 64 MiB
     # max-rate: 100M # 本监听器所有客户端共享的流发送速率，默认不限速
     # window、policy、stream-window、stream-send-buffer、tail-repair 和 reorder 相关选项同出站

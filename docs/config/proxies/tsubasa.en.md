@@ -13,6 +13,7 @@ proxies:
     type: tsubasa
     server: example.com
     port: 15300
+    # ports: 443,8443-8445
     password: "<replace with a long random password shared by both ends>"
     udp: true
     paths: 1
@@ -52,7 +53,8 @@ proxies:
     # obfs-prefix: none
     # autotune: 5m
     # look: quic
-    # look-name: www.cloudflare.com
+    # look-name: www.cloudflare.com,www.example.org
+    # renew-flows: true
     # hello: browser
     # rests: true
     # dialer-proxy: proxy
@@ -74,7 +76,7 @@ Required, proxy node server (domain/IP).
 
 ## port
 
-Required, proxy node port.
+Proxy node port; may be omitted when `ports` is set.
 
 ## password
 
@@ -88,9 +90,13 @@ Whether to allow UDP through the proxy. Default: `false`.
 
 Maximum number of paths carrying traffic in each direction, from `1` to `16`. More ports may be used during handshake and probing.
 
+## ports
+
+When set, `port` may be omitted and only the listed ports are used, at most `8`, ignoring the ports advertised by the server. Also applies to backup servers.
+
 ## also
 
-Other addresses of the same server. When a port is omitted, the first connection uses the configured port and subsequent ones use the ports advertised by the server.
+Other addresses of the same server. When a port is omitted, it follows the server's port selection; an explicit port applies only to that forwarding address.
 
 ## servers
 
@@ -158,7 +164,7 @@ Per-stream receive window. Defaults to 1/4 of the total window and grows up to 1
 
 ## stream-send-buffer
 
-Send buffer for each stream.
+When explicitly set, the upper limit on the send buffer of each TCP stream. By default, 8 MiB is shared among streams with pending data, with a minimum of 32 KiB per stream.
 
 ## max-rate
 
@@ -236,7 +242,11 @@ Raw UDP is used by default. Only one of `obfs` and `look` can be selected.
 
 ## look-name
 
-Preferred domain for the QUIC look handshake, selected from candidate sites by default.
+Preferred domains for the QUIC look handshake, separated by commas or spaces; selected from built-in sites by default.
+
+## renew-flows
+
+Under the QUIC look, prefer replacing the outer UDP connection when a path stops receiving responses, preserving the session and existing streams.
 
 ## hello
 

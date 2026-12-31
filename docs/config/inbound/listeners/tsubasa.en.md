@@ -27,7 +27,7 @@ listeners:
     #   bob: "account disabled"
     mtu: 1452
     # idle: 2m # Idle timeout for ordinary sessions. Resumable sessions are kept for up to 24h
-    # Dormant sessions share an estimated memory budget of 64 MiB. When the budget or session limit is exceeded, least recently active sessions are reclaimed first
+    # Dormant sessions share an estimated memory budget of 64 MiB; when the budget is exceeded, the least recently active sessions are reclaimed first; when the session limit is reached, unused, longest-idle sessions are reclaimed first from the credentials holding the most sessions
     # conn-window: 64M # Total receive window per connection; 64 MiB by default on servers
     # max-rate: 100M # Stream send rate shared by all clients of this listener; unlimited by default
     # window, policy, stream-window, stream-send-buffer, tail-repair, and reorder options are the same as on the outbound
