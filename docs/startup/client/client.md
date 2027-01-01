@@ -158,3 +158,9 @@
 |:----|:----|:----|
 |[DeckyClash](https://github.com/chenx-dust/DeckyClash)|维护中 |
 |[ToMoon](https://github.com/YukiCoco/ToMoon)|维护中 |
+
+## Docker
+
+|项目名称 | 维护状态 | 备注 |
+|:----|:----|:----|
+|[clash-docker](https://github.com/pure-white-ice-cream/clash-docker)|维护中 | 内置 Web 管理面板，支持订阅转换和定时更新 |

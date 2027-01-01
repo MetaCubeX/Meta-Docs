@@ -156,3 +156,9 @@
 |:----|:----|:----|
 |[DeckyClash](https://github.com/chenx-dust/DeckyClash)|поддерживается |
 |[ToMoon](https://github.com/YukiCoco/ToMoon)|поддерживается |
+
+## Docker
+
+|Название проекта | Статус поддержки | Примечание |
+|:----|:----|:----|
+|[clash-docker](https://github.com/pure-white-ice-cream/clash-docker)|поддерживается | Веб-панель управления, преобразование подписок и их обновление по расписанию |
