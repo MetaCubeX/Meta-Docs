@@ -309,6 +309,7 @@ nav:
         - TrustTunnel: config/inbound/listeners/trusttunnel.md
         - tunnel: config/inbound/listeners/tunnel.md
         - Snell: config/inbound/listeners/snell.md
+        - Tsubasa: config/inbound/listeners/tsubasa.md
     - 出站代理:
       - 通用字段: config/proxies/index.md
       - TLS配置: config/proxies/tls.md
@@ -342,6 +343,7 @@ nav:
       - TrustTunnel: config/proxies/trusttunnel.md
       - ZeroTier: config/proxies/zerotier.md
       - OpenVPN: config/proxies/openvpn.md
+      - Tsubasa: config/proxies/tsubasa.md
     - 代理集合:
       - 代理集合配置: config/proxy-providers/index.md
       - 代理集合内容: config/proxy-providers/content.md
