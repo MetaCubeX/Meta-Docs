@@ -26,6 +26,7 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|Maintained |Closed-source |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|Maintained |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|Maintained |
+|[Verge](https://github.com/zzzgydi/verge)|Maintained |
 
 ## MacOS
 
@@ -52,6 +53,7 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|Maintained |Closed-source |
 |[Rabbit Hole](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)|Maintained | Closed-source |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|Maintained |
+|[Verge](https://github.com/zzzgydi/verge)|Maintained |
 
 ## Linux
 
@@ -76,6 +78,7 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[pure-clash](https://github.com/prime-zt/pure-clash)|Maintained |
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|Maintained | Inbound management |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|Maintained |
+|[Verge](https://github.com/zzzgydi/verge)|Maintained |
 
 ## Android
 

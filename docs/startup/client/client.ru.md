@@ -26,6 +26,7 @@
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|поддерживается |Закрытый исходный код |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|поддерживается |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
+|[Verge](https://github.com/zzzgydi/verge)|поддерживается |
 
 ## MacOS
 
@@ -52,6 +53,7 @@
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|поддерживается |Закрытый исходный код |
 |[Rabbit Hole](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)|поддерживается |Закрытый исходный код  |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
+|[Verge](https://github.com/zzzgydi/verge)|поддерживается |
 
 ## Linux
 
@@ -76,6 +78,7 @@
 |[pure-clash](https://github.com/prime-zt/pure-clash)|поддерживается |
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|поддерживается | Управление входящими подключениями |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
+|[Verge](https://github.com/zzzgydi/verge)|поддерживается |
  
 ## Android
 

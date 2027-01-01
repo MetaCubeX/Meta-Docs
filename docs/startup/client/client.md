@@ -26,6 +26,7 @@
 |[Flowvy](https://github.com/flowvy-proxy/desktop)|维护中 | 不开源 |
 |[pure-clash](https://github.com/prime-zt/pure-clash)|维护中 |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|维护中 |
+|[Verge](https://github.com/zzzgydi/verge)|维护中 |
 
 ## MacOS
 
@@ -53,6 +54,7 @@
 |[Rabbit Hole](https://apps.apple.com/us/app/rabbithole-vpn-client/id6683309629)|维护中 | 不开源 |
 |[Swihomo](https://github.com/ruattd/swihomo)|维护中 |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|维护中 |
+|[Verge](https://github.com/zzzgydi/verge)|维护中 |
 
 ## Linux
 
@@ -77,6 +79,7 @@
 |[pure-clash](https://github.com/prime-zt/pure-clash)|维护中 |
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|维护中 | 入站管理 |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|维护中 |
+|[Verge](https://github.com/zzzgydi/verge)|维护中 |
 
 ## Android
 
