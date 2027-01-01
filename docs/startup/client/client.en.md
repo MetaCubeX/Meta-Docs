@@ -94,6 +94,7 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[AsteriskMETA](https://github.com/Asterisk4Magisk/AsteriskMETA)|Maintained |
 |[SlClash](https://github.com/songzhengpei/Slclash)|Maintained |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|Maintained |
+|[Mihomet](https://github.com/mihomet/mihomet)|Maintained | Open-source client for Android 8+ with subscription conversion reports; normal VPN mode does not require root. |
 
 ## iOS
 
