@@ -38,6 +38,8 @@ proxies:
   #   # name-cert-verify: example.com
   #   # ......
   # handshake-timeout: 30
+  # max-idle-time: 30000
+  # keep-alive-interval: 10000
   ###Special quic-go options. Do not modify them unless you know what you are doing.###
   # initial-stream-receive-window： 8388608
   # max-stream-receive-window： 8388608
@@ -88,3 +90,11 @@ Maximum wire packet size (in bytes). Restricted to `gecko` only.
 ## handshake-timeout
 
 Specified in seconds. When set, the handshake timeout is independent of the outer connection timeout. The default value is `0`, meaning the handshake uses only the outer connection timeout.
+
+## max-idle-time
+
+Specified in milliseconds. Defaults to `30000` (`0` keeps the default). QUIC uses the smaller of the client's and server's idle timeouts, so the server must also allow a longer timeout for this to take effect.
+
+## keep-alive-interval
+
+Interval for sending keep-alive packets, in milliseconds. Defaults to `10000` (`0` keeps the default). The actual sending interval does not exceed half of the effective idle timeout.

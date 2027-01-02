@@ -17,6 +17,7 @@ listeners:
   obfs-password: password
   masquerade: ""
   #  bbr-profile: "" # Available: "standard", "conservative", "aggressive". Default: "standard"
+  #  max-idle-time: 15000 # Milliseconds; default 30000
   #  realm-opts:
   #    enable: true # Must be enabled manually
   #    server-url: https://realm.hy2.io
