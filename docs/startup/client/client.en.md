@@ -79,6 +79,7 @@ The tools/clients listed here use or include the mihomo core. We **do not direct
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|Maintained | Inbound management |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|Maintained |
 |[Verge](https://github.com/zzzgydi/verge)|Maintained |
+|[mihomo-tui](https://github.com/potoo0/mihomo-tui)|Maintained |
 
 ## Android
 

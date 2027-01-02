@@ -80,6 +80,7 @@
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|维护中 | 入站管理 |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|维护中 |
 |[Verge](https://github.com/zzzgydi/verge)|维护中 |
+|[mihomo-tui](https://github.com/potoo0/mihomo-tui)|维护中 |
 
 ## Android
 
