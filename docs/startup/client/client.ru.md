@@ -79,6 +79,7 @@
 |[3m-ui](https://github.com/kazeyukiro/3m-ui)|поддерживается | Управление входящими подключениями |
 |[Wmimo](https://github.com/Wmimo/Wmimo)|поддерживается |
 |[Verge](https://github.com/zzzgydi/verge)|поддерживается |
+|[mihomo-tui](https://github.com/potoo0/mihomo-tui)|поддерживается |
  
 ## Android
 
